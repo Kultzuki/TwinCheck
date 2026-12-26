@@ -1,0 +1,57 @@
+{
+  "schema": "twcheck.preflight.config/3",
+  "firms_archives": ["viirs-snpp", "viirs-jpss1", "modis"],
+  "firms_archive_url": "https://firms.modaps.eosdis.nasa.gov/data/country/{source}/{year}/{source}_{year}_Peru.csv",
+  "pc_stac": "https://planetarycomputer.microsoft.com/api/stac/v1",
+  "gfw_api": "https://data-api.globalforestwatch.org",
+  "gfw_tiles": "https://tiles.globalforestwatch.org",
+  "gfw_alert_dataset": "gfw_integrated_alerts",
+  "overpass_api": "https://overpass-api.de/api/interpreter",
+  "alerts": {
+    "zoom": 14,
+    "version_as_seen": "v20251001",
+    "version_current": "v20261223",
+    "window": ["2025-08-01", "2025-09-30"],
+    "recent_window": ["2026-10-01", "2026-12-22"],
+    "join_gap_px": 2,
+    "min_area_ha": 0.5
+  },
+  "engine": {
+    "window_px": 576,
+    "random_windows": 24,
+    "random_seed": 20251224,
+    "random_min_m_from_cases": 8000,
+    "s2_window": ["2025-06-01", "2025-10-31"],
+    "prior_window": ["2024-06-15", "2024-10-15"],
+    "radar_window": ["2025-05-01", "2025-10-31"],
+    "max_scene_cloud": 85,
+    "hansen_version": "GFC-2024-v1.12",
+    "twins": {
+      "nearby_cells": 5, "count": 12, "min_twins": 5, "per_sector": 2, "min_m": 300, "max_m": 5000,
+      "min_treecover": 60, "min_water_m": 60, "min_road_m": 100, "min_clear": 0.7, "fire_m": 500,
+      "forest_ndvi": 0.7, "forest_nbr": 0.45,
+      "max_diff": {"ndvi": 0.05, "nbr": 0.08, "season": 0.06, "treecover": 15, "elev": 150, "slope": 8},
+      "min_spread": 0.015, "pixel_ndvi_drop": 0.15, "pixel_nbr_drop": 0.15
+    },
+    "radar": {"passes": 3, "min_before": 5, "min_spread_db": 0.3},
+    "cutoffs": {
+      "z": 4, "lost_share": 0.2, "radar_db": 1.2, "radar_z": 3, "season_drop": 0.05,
+      "forest_share": 0.3, "min_cells": 5, "nearby_ha": 0.2, "fire_radius_m": 750, "fire_days_before": 14
+    }
+  },
+  "labels": {
+    "extra_windows": 12, "controls": 10,
+    "per_group": {"low": 35, "mixed": 20, "high": 15},
+    "max_per_window": {"low": 8, "mixed": 3, "high": 2}
+  },
+  "aois": {
+    "peru_mdd": {
+      "name": "Madre de Dios – Tambopata / Malinowski / Amarakaeri (AOI-A, primary)",
+      "bbox": [-70.95, -13.30, -69.10, -12.40],
+      "epsg": 32719,
+      "window": ["2025-07-15", "2025-10-31"],
+      "alert_systems": ["GLAD-L", "GLAD-S2", "RADD", "DIST-ALERT", "Drivers"],
+      "gate": {"clear_scenes_min": 20, "clear_dates_min": 8, "s1_group_min": 4, "clusters_min": 12, "steep_pct_min": 1.0, "firms_hotspots_min": 1}
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+ "lon": -69.245496,
+ "lat": -12.882303,
+ "bbox": [
+  -69.24571,
+  -12.883182,
+  -69.245195,
+  -12.881425
+ ],
+ "area_ha": 0.53,
+ "first_date": "2025-09-22",
+ "last_date": "2025-09-27",
+ "area_ha_by_date": {
+  "2025-09-22": 0.03,
+  "2025-09-27": 0.5
+ },
+ "as_seen_frac": 1.0,
+ "withdrawn_frac": 1.0,
+ "high_conf_frac": 0.049,
+ "compactness": 0.484,
+ "id": "MDD-3308",
+ "fire": {
+  "hotspots": 0,
+  "first": null
+ },
+ "water_m": 497,
+ "road_m": 15675,
+ "protected": [
+  "Reserva Nacional Tambopata"
+ ],
+ "terrain": {
+  "elev_m": 206,
+  "slope_deg": 4.3,
+  "shade_2025-08-03": {
+   "cos_i": 0.76,
+   "cast_frac": 0.0
+  },
+  "shade_2025-09-10": {
+   "cos_i": 0.85,
+   "cast_frac": 0.0
+  }
+ },
+ "pools": [
+  "withdrawn"
+ ],
+ "chip_origin_utm": [
+  472080,
+  8577140
+ ],
+ "series": [
+  {
+   "date": "2025-07-19",
+   "scene": "S2C_MSIL2A_20250719T144751_R139_T19LDF_20250719T192113",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.862,
+   "ring_ndvi": 0.87,
+   "nbr": 0.652,
+   "ring_nbr": 0.678,
+   "red": 0.019
+  },
+  {
+   "date": "2025-07-21",
+   "scene": "S2A_MSIL2A_20250721T144801_R139_T19LDF_20250722T000314",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.867,
+   "ring_ndvi": 0.874,
+   "nbr": 0.648,
+   "ring_nbr": 0.675,
+   "red": 0.019
+  },
+  {
+   "date": "2025-07-24",
+   "scene": "S2B_MSIL2A_20250724T144729_R139_T19LDF_20250724T183022",
+   "clear": 0.45,
+   "cloud": 0.55,
+   "shadow": 0.0,
+   "ndvi": 0.819,
+   "ring_ndvi": 0.847,
+   "nbr": 0.619,
+   "ring_nbr": 0.652,
+   "red": 0.024
+  },
+  {
+   "date": "2025-07-31",
+   "scene": "S2A_MSIL2A_20250731T144751_R139_T19LDF_20250731T214703",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.852,
+   "ring_ndvi": 0.865,
+   "nbr": 0.619,
+   "ring_nbr": 0.67,
+   "red": 0.02
+  },
+  {
+   "date": "2025-08-03",
+   "scene": "S2B_MSIL2A_20250803T144729_R139_T19LDF_20250803T182243",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.852,
+   "ring_ndvi": 0.868,
+   "nbr": 0.614,
+   "ring_nbr": 0.664,
+   "red": 0.021
+  },
+  {
+   "date": "2025-08-23",
+   "scene": "S2B_MSIL2A_20250823T144729_R139_T19LDF_20250823T200943",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "ndvi": null,
+   "ring_ndvi": null,
+   "nbr": null,
+   "ring_nbr": null,
+   "red": null
+  },
+  {
+   "date": "2025-08-28",
+   "scene": "S2C_MSIL2A_20250828T144751_R139_T19LDF_20250828T193815",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.84,
+   "ring_ndvi": 0.867,
+   "nbr": 0.606,
+   "ring_nbr": 0.669,
+   "red": 0.024
+  },
+  {
+   "date": "2025-08-30",
+   "scene": "S2A_MSIL2A_20250830T144751_R139_T19LDF_20250830T210014",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.844,
+   "ring_ndvi": 0.871,
+   "nbr": 0.608,
+   "ring_nbr": 0.669,
+   "red": 0.022
+  },
+  {
+   "date": "2025-09-02",
+   "scene": "S2B_MSIL2A_20250902T144729_R139_T19LDF_20250902T201054",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.764,
+   "ring_ndvi": 0.786,
+   "nbr": 0.583,
+   "ring_nbr": 0.649,
+   "red": 0.038
+  },
+  {
+   "date": "2025-09-07",
+   "scene": "S2C_MSIL2A_20250907T144751_R139_T19LDF_20250907T195113",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.835,
+   "ring_ndvi": 0.859,
+   "nbr": 0.603,
+   "ring_nbr": 0.666,
+   "red": 0.025
+  },
+  {
+   "date": "2025-09-09",
+   "scene": "S2A_MSIL2A_20250909T144741_R139_T19LDF_20250909T214813",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "ndvi": null,
+   "ring_ndvi": null,
+   "nbr": null,
+   "ring_nbr": null,
+   "red": null
+  },
+  {
+   "date": "2025-09-12",
+   "scene": "S2B_MSIL2A_20250912T144729_R139_T19LDF_20250912T182052",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.823,
+   "ring_ndvi": 0.861,
+   "nbr": 0.579,
+   "ring_nbr": 0.657,
+   "red": 0.026
+  },
+  {
+   "date": "2025-09-17",
+   "scene": "S2C_MSIL2A_20250917T144741_R139_T19LDF_20250917T211114",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.774,
+   "ring_ndvi": 0.828,
+   "nbr": 0.569,
+   "ring_nbr": 0.661,
+   "red": 0.034
+  },
+  {
+   "date": "2025-09-19",
+   "scene": "S2A_MSIL2A_20250919T144751_R139_T19LDF_20250919T205116",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.729,
+   "ring_ndvi": 0.789,
+   "nbr": 0.544,
+   "ring_nbr": 0.641,
+   "red": 0.048
+  },
+  {
+   "date": "2025-09-22",
+   "scene": "S2B_MSIL2A_20250922T144729_R139_T19LDF_20250922T181912",
+   "clear": 0.367,
+   "cloud": 0.633,
+   "shadow": 0.0,
+   "ndvi": 0.741,
+   "ring_ndvi": 0.842,
+   "nbr": 0.52,
+   "ring_nbr": 0.649,
+   "red": 0.039
+  },
+  {
+   "date": "2025-09-27",
+   "scene": "S2C_MSIL2A_20250927T144751_R139_T19LDF_20250927T180717",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.74,
+   "ring_ndvi": 0.841,
+   "nbr": 0.502,
+   "ring_nbr": 0.654,
+   "red": 0.037
+  },
+  {
+   "date": "2025-10-09",
+   "scene": "S2A_MSIL2A_20251009T144751_R139_T19LDF_20251009T193213",
+   "clear": 0.0,
+   "cloud": 0.983,
+   "shadow": 0.017,
+   "ndvi": null,
+   "ring_ndvi": null,
+   "nbr": null,
+   "ring_nbr": null,
+   "red": null
+  },
+  {
+   "date": "2025-10-12",
+   "scene": "S2B_MSIL2A_20251012T144729_R139_T19LDF_20251012T182107",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.766,
+   "ring_ndvi": 0.828,
+   "nbr": 0.554,
+   "ring_nbr": 0.657,
+   "red": 0.045
+  },
+  {
+   "date": "2025-10-17",
+   "scene": "S2C_MSIL2A_20251017T144741_R139_T19LDF_20251017T182516",
+   "clear": 0.133,
+   "cloud": 0.0,
+   "shadow": 0.867,
+   "ndvi": 0.805,
+   "ring_ndvi": 0.863,
+   "nbr": 0.58,
+   "ring_nbr": 0.661,
+   "red": 0.036
+  },
+  {
+   "date": "2025-10-22",
+   "scene": "S2B_MSIL2A_20251022T144729_R139_T19LDF_20251022T182511",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "ndvi": 0.817,
+   "ring_ndvi": 0.84,
+   "nbr": 0.593,
+   "ring_nbr": 0.651,
+   "red": 0.033
+  }
+ ]
+}

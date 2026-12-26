@@ -1,0 +1,348 @@
+{
+  "schema": "twcheck.preflight/3",
+  "generated_at": "2026-12-23T11:55:31+00:00",
+  "exit_code": 0,
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "PENDING_PHASE_1": 0
+  },
+  "config": {
+    "aois": {
+      "peru_mdd": {
+        "name": "Madre de Dios \u2013 Tambopata / Malinowski / Amarakaeri (AOI-A, primary)",
+        "bbox": [
+          -70.95,
+          -13.3,
+          -69.1,
+          -12.4
+        ],
+        "epsg": 32719,
+        "window": [
+          "2025-07-15",
+          "2025-10-31"
+        ],
+        "alert_systems": [
+          "GLAD-L",
+          "GLAD-S2",
+          "RADD",
+          "DIST-ALERT",
+          "Drivers"
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "signing",
+      "title": "Anonymous PC sign_inplace for S2 / S1 RTC / Cop DEM",
+      "status": "PASS",
+      "detail": "All three collections search + signed assets read anonymously",
+      "evidence": {
+        "sentinel-2-l2a": {
+          "item": "S2C_MSIL2A_20251030T145741_R039_T19LDG_20251030T175912",
+          "asset": "B04",
+          "signed": true,
+          "epsg": 32719,
+          "dtype": "uint16",
+          "read_shape": [
+            60,
+            60
+          ],
+          "read_ok": true
+        },
+        "sentinel-1-rtc": {
+          "item": "S1C_IW_GRDH_1SDV_20251030T230025_20251030T230050_004797_0097A7_rtc",
+          "asset": "vh",
+          "signed": true,
+          "epsg": 32719,
+          "dtype": "float32",
+          "read_shape": [
+            60,
+            60
+          ],
+          "read_ok": true
+        },
+        "cop-dem-glo-30": {
+          "item": "Copernicus_DSM_COG_10_S14_00_W071_00_DEM",
+          "asset": "data",
+          "signed": true,
+          "epsg": 4326,
+          "dtype": "float32",
+          "read_shape": [
+            19,
+            19
+          ],
+          "read_ok": true
+        }
+      },
+      "elapsed_s": 21.25
+    },
+    {
+      "id": "s2_peru_mdd",
+      "title": "Sentinel-2 availability + dynamic BOA offset \u2014 Madre de Dios \u2013 Tambopata / Malinowski / Amarakaeri (AOI-A, primary)",
+      "status": "PASS",
+      "detail": "282 scenes, 65 clear (<15% CC), 23 clear dates; dynamic offset contract OK",
+      "evidence": {
+        "n_scenes": 282,
+        "n_clear_lt15": 65,
+        "n_clear_dates": 23,
+        "median_cloud": 42.58,
+        "processing_baselines": {
+          "05.11": 282
+        },
+        "first_clear_dates": [
+          "2025-07-19",
+          "2025-07-21",
+          "2025-07-22",
+          "2025-07-24",
+          "2025-07-27",
+          "2025-07-31"
+        ],
+        "last_clear_dates": [
+          "2025-09-27",
+          "2025-10-05",
+          "2025-10-10",
+          "2025-10-22"
+        ],
+        "sample_scene_ids": [
+          "S2C_MSIL2A_20250719T144751_R139_T19LDG_20250719T192113",
+          "S2C_MSIL2A_20250719T144751_R139_T19LDF_20250719T192113",
+          "S2A_MSIL2A_20250721T144801_R139_T19LDG_20250722T000314"
+        ],
+        "offset_probe": {
+          "no_raster_bands_window": {
+            "id": "S2C_MSIL2A_20250719T144751_R139_T19LDG_20250719T192113",
+            "pb": "05.11",
+            "raster_bands_present": false,
+            "effective_offset": -0.1,
+            "scale": 0.0001,
+            "offset_source": "inferred_from_processing_baseline",
+            "ndvi_offset0": 0.5205,
+            "ndvi_with_effective_offset": 0.871,
+            "ndvi_with_minus0.1": 0.871
+          },
+          "pb05_explicit_2026": {
+            "id": "S2C_MSIL2A_20261221T144731_R139_T19LDG_20261221T180452",
+            "pb": "05.13",
+            "raster_bands_present": true,
+            "effective_offset": -0.1,
+            "scale": 0.0001,
+            "offset_source": "stac_raster_band",
+            "ndvi_offset0": 0.5689,
+            "ndvi_with_effective_offset": 0.8116,
+            "ndvi_with_minus0.1": 0.8116
+          },
+          "pb02_pre2022_2019": {
+            "id": "S2B_MSIL2A_20190815T144739_R139_T19LDG_20201005T005029",
+            "pb": "02.12",
+            "raster_bands_present": false,
+            "effective_offset": 0.0,
+            "scale": 0.0001,
+            "offset_source": "pre_PB04_no_offset",
+            "ndvi_offset0": 0.826,
+            "ndvi_with_effective_offset": 0.826,
+            "ndvi_with_minus0.1": 2.1629
+          }
+        },
+        "offset_validation": {
+          "abs_gap_raw_window_vs_2019": 0.3055,
+          "abs_gap_corrected_window_vs_2019": 0.045,
+          "correction_helps": true
+        }
+      },
+      "elapsed_s": 39.31
+    },
+    {
+      "id": "s1_single_relative_orbit",
+      "title": "Sentinel-1 RTC availability per single relative orbit + read test",
+      "status": "PASS",
+      "detail": "118 RTC items in 5 (state:relorbit) groups; best ascending:149 has 34 acquisitions; vh read OK",
+      "evidence": {
+        "n_items": 118,
+        "n_groups": 5,
+        "groups": [
+          {
+            "orbit_rel": "ascending:149",
+            "n": 34,
+            "first": "2025-07-19",
+            "last": "2025-10-29"
+          },
+          {
+            "orbit_rel": "descending:25",
+            "n": 26,
+            "first": "2025-07-17",
+            "last": "2025-10-27"
+          },
+          {
+            "orbit_rel": "descending:127",
+            "n": 25,
+            "first": "2025-07-18",
+            "last": "2025-10-28"
+          },
+          {
+            "orbit_rel": "ascending:76",
+            "n": 18,
+            "first": "2025-07-26",
+            "last": "2025-10-30"
+          },
+          {
+            "orbit_rel": "descending:54",
+            "n": 15,
+            "first": "2025-08-06",
+            "last": "2025-10-29"
+          }
+        ],
+        "has_relative_orbit_prop": true,
+        "best_group_read": {
+          "item": "S1C_IW_GRDH_1SDV_20250905T230836_20250905T230901_003995_007F2F_rtc",
+          "epsg": 32719,
+          "dtype": "float32",
+          "shape": [
+            160,
+            160
+          ],
+          "valid_frac": 1.0,
+          "zero_filled_frac": 0.0,
+          "vh_db_p50": -13.11
+        }
+      },
+      "elapsed_s": 2.8
+    },
+    {
+      "id": "dem_terrain",
+      "title": "Copernicus DEM 30 terrain stats inside AOI-A (foothills check)",
+      "status": "PASS",
+      "detail": "elev 166.0\u20132203.1 m; steep>25\u00b0 \u2248 2.06%",
+      "evidence": {
+        "n_tiles": 4,
+        "tiles": [
+          {
+            "id": "Copernicus_DSM_COG_10_S14_00_W071_00_DEM",
+            "placed": [
+              1080,
+              0,
+              1620,
+              1710
+            ]
+          },
+          {
+            "id": "Copernicus_DSM_COG_10_S14_00_W070_00_DEM",
+            "placed": [
+              1080,
+              1710,
+              1620,
+              3330
+            ]
+          },
+          {
+            "id": "Copernicus_DSM_COG_10_S13_00_W071_00_DEM",
+            "placed": [
+              0,
+              0,
+              1080,
+              1710
+            ]
+          },
+          {
+            "id": "Copernicus_DSM_COG_10_S13_00_W070_00_DEM",
+            "placed": [
+              0,
+              1710,
+              1080,
+              3330
+            ]
+          }
+        ],
+        "grid": [
+          1620,
+          3330
+        ],
+        "elev_min_m": 166.0,
+        "elev_median_m": 271.7,
+        "elev_p95_m": 705.7,
+        "elev_max_m": 2203.1,
+        "steep_gt25deg_pct_approx": 2.06,
+        "spacing_note": "approx ~60 m resampled slope for preflight; native 30 m used in pipeline",
+        "valid_frac": 1.0
+      },
+      "elapsed_s": 11.59
+    },
+    {
+      "id": "coverage_guardrails",
+      "title": "Coverage: RADD / GLAD-S2 / Drivers / DIST-ALERT over the AOI",
+      "status": "PASS",
+      "detail": "all four cover the AOI",
+      "evidence": {
+        "umd_glad_sentinel2_alerts": true,
+        "umd_glad_dist_alerts": true,
+        "wur_alert_drivers": true,
+        "wur_radd_alerts": true
+      },
+      "elapsed_s": 6.9
+    },
+    {
+      "id": "gfw_alerts",
+      "title": "GFW integrated alerts: keyless access, tile decoding, historical snapshot",
+      "status": "PASS",
+      "detail": "1978/1978 tile dates match the API; v20251001 snapshot HTTP 200",
+      "evidence": {
+        "match_rate": 1.0,
+        "versions": [
+          "v20251001",
+          "v20261223"
+        ]
+      },
+      "elapsed_s": 8.18
+    },
+    {
+      "id": "firms_archive",
+      "title": "FIRMS yearly country archives (keyless)",
+      "status": "PASS",
+      "detail": "hotspots in AOI/window: {'viirs-snpp': 1933, 'viirs-jpss1': 1889, 'modis': 446}",
+      "evidence": {
+        "viirs-snpp": 1933,
+        "viirs-jpss1": 1889,
+        "modis": 446
+      },
+      "elapsed_s": 0.13
+    },
+    {
+      "id": "archetype_gate",
+      "title": "Archetype gate \u2014 every demo story backed by a reviewed real case",
+      "status": "PASS",
+      "detail": "9 stories checked",
+      "evidence": {
+        "clearing_escalate": [
+          "MDD-0235"
+        ],
+        "cleared_then_burned": [
+          "MDD-0489"
+        ],
+        "withdrawn_but_real": [
+          "MDD-1245",
+          "MDD-1859"
+        ],
+        "cloud_hold": [
+          "MDD-0093"
+        ],
+        "seasonal": [
+          "MDD-1197"
+        ],
+        "image_error_cloud": [
+          "MDD-3087"
+        ],
+        "image_error_radar": [
+          "MDD-3414"
+        ],
+        "river": [
+          "MDD-0535"
+        ],
+        "unclear": [
+          "MDD-0524"
+        ]
+      },
+      "elapsed_s": 0.0
+    }
+  ]
+}

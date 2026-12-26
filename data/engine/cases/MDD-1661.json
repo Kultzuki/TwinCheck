@@ -1,0 +1,1441 @@
+{
+ "id": "MDD-1661",
+ "first_date": "2025-08-16",
+ "origin_utm": [
+  364380,
+  8613960
+ ],
+ "grid_m": 20,
+ "final": {
+  "as_of": "2025-10-31",
+  "reading": "not_forest_before",
+  "twins_used": 0,
+  "confidence": "low",
+  "forest_ha": 0.0,
+  "lost_ha": null,
+  "first_loss_seen": null,
+  "checks": {
+   "cloud": {
+    "status": "no_view",
+    "clear_views": 0,
+    "images": 0,
+    "last_clear": null,
+    "alert_day_clear": null
+   },
+   "season": {
+    "status": "not_enough",
+    "change": null,
+    "twin_change": null
+   },
+   "radar": {
+    "status": "not_enough",
+    "tracks": []
+   },
+   "river": {
+    "status": "not_forest_before",
+    "forest_share": 0.0,
+    "past_water_share": 0.57,
+    "water_m": 0
+   },
+   "nearby": {
+    "status": "not_enough",
+    "lost_ha": null,
+    "within_m": 100
+   },
+   "fire": {
+    "status": "none_seen",
+    "count": 0
+   }
+  },
+  "optical": [],
+  "twins": []
+ },
+ "timeline": [
+  {
+   "as_of": "2025-08-16",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-08-19",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-08-21",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-08-23",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-08-26",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-08-31",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 1.0,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-01",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.36,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-05",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.36,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-09",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-10",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-12",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-15",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-16",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-18",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-20",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-22",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-24",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-26",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-27",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-28",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-09-30",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-01",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-03",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-05",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-06",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-10",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-12",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-18",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-20",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-22",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-25",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-30",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  },
+  {
+   "as_of": "2025-10-31",
+   "reading": "not_forest_before",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.0,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 0,
+     "images": 0,
+     "last_clear": null,
+     "alert_day_clear": null
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": []
+    },
+    "river": {
+     "status": "not_forest_before",
+     "forest_share": 0.0,
+     "past_water_share": 0.57,
+     "water_m": 0
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   }
+  }
+ ]
+}

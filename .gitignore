@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env*
+.DS_Store
+*.log
+*.tmp
+*.bak
+
+pipeline/cache/
+
+# Submission presentation files (kept locally)
+/TwinCheck_Submission.pdf
+/TwinCheck_Submission.pptx
+
+# Internal / historical docs
+docs/HANDOFF.md
+docs/BLUEPRINT_v2_CORRECTIONS.md
+
+# Private labelling data and large reviewer bundles
+data/labels/selection.json
+data/labels/key.json
+data/labels/pack/
+data/labels/reviews/
+data/labels/TwinCheck_reviewer_*.zip
+data/labels/TwinCheck_reviewer_*/
+

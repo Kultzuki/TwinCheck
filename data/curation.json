@@ -1,0 +1,33 @@
+{
+  "reviewer": "AI visual review of Sentinel-2 sheets, 2026-12-23. Not independent ground truth.",
+  "stories": {
+    "clearing_escalate": {"title": "New clearing or mining", "required": true, "demo": ["MDD-0235"], "backup": ["MDD-0414", "MDD-0063", "MDD-0140", "MDD-0280"]},
+    "cleared_then_burned": {"title": "Forest cut first, burned later", "required": true, "demo": ["MDD-0489"], "backup": ["MDD-0035", "MDD-0445", "MDD-0349"]},
+    "withdrawn_but_real": {"title": "Alert withdrawn, but vegetation really was lost", "required": true, "demo": ["MDD-1245", "MDD-1859"], "backup": ["MDD-2990", "MDD-3412"]},
+    "cloud_hold": {"title": "Cloudy at first, loss visible later", "required": true, "demo": ["MDD-0093"], "backup": ["MDD-1144"]},
+    "seasonal": {"title": "Wider area browns together", "required": true, "demo": ["MDD-1197"], "backup": ["MDD-1741", "MDD-2258", "MDD-2818"]},
+    "image_error_cloud": {"title": "Cloud mistaken for forest loss", "required": true, "demo": ["MDD-3087"], "backup": ["MDD-1189"]},
+    "image_error_radar": {"title": "Radar-only alert over unchanged forest", "required": false, "demo": ["MDD-3414"], "backup": ["MDD-2254", "MDD-2842", "MDD-3417"]},
+    "river": {"title": "River level or sandbar change", "required": false, "demo": ["MDD-0535"], "backup": ["MDD-1661", "MDD-2147"]},
+    "unclear": {"title": "Real change, cause unknown", "required": true, "demo": ["MDD-0524"], "backup": []}
+  },
+  "notes": {
+    "MDD-0235": "Mine pits spread along a creek inside Tambopata National Reserve between 31 Aug and 10 Oct.",
+    "MDD-0489": "Forest strip felled by 28 Aug, burned by 27 Sep. Fire hotspots nearby may belong to neighbouring fields.",
+    "MDD-1245": "Two riverside fields cut from forest and still bare on 25 Oct. No 2025 alert survives. Permission unknown.",
+    "MDD-1859": "Forest beside a mine cut from 11 Aug and burned by 30 Sep. No satellite fire hotspot was recorded nearby.",
+    "MDD-0093": "Site under cloud on the first alert date (16 Aug); clearing obvious on 31 Aug.",
+    "MDD-1197": "Low-lying forest browns across a wide area in September, inside Tambopata National Reserve.",
+    "MDD-3087": "Optical alert dated 20 Sep; that day's image shows the site fully under cloud. Forest unchanged after.",
+    "MDD-3414": "Alert came only from radar, on a 25 degree slope. Clear images on 3 and 6 Aug show unchanged forest.",
+    "MDD-0535": "Sandbar covered and exposed as the river rises and falls. There was no forest here before the alert.",
+    "MDD-0524": "A narrow line opens in remote forest in September. Could be wind damage or a trail; imagery cannot say."
+  },
+  "withdrawn_audit": {
+    "unchanged_forest": ["MDD-1189", "MDD-2254", "MDD-2842", "MDD-3087", "MDD-3282", "MDD-3414", "MDD-3417", "MDD-2819", "MDD-2402", "MDD-1801"],
+    "seasonal": ["MDD-1197", "MDD-1741", "MDD-2258", "MDD-2818", "MDD-3172", "MDD-3308", "MDD-3249"],
+    "river": ["MDD-2147", "MDD-3118", "MDD-3154"],
+    "already_open": ["MDD-1679", "MDD-2593", "MDD-3371"],
+    "visible_loss": ["MDD-1245", "MDD-1859", "MDD-2529", "MDD-2990", "MDD-3412", "MDD-3026"]
+  }
+}

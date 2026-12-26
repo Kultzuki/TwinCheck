@@ -1,0 +1,12 @@
+numpy==2.5.5
+omnicloudmask==1.8.1
+pillow==13.0.0
+planetary-computer==1.0.0
+pvlib==0.16.2
+pyproj==3.8.0
+pystac-client==0.9.1
+pytest==9.2.0
+rasterio==1.5.2
+requests==2.34.2
+scipy==1.18.1
+shapely==2.2.0

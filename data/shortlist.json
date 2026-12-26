@@ -1,0 +1,1820 @@
+{
+ "alert_versions": {
+  "version_as_seen": "v20251001",
+  "version_current": "v20261223"
+ },
+ "label_source": "AI visual review of Sentinel-2 sheets, 2026-12-23. Not independent ground truth.",
+ "stories": {
+  "clearing_escalate": {
+   "title": "New clearing or mining",
+   "required": true,
+   "cases": [
+    "MDD-0235"
+   ],
+   "backups": [
+    "MDD-0414",
+    "MDD-0063",
+    "MDD-0140",
+    "MDD-0280"
+   ]
+  },
+  "cleared_then_burned": {
+   "title": "Forest cut first, burned later",
+   "required": true,
+   "cases": [
+    "MDD-0489"
+   ],
+   "backups": [
+    "MDD-0035",
+    "MDD-0445",
+    "MDD-0349"
+   ]
+  },
+  "withdrawn_but_real": {
+   "title": "Alert withdrawn, but vegetation really was lost",
+   "required": true,
+   "cases": [
+    "MDD-1245",
+    "MDD-1859"
+   ],
+   "backups": [
+    "MDD-2990",
+    "MDD-3412"
+   ]
+  },
+  "cloud_hold": {
+   "title": "Cloudy at first, loss visible later",
+   "required": true,
+   "cases": [
+    "MDD-0093"
+   ],
+   "backups": [
+    "MDD-1144"
+   ]
+  },
+  "seasonal": {
+   "title": "Wider area browns together",
+   "required": true,
+   "cases": [
+    "MDD-1197"
+   ],
+   "backups": [
+    "MDD-1741",
+    "MDD-2258",
+    "MDD-2818"
+   ]
+  },
+  "image_error_cloud": {
+   "title": "Cloud mistaken for forest loss",
+   "required": true,
+   "cases": [
+    "MDD-3087"
+   ],
+   "backups": [
+    "MDD-1189"
+   ]
+  },
+  "image_error_radar": {
+   "title": "Radar-only alert over unchanged forest",
+   "required": false,
+   "cases": [
+    "MDD-3414"
+   ],
+   "backups": [
+    "MDD-2254",
+    "MDD-2842",
+    "MDD-3417"
+   ]
+  },
+  "river": {
+   "title": "River level or sandbar change",
+   "required": false,
+   "cases": [
+    "MDD-0535"
+   ],
+   "backups": [
+    "MDD-1661",
+    "MDD-2147"
+   ]
+  },
+  "unclear": {
+   "title": "Real change, cause unknown",
+   "required": true,
+   "cases": [
+    "MDD-0524"
+   ],
+   "backups": []
+  }
+ },
+ "withdrawn_audit_counts": {
+  "unchanged_forest": 10,
+  "seasonal": 7,
+  "river": 3,
+  "already_open": 3,
+  "visible_loss": 6
+ },
+ "cases": [
+  {
+   "id": "MDD-0235",
+   "story": "clearing_escalate",
+   "role": "demo",
+   "note": "Mine pits spread along a creek inside Tambopata National Reserve between 31 Aug and 10 Oct.",
+   "lon": -70.020118,
+   "lat": -13.030272,
+   "area_ha": 4.6,
+   "first_date": "2025-08-06",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.742,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 253,
+    "slope_deg": 4.7,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.866,
+    "ndvi_after": 0.083,
+    "change": -0.783,
+    "change_vs_surroundings": -0.748,
+    "lowest": 0.083,
+    "ring_change_at_lowest": -0.035,
+    "gap_at_lowest": -0.748,
+    "nbr_after": 0.242,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-10-10"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0414",
+   "story": "clearing_escalate",
+   "role": "backup",
+   "note": null,
+   "lon": -70.022435,
+   "lat": -13.024252,
+   "area_ha": 3.32,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.509,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 250,
+    "slope_deg": 4.7,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.867,
+    "ndvi_after": 0.034,
+    "change": -0.833,
+    "change_vs_surroundings": -0.781,
+    "lowest": 0.022,
+    "ring_change_at_lowest": -0.06,
+    "gap_at_lowest": -0.785,
+    "nbr_after": 0.275,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-10-10",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0063",
+   "story": "clearing_escalate",
+   "role": "backup",
+   "note": null,
+   "lon": -69.483333,
+   "lat": -12.812513,
+   "area_ha": 8.45,
+   "first_date": "2025-08-06",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.001,
+   "high_conf_frac": 0.951,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 242,
+    "slope_deg": 2.6,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.856,
+    "ndvi_after": 0.299,
+    "change": -0.557,
+    "change_vs_surroundings": -0.518,
+    "lowest": 0.299,
+    "ring_change_at_lowest": -0.039,
+    "gap_at_lowest": -0.518,
+    "nbr_after": 0.005,
+    "first_look_date": "2025-08-23",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-24",
+     "2025-07-31",
+     "2025-08-03",
+     "2025-08-23",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-27",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0140",
+   "story": "clearing_escalate",
+   "role": "backup",
+   "note": null,
+   "lon": -69.873261,
+   "lat": -12.943961,
+   "area_ha": 5.99,
+   "first_date": "2025-08-11",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.004,
+   "high_conf_frac": 0.938,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 244,
+    "slope_deg": 2.8,
+    "shade_2025-08-03": {
+     "cos_i": 0.75,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.86,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.847,
+    "ndvi_after": 0.415,
+    "change": -0.432,
+    "change_vs_surroundings": -0.415,
+    "lowest": 0.387,
+    "ring_change_at_lowest": -0.007,
+    "gap_at_lowest": -0.453,
+    "nbr_after": 0.197,
+    "first_look_date": "2025-08-11",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-22",
+     "2025-07-27",
+     "2025-07-31",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-09",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-09-27",
+     "2025-10-10",
+     "2025-10-17",
+     "2025-10-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0280",
+   "story": "clearing_escalate",
+   "role": "backup",
+   "note": null,
+   "lon": -70.445065,
+   "lat": -12.737596,
+   "area_ha": 4.17,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.035,
+   "high_conf_frac": 0.906,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 294,
+    "slope_deg": 2.6,
+    "shade_2025-08-03": {
+     "cos_i": 0.76,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.869,
+    "ndvi_after": 0.419,
+    "change": -0.45,
+    "change_vs_surroundings": -0.418,
+    "lowest": 0.404,
+    "ring_change_at_lowest": -0.006,
+    "gap_at_lowest": -0.459,
+    "nbr_after": 0.211,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0489",
+   "story": "cleared_then_burned",
+   "role": "demo",
+   "note": "Forest strip felled by 28 Aug, burned by 27 Sep. Fire hotspots nearby may belong to neighbouring fields.",
+   "lon": -69.499297,
+   "lat": -12.801967,
+   "area_ha": 3.04,
+   "first_date": "2025-08-01",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.957,
+   "protected": [],
+   "fire": {
+    "hotspots": 14,
+    "first": "2025-08-17"
+   },
+   "terrain": {
+    "elev_m": 244,
+    "slope_deg": 3.8,
+    "shade_2025-08-03": {
+     "cos_i": 0.78,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.88,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.836,
+    "ndvi_after": 0.113,
+    "change": -0.723,
+    "change_vs_surroundings": -0.671,
+    "lowest": 0.09,
+    "ring_change_at_lowest": -0.068,
+    "gap_at_lowest": -0.678,
+    "nbr_after": -0.346,
+    "first_look_date": "2025-08-03",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-24",
+     "2025-07-31",
+     "2025-08-03",
+     "2025-08-23",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-09-02",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-27",
+     "2025-10-17",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0035",
+   "story": "cleared_then_burned",
+   "role": "backup",
+   "note": null,
+   "lon": -70.459399,
+   "lat": -12.667011,
+   "area_ha": 12.32,
+   "first_date": "2025-08-01",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.015,
+   "high_conf_frac": 0.962,
+   "protected": [],
+   "fire": {
+    "hotspots": 27,
+    "first": "2025-08-20"
+   },
+   "terrain": {
+    "elev_m": 282,
+    "slope_deg": 4.0,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.83,
+    "ndvi_after": 0.251,
+    "change": -0.579,
+    "change_vs_surroundings": -0.563,
+    "lowest": 0.198,
+    "ring_change_at_lowest": -0.015,
+    "gap_at_lowest": -0.617,
+    "nbr_after": -0.115,
+    "first_look_date": "2025-08-01",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-10",
+     "2025-10-12",
+     "2025-10-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0445",
+   "story": "cleared_then_burned",
+   "role": "backup",
+   "note": null,
+   "lon": -70.166888,
+   "lat": -12.820296,
+   "area_ha": 3.21,
+   "first_date": "2025-08-01",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.911,
+   "protected": [],
+   "fire": {
+    "hotspots": 18,
+    "first": "2025-09-11"
+   },
+   "terrain": {
+    "elev_m": 265,
+    "slope_deg": 3.9,
+    "shade_2025-08-03": {
+     "cos_i": 0.76,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.86,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.849,
+    "ndvi_after": 0.182,
+    "change": -0.667,
+    "change_vs_surroundings": -0.62,
+    "lowest": 0.071,
+    "ring_change_at_lowest": -0.057,
+    "gap_at_lowest": -0.722,
+    "nbr_after": -0.3,
+    "first_look_date": "2025-08-01",
+    "first_look_blocked": 0.425,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-10-05",
+     "2025-10-12",
+     "2025-10-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0349",
+   "story": "cleared_then_burned",
+   "role": "backup",
+   "note": null,
+   "lon": -70.149636,
+   "lat": -12.849837,
+   "area_ha": 3.66,
+   "first_date": "2025-08-03",
+   "last_date": "2025-09-30",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.889,
+   "protected": [],
+   "fire": {
+    "hotspots": 13,
+    "first": "2025-09-04"
+   },
+   "terrain": {
+    "elev_m": 266,
+    "slope_deg": 2.6,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.857,
+    "ndvi_after": 0.26,
+    "change": -0.597,
+    "change_vs_surroundings": -0.574,
+    "lowest": 0.222,
+    "ring_change_at_lowest": -0.022,
+    "gap_at_lowest": -0.613,
+    "nbr_after": -0.112,
+    "first_look_date": "2025-08-03",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-24",
+     "2025-07-27",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-10",
+     "2025-10-20",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1245",
+   "story": "withdrawn_but_real",
+   "role": "demo",
+   "note": "Two riverside fields cut from forest and still bare on 25 Oct. No 2025 alert survives. Permission unknown.",
+   "lon": -70.560508,
+   "lat": -13.213166,
+   "area_ha": 1.5,
+   "first_date": "2025-09-01",
+   "last_date": "2025-09-01",
+   "withdrawn_frac": 0.948,
+   "high_conf_frac": 0.0,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 431,
+    "slope_deg": 4.9,
+    "shade_2025-08-03": {
+     "cos_i": 0.78,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.88,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.858,
+    "ndvi_after": 0.372,
+    "change": -0.486,
+    "change_vs_surroundings": -0.46,
+    "lowest": 0.327,
+    "ring_change_at_lowest": -0.138,
+    "gap_at_lowest": -0.393,
+    "nbr_after": 0.08,
+    "first_look_date": "2025-09-02",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-12",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1859",
+   "story": "withdrawn_but_real",
+   "role": "demo",
+   "note": "Forest beside a mine cut from 11 Aug and burned by 30 Sep. No satellite fire hotspot was recorded nearby.",
+   "lon": -70.502658,
+   "lat": -13.002258,
+   "area_ha": 1.03,
+   "first_date": "2025-08-06",
+   "last_date": "2025-09-01",
+   "withdrawn_frac": 0.983,
+   "high_conf_frac": 0.017,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 426,
+    "slope_deg": 4.6,
+    "shade_2025-08-03": {
+     "cos_i": 0.74,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.85,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.86,
+    "ndvi_after": 0.185,
+    "change": -0.675,
+    "change_vs_surroundings": -0.395,
+    "lowest": 0.048,
+    "ring_change_at_lowest": -0.416,
+    "gap_at_lowest": -0.396,
+    "nbr_after": -0.347,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 0.982,
+    "clear_dates": [
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-11",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-30",
+     "2025-10-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2990",
+   "story": "withdrawn_but_real",
+   "role": "backup",
+   "note": null,
+   "lon": -70.187573,
+   "lat": -12.873434,
+   "area_ha": 0.6,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-09",
+   "withdrawn_frac": 0.87,
+   "high_conf_frac": 0.13,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 265,
+    "slope_deg": 3.4,
+    "shade_2025-08-03": {
+     "cos_i": 0.75,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.85,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.635,
+    "ndvi_after": 0.133,
+    "change": -0.502,
+    "change_vs_surroundings": -0.479,
+    "lowest": 0.121,
+    "ring_change_at_lowest": -0.023,
+    "gap_at_lowest": -0.491,
+    "nbr_after": 0.085,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20"
+    ]
+   }
+  },
+  {
+   "id": "MDD-3412",
+   "story": "withdrawn_but_real",
+   "role": "backup",
+   "note": null,
+   "lon": -70.3546,
+   "lat": -13.047999,
+   "area_ha": 0.51,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-10",
+   "withdrawn_frac": 0.814,
+   "high_conf_frac": 0.186,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 348,
+    "slope_deg": 4.6,
+    "shade_2025-08-03": {
+     "cos_i": 0.75,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.85,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.885,
+    "ndvi_after": 0.584,
+    "change": -0.301,
+    "change_vs_surroundings": -0.251,
+    "lowest": 0.401,
+    "ring_change_at_lowest": -0.043,
+    "gap_at_lowest": -0.441,
+    "nbr_after": 0.292,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-10",
+     "2025-10-12"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0093",
+   "story": "cloud_hold",
+   "role": "demo",
+   "note": "Site under cloud on the first alert date (16 Aug); clearing obvious on 31 Aug.",
+   "lon": -70.382409,
+   "lat": -12.880379,
+   "area_ha": 7.12,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-30",
+   "withdrawn_frac": 0.005,
+   "high_conf_frac": 0.946,
+   "protected": [],
+   "fire": {
+    "hotspots": 2,
+    "first": "2025-10-01"
+   },
+   "terrain": {
+    "elev_m": 328,
+    "slope_deg": 3.1,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.87,
+    "ndvi_after": 0.423,
+    "change": -0.447,
+    "change_vs_surroundings": -0.428,
+    "lowest": 0.392,
+    "ring_change_at_lowest": -0.045,
+    "gap_at_lowest": -0.433,
+    "nbr_after": 0.148,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-20",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1144",
+   "story": "cloud_hold",
+   "role": "backup",
+   "note": null,
+   "lon": -70.432277,
+   "lat": -13.248927,
+   "area_ha": 1.62,
+   "first_date": "2025-08-05",
+   "last_date": "2025-09-22",
+   "withdrawn_frac": 0.027,
+   "high_conf_frac": 0.781,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 501,
+    "slope_deg": 18.5,
+    "shade_2025-08-03": {
+     "cos_i": 0.54,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.68,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.881,
+    "ndvi_after": 0.39,
+    "change": -0.491,
+    "change_vs_surroundings": -0.441,
+    "lowest": 0.374,
+    "ring_change_at_lowest": -0.033,
+    "gap_at_lowest": -0.474,
+    "nbr_after": 0.099,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-08-03",
+     "2025-08-21",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-10-12",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1197",
+   "story": "seasonal",
+   "role": "demo",
+   "note": "Low-lying forest browns across a wide area in September, inside Tambopata National Reserve.",
+   "lon": -69.329524,
+   "lat": -12.862473,
+   "area_ha": 1.56,
+   "first_date": "2025-09-12",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.861,
+   "high_conf_frac": 0.25,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 198,
+    "slope_deg": 1.2,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.829,
+    "ndvi_after": 0.704,
+    "change": -0.125,
+    "change_vs_surroundings": -0.027,
+    "lowest": 0.695,
+    "ring_change_at_lowest": -0.114,
+    "gap_at_lowest": -0.02,
+    "nbr_after": 0.497,
+    "first_look_date": "2025-09-12",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-24",
+     "2025-07-31",
+     "2025-08-03",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-17",
+     "2025-09-19",
+     "2025-09-27"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1741",
+   "story": "seasonal",
+   "role": "backup",
+   "note": null,
+   "lon": -69.332786,
+   "lat": -12.867326,
+   "area_ha": 1.1,
+   "first_date": "2025-09-19",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.89,
+   "high_conf_frac": 0.134,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 199,
+    "slope_deg": 1.3,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.825,
+    "ndvi_after": 0.705,
+    "change": -0.12,
+    "change_vs_surroundings": -0.05,
+    "lowest": 0.612,
+    "ring_change_at_lowest": -0.098,
+    "gap_at_lowest": -0.115,
+    "nbr_after": 0.454,
+    "first_look_date": "2025-09-19",
+    "first_look_blocked": 0.6,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-24",
+     "2025-07-31",
+     "2025-08-03",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-17",
+     "2025-09-27",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2258",
+   "story": "seasonal",
+   "role": "backup",
+   "note": null,
+   "lon": -70.636039,
+   "lat": -12.523773,
+   "area_ha": 0.82,
+   "first_date": "2025-09-10",
+   "last_date": "2025-09-20",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.064,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 276,
+    "slope_deg": 4.4,
+    "shade_2025-08-03": {
+     "cos_i": 0.76,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.86,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.859,
+    "ndvi_after": 0.804,
+    "change": -0.054,
+    "change_vs_surroundings": -0.032,
+    "lowest": 0.717,
+    "ring_change_at_lowest": -0.05,
+    "gap_at_lowest": -0.091,
+    "nbr_after": 0.589,
+    "first_look_date": "2025-09-10",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-17",
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-10-05",
+     "2025-10-10",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2818",
+   "story": "seasonal",
+   "role": "backup",
+   "note": null,
+   "lon": -69.22833,
+   "lat": -13.077597,
+   "area_ha": 0.64,
+   "first_date": "2025-08-30",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.919,
+   "high_conf_frac": 0.081,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 230,
+    "slope_deg": 5.5,
+    "shade_2025-08-03": {
+     "cos_i": 0.81,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.89,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.87,
+    "ndvi_after": 0.807,
+    "change": -0.063,
+    "change_vs_surroundings": -0.018,
+    "lowest": 0.704,
+    "ring_change_at_lowest": -0.064,
+    "gap_at_lowest": -0.103,
+    "nbr_after": 0.587,
+    "first_look_date": "2025-08-30",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-08-03",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-17",
+     "2025-09-27",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-3087",
+   "story": "image_error_cloud",
+   "role": "demo",
+   "note": "Optical alert dated 20 Sep; that day's image shows the site fully under cloud. Forest unchanged after.",
+   "lon": -69.926391,
+   "lat": -12.725959,
+   "area_ha": 0.57,
+   "first_date": "2025-09-20",
+   "last_date": "2025-09-20",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.0,
+   "protected": [],
+   "fire": {
+    "hotspots": 1,
+    "first": "2025-09-22"
+   },
+   "terrain": {
+    "elev_m": 231,
+    "slope_deg": 1.9,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.819,
+    "ndvi_after": 0.806,
+    "change": -0.013,
+    "change_vs_surroundings": -0.006,
+    "lowest": 0.794,
+    "ring_change_at_lowest": -0.015,
+    "gap_at_lowest": -0.009,
+    "nbr_after": 0.631,
+    "first_look_date": "2025-09-20",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-24",
+     "2025-07-27",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-15",
+     "2025-10-10",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1189",
+   "story": "image_error_cloud",
+   "role": "backup",
+   "note": null,
+   "lon": -70.695949,
+   "lat": -12.57002,
+   "area_ha": 1.56,
+   "first_date": "2025-09-20",
+   "last_date": "2025-09-20",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.0,
+   "protected": [
+    "Reserva Comunal Amarakaeri"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 296,
+    "slope_deg": 3.3,
+    "shade_2025-08-03": {
+     "cos_i": 0.75,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.86,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.856,
+    "ndvi_after": 0.836,
+    "change": -0.02,
+    "change_vs_surroundings": 0.005,
+    "lowest": 0.814,
+    "ring_change_at_lowest": -0.045,
+    "gap_at_lowest": 0.003,
+    "nbr_after": 0.661,
+    "first_look_date": "2025-09-20",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-17",
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-31",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-10-10",
+     "2025-10-12",
+     "2025-10-20",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-3414",
+   "story": "image_error_radar",
+   "role": "demo",
+   "note": "Alert came only from radar, on a 25 degree slope. Clear images on 3 and 6 Aug show unchanged forest.",
+   "lon": -70.917735,
+   "lat": -13.071494,
+   "area_ha": 0.51,
+   "first_date": "2025-08-05",
+   "last_date": "2025-08-05",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.0,
+   "protected": [
+    "Reserva Comunal Amarakaeri"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 666,
+    "slope_deg": 25.2,
+    "shade_2025-08-03": {
+     "cos_i": 0.53,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.69,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.893,
+    "ndvi_after": 0.858,
+    "change": -0.035,
+    "change_vs_surroundings": 0.007,
+    "lowest": 0.833,
+    "ring_change_at_lowest": -0.069,
+    "gap_at_lowest": 0.009,
+    "nbr_after": 0.668,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-20",
+     "2025-10-12",
+     "2025-10-20",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2254",
+   "story": "image_error_radar",
+   "role": "backup",
+   "note": null,
+   "lon": -70.527549,
+   "lat": -13.2384,
+   "area_ha": 0.83,
+   "first_date": "2025-08-05",
+   "last_date": "2025-09-22",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.208,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 452,
+    "slope_deg": 6.8,
+    "shade_2025-08-03": {
+     "cos_i": 0.79,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.887,
+    "ndvi_after": 0.853,
+    "change": -0.034,
+    "change_vs_surroundings": -0.006,
+    "lowest": 0.831,
+    "ring_change_at_lowest": -0.058,
+    "gap_at_lowest": 0.002,
+    "nbr_after": 0.65,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-10-05",
+     "2025-10-12",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2842",
+   "story": "image_error_radar",
+   "role": "backup",
+   "note": null,
+   "lon": -70.642734,
+   "lat": -12.931748,
+   "area_ha": 0.63,
+   "first_date": "2025-08-17",
+   "last_date": "2025-09-23",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.0,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 371,
+    "slope_deg": 8.9,
+    "shade_2025-08-03": {
+     "cos_i": 0.8,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.88,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.9,
+    "ndvi_after": 0.856,
+    "change": -0.044,
+    "change_vs_surroundings": 0.001,
+    "lowest": 0.837,
+    "ring_change_at_lowest": -0.066,
+    "gap_at_lowest": 0.003,
+    "nbr_after": 0.673,
+    "first_look_date": "2025-08-21",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-27",
+     "2025-08-01",
+     "2025-08-03",
+     "2025-08-11",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15"
+    ]
+   }
+  },
+  {
+   "id": "MDD-3417",
+   "story": "image_error_radar",
+   "role": "backup",
+   "note": null,
+   "lon": -70.530467,
+   "lat": -13.253605,
+   "area_ha": 0.51,
+   "first_date": "2025-08-05",
+   "last_date": "2025-09-22",
+   "withdrawn_frac": 1.0,
+   "high_conf_frac": 0.305,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 537,
+    "slope_deg": 11.5,
+    "shade_2025-08-03": {
+     "cos_i": 0.72,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.83,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.86,
+    "ndvi_after": 0.831,
+    "change": -0.029,
+    "change_vs_surroundings": 0.014,
+    "lowest": 0.786,
+    "ring_change_at_lowest": -0.094,
+    "gap_at_lowest": 0.02,
+    "nbr_after": 0.684,
+    "first_look_date": "2025-08-06",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-08-23",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-12",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0535",
+   "story": "river",
+   "role": "demo",
+   "note": "Sandbar covered and exposed as the river rises and falls. There was no forest here before the alert.",
+   "lon": -70.206027,
+   "lat": -12.583759,
+   "area_ha": 2.86,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-01",
+   "withdrawn_frac": 0.064,
+   "high_conf_frac": 0.055,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 234,
+    "slope_deg": 4.3,
+    "shade_2025-08-03": {
+     "cos_i": 0.74,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.85,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": -0.037,
+    "ndvi_after": -0.086,
+    "change": -0.049,
+    "change_vs_surroundings": -0.036,
+    "lowest": -0.108,
+    "ring_change_at_lowest": -0.013,
+    "gap_at_lowest": -0.058,
+    "nbr_after": 0.675,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-26",
+     "2025-08-31",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-10",
+     "2025-10-12",
+     "2025-10-20",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-1661",
+   "story": "river",
+   "role": "backup",
+   "note": null,
+   "lon": -70.195298,
+   "lat": -12.587444,
+   "area_ha": 1.15,
+   "first_date": "2025-08-16",
+   "last_date": "2025-09-09",
+   "withdrawn_frac": 0.0,
+   "high_conf_frac": 0.364,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 235,
+    "slope_deg": 3.5,
+    "shade_2025-08-03": {
+     "cos_i": 0.75,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.86,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": -0.001,
+    "ndvi_after": -0.045,
+    "change": -0.044,
+    "change_vs_surroundings": -0.04,
+    "lowest": -0.058,
+    "ring_change_at_lowest": 0.001,
+    "gap_at_lowest": -0.058,
+    "nbr_after": 0.332,
+    "first_look_date": "2025-08-16",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-31",
+     "2025-09-05",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-10",
+     "2025-10-12",
+     "2025-10-20",
+     "2025-10-25"
+    ]
+   }
+  },
+  {
+   "id": "MDD-2147",
+   "story": "river",
+   "role": "backup",
+   "note": null,
+   "lon": -69.64169,
+   "lat": -12.732154,
+   "area_ha": 0.87,
+   "first_date": "2025-09-10",
+   "last_date": "2025-09-18",
+   "withdrawn_frac": 0.96,
+   "high_conf_frac": 0.04,
+   "protected": [],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 193,
+    "slope_deg": 0.0,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.024,
+    "ndvi_after": -0.019,
+    "change": -0.043,
+    "change_vs_surroundings": -0.033,
+    "lowest": -0.198,
+    "ring_change_at_lowest": -0.002,
+    "gap_at_lowest": -0.22,
+    "nbr_after": 0.56,
+    "first_look_date": "2025-09-12",
+    "first_look_blocked": 0.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-31",
+     "2025-08-03",
+     "2025-08-23",
+     "2025-08-30",
+     "2025-09-02",
+     "2025-09-07",
+     "2025-09-12",
+     "2025-09-17",
+     "2025-09-27",
+     "2025-10-22"
+    ]
+   }
+  },
+  {
+   "id": "MDD-0524",
+   "story": "unclear",
+   "role": "demo",
+   "note": "A narrow line opens in remote forest in September. Could be wind damage or a trail; imagery cannot say.",
+   "lon": -69.853778,
+   "lat": -13.057113,
+   "area_ha": 2.93,
+   "first_date": "2025-08-18",
+   "last_date": "2025-09-27",
+   "withdrawn_frac": 0.246,
+   "high_conf_frac": 0.538,
+   "protected": [
+    "Reserva Nacional Tambopata"
+   ],
+   "fire": {
+    "hotspots": 0,
+    "first": null
+   },
+   "terrain": {
+    "elev_m": 244,
+    "slope_deg": 4.0,
+    "shade_2025-08-03": {
+     "cos_i": 0.77,
+     "cast_frac": 0.0
+    },
+    "shade_2025-09-10": {
+     "cos_i": 0.87,
+     "cast_frac": 0.0
+    }
+   },
+   "measured": {
+    "ndvi_before": 0.879,
+    "ndvi_after": 0.779,
+    "change": -0.1,
+    "change_vs_surroundings": -0.078,
+    "lowest": 0.738,
+    "ring_change_at_lowest": -0.067,
+    "gap_at_lowest": -0.075,
+    "nbr_after": 0.543,
+    "first_look_date": "2025-08-18",
+    "first_look_blocked": 1.0,
+    "clear_dates": [
+     "2025-07-19",
+     "2025-07-21",
+     "2025-07-22",
+     "2025-07-27",
+     "2025-08-03",
+     "2025-08-06",
+     "2025-08-11",
+     "2025-08-16",
+     "2025-08-21",
+     "2025-08-28",
+     "2025-08-30",
+     "2025-08-31",
+     "2025-09-02",
+     "2025-09-07",
+     "2025-09-09",
+     "2025-09-10",
+     "2025-09-12",
+     "2025-09-15",
+     "2025-09-20",
+     "2025-09-27",
+     "2025-09-30",
+     "2025-10-05",
+     "2025-10-10",
+     "2025-10-20"
+    ]
+   }
+  }
+ ]
+}

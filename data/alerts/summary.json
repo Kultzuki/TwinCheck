@@ -1,0 +1,22 @@
+{
+ "versions": {
+  "as_seen": "v20251001",
+  "current": "v20261223"
+ },
+ "window": [
+  "2025-08-01",
+  "2025-09-30"
+ ],
+ "pixel_m": 9.315,
+ "as_seen_px": 1016925,
+ "current_px": 929338,
+ "withdrawn_px": 137858,
+ "redated_px": 77012,
+ "withdrawn_rate_low_conf": 0.3766,
+ "withdrawn_rate_high_conf": 0.0103,
+ "low_conf_px_as_seen": 347694,
+ "clusters": 3457,
+ "clusters_mostly_withdrawn": 29,
+ "recent_clusters": 1485,
+ "recent_low_conf_share": 0.378
+}
