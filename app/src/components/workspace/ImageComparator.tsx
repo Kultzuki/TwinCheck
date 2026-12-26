@@ -1,0 +1,539 @@
+"use client";
+
+import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  Cloud,
+  Columns2,
+  Eye,
+  Focus,
+  Image as ImageIcon,
+  Maximize2,
+  Minimize2,
+  MoveHorizontal,
+  RotateCcw,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
+import type { CaseDetail, GeoJSONGeometry, ObservationAsset, TimelineStep } from "@/lib/types";
+import { describeVisibility, formatHumanDate } from "@/lib/plain-language";
+
+type CompareMode = "swipe" | "side_by_side" | "single";
+
+interface ImageComparatorProps {
+  caseData: CaseDetail;
+  activeStep: TimelineStep;
+  availableObservations: ObservationAsset[];
+  beforeDate: string;
+  afterDate: string;
+  onChangeBefore: (d: string) => void;
+  onChangeAfter: (d: string) => void;
+  showChangeOverlay: boolean;
+  onToggleChangeOverlay: (v: boolean) => void;
+  scientificMode?: boolean;
+}
+
+function outlineToSvgPaths(
+  geom: GeoJSONGeometry | null,
+  bbox: [number, number, number, number]
+): string[] {
+  if (!geom) return [];
+  const [w, s, e, n] = bbox;
+  const mercY = (lat: number) =>
+    Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const myS = mercY(s);
+  const myN = mercY(n);
+
+  const toXY = ([lon, lat]: [number, number]): [number, number] => {
+    const x = ((lon - w) / Math.max(1e-9, e - w)) * 100;
+    const y = ((myN - mercY(lat)) / Math.max(1e-9, myN - myS)) * 100;
+    return [x, y];
+  };
+
+  const ringToPath = (ring: [number, number][]) =>
+    ring
+      .map((pt, i) => {
+        const [x, y] = toXY(pt);
+        return `${i === 0 ? "M" : "L"}${x.toFixed(3)},${y.toFixed(3)}`;
+      })
+      .join(" ") + " Z";
+
+  const paths: string[] = [];
+  if (geom.type === "Polygon") {
+    for (const r of geom.coordinates as [number, number][][]) paths.push(ringToPath(r));
+  } else if (geom.type === "MultiPolygon") {
+    for (const p of geom.coordinates as [number, number][][][]) {
+      for (const r of p) paths.push(ringToPath(r));
+    }
+  }
+  return paths;
+}
+
+export function ImageComparator({
+  caseData,
+  activeStep,
+  availableObservations,
+  beforeDate,
+  afterDate,
+  onChangeBefore,
+  onChangeAfter,
+  showChangeOverlay,
+  onToggleChangeOverlay,
+  scientificMode = false,
+}: ImageComparatorProps) {
+  const [mode, setMode] = useState<CompareMode>("swipe");
+  const [splitPct, setSplitPct] = useState(50);
+  const [zoom, setZoom] = useState(1.85);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [showOutline, setShowOutline] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+
+  const draggingPanRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
+  const draggingSplitRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const beforeObs =
+    availableObservations.find((o) => o.date === beforeDate) ?? availableObservations[0];
+  const afterObs =
+    availableObservations.find((o) => o.date === afterDate) ??
+    availableObservations[availableObservations.length - 1];
+
+  const activeOutline = useMemo(() => {
+    return (
+      caseData.outlines[activeStep.outline_date]?.geometry ??
+      Object.values(caseData.outlines)[0]?.geometry ??
+      null
+    );
+  }, [caseData.outlines, activeStep.outline_date]);
+
+  const outlinePaths = useMemo(
+    () => outlineToSvgPaths(activeOutline, caseData.bounds.chip_bbox),
+    [activeOutline, caseData.bounds.chip_bbox]
+  );
+
+  const zoomToOutline = useCallback(() => {
+    setZoom(2.5);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
+  const resetView = useCallback(() => {
+    setZoom(1.0);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
+  const handlePointerDownStage = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('[data-role="swipe-handle"]')) return;
+    draggingPanRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: pan.x,
+      origY: pan.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMoveStage = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (draggingSplitRef.current && stageRef.current) {
+      const rect = stageRef.current.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      setSplitPct(Math.max(5, Math.min(95, pct)));
+      return;
+    }
+    if (!draggingPanRef.current) return;
+    const dx = e.clientX - draggingPanRef.current.startX;
+    const dy = e.clientY - draggingPanRef.current.startY;
+    setPan({ x: draggingPanRef.current.origX + dx, y: draggingPanRef.current.origY + dy });
+  };
+
+  const handlePointerUpStage = () => {
+    draggingPanRef.current = null;
+    draggingSplitRef.current = false;
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    setZoom((z) => Math.max(1, Math.min(5, Number((z * factor).toFixed(2)))));
+  };
+
+  const transformStyle: React.CSSProperties = {
+    transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+    transformOrigin: "center center",
+  };
+
+  const renderCanvasLayer = (obs: ObservationAsset | undefined, withOverlay: boolean) => {
+    if (!obs) return null;
+    return (
+      <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#0c1411]">
+        <div
+          className="relative aspect-square h-full max-h-full max-w-full"
+          style={transformStyle}
+        >
+          <img
+            src={obs.image}
+            alt={`Satellite image of ${caseData.id} on ${formatHumanDate(obs.date)}`}
+            className="w-full h-full object-contain pointer-events-none select-none"
+            draggable={false}
+          />
+          {withOverlay && showChangeOverlay && obs.overlay && (
+            <img
+              src={obs.overlay}
+              alt="Highlighted vegetation change"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-80"
+              draggable={false}
+            />
+          )}
+          {showOutline && outlinePaths.length > 0 && (
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+            >
+              {outlinePaths.map((d, idx) => (
+                <g key={idx}>
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#000000"
+                    strokeWidth={1.1 / Math.max(1, zoom * 0.65)}
+                    strokeOpacity={0.75}
+                  />
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="#ff3b5c"
+                    strokeWidth={0.62 / Math.max(1, zoom * 0.65)}
+                  />
+                </g>
+              ))}
+            </svg>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const beforeVis = beforeObs ? describeVisibility(beforeObs.clear) : null;
+  const afterVis = afterObs ? describeVisibility(afterObs.clear) : null;
+  const hasVisibleCloud =
+    (beforeObs && beforeObs.cloud >= 0.2) || (afterObs && afterObs.cloud >= 0.2);
+
+  const wrapperClass = expanded
+    ? "fixed inset-0 z-50 bg-[#0d1613] flex flex-col"
+    : "flex flex-col w-full rounded-xl overflow-hidden border border-[var(--border-soft)] bg-[#0d1613]";
+
+  return (
+    <div className={wrapperClass}>
+      {/* Calm, Readable Controls Bar */}
+      <div className="px-3.5 py-2.5 bg-[#12221b] text-slate-100 border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5 text-[13px]">
+        {/* Mode Switch */}
+        <div className="flex items-center gap-1 bg-[#0b1511] p-1 rounded-lg border border-white/10">
+          {[
+            { id: "swipe", label: "Slider", icon: MoveHorizontal },
+            { id: "side_by_side", label: "Side by side", icon: Columns2 },
+            { id: "single", label: "Single image", icon: ImageIcon },
+          ].map((m) => {
+            const Icon = m.icon;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => setMode(m.id as CompareMode)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+                  mode === m.id
+                    ? "bg-[#1f6349] text-white"
+                    : "text-slate-300 hover:text-white hover:bg-white/5"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{m.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Human-Readable Date Selectors */}
+        <div className="flex flex-wrap items-center gap-3">
+          {mode !== "single" && (
+            <label className="inline-flex items-center gap-2">
+              <span className="text-[12px] font-semibold text-emerald-300">Before</span>
+              <select
+                value={beforeObs?.date ?? ""}
+                onChange={(e) => onChangeBefore(e.target.value)}
+                aria-label="Before comparison date"
+                className="bg-[#0b1511] border border-white/20 rounded-lg px-2.5 py-1.5 text-[12.5px] text-white"
+              >
+                {availableObservations.map((o) => (
+                  <option key={o.date} value={o.date}>
+                    {formatHumanDate(o.date, "short")}, 2025 · {describeVisibility(o.clear).shortLabel}
+                    {o.phase === "pre_alert" ? " (before alert)" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          <label className="inline-flex items-center gap-2">
+            <span className="text-[12px] font-semibold text-rose-300">
+              {mode === "single" ? "Image date" : "After"}
+            </span>
+            <select
+              value={afterObs?.date ?? ""}
+              onChange={(e) => onChangeAfter(e.target.value)}
+              aria-label="After comparison date"
+              className="bg-[#0b1511] border border-white/20 rounded-lg px-2.5 py-1.5 text-[12.5px] text-white"
+            >
+              {availableObservations.map((o) => (
+                <option key={o.date} value={o.date}>
+                  {formatHumanDate(o.date, "short")}, 2025 · {describeVisibility(o.clear).shortLabel}
+                  {o.phase === "pre_alert" ? " (before alert)" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {/* Visual Overlays & Zoom */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowOutline((v) => !v)}
+            className={`px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium border transition-colors ${
+              showOutline
+                ? "border-rose-400/60 bg-rose-950/60 text-rose-100"
+                : "border-white/15 text-slate-300 hover:text-white"
+            }`}
+          >
+            Alert outline
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleChangeOverlay(!showChangeOverlay)}
+            disabled={!afterObs?.overlay}
+            title={
+              afterObs?.overlay
+                ? "Highlight pixels where satellite data detected vegetation loss"
+                : "Change highlighting is only available on post-alert dates"
+            }
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium border transition-colors disabled:opacity-40 ${
+              showChangeOverlay && afterObs?.overlay
+                ? "border-amber-400/70 bg-amber-950/60 text-amber-100"
+                : "border-white/15 text-slate-300 hover:text-white"
+            }`}
+          >
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Highlight change</span>
+          </button>
+
+          <div className="inline-flex items-center border border-white/15 rounded-lg overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(5, Number((z + 0.5).toFixed(2))))}
+              className="p-1.5 hover:bg-white/10"
+              aria-label="Zoom in"
+              title="Zoom in"
+            >
+              <ZoomIn className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
+              className="p-1.5 hover:bg-white/10 border-l border-white/15"
+              aria-label="Zoom out"
+              title="Zoom out"
+            >
+              <ZoomOut className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={zoomToOutline}
+              className="px-2 py-1.5 hover:bg-white/10 border-l border-white/15 text-[12px] inline-flex items-center gap-1"
+              title="Center and zoom into the outlined area"
+            >
+              <Focus className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Focus</span>
+            </button>
+            <button
+              type="button"
+              onClick={resetView}
+              className="p-1.5 hover:bg-white/10 border-l border-white/15"
+              aria-label="Reset zoom and position"
+              title="Reset view"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="p-1.5 rounded-lg border border-white/15 hover:bg-white/10"
+            aria-label={expanded ? "Exit expanded view" : "Expand satellite comparison"}
+            title={expanded ? "Exit expanded view" : "Expand view"}
+          >
+            {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive Satellite Stage */}
+      <div
+        ref={stageRef}
+        className={`relative overflow-hidden cursor-grab active:cursor-grabbing ${
+          expanded ? "flex-1" : "h-[380px] sm:h-[470px] lg:h-[520px]"
+        }`}
+        onPointerDown={handlePointerDownStage}
+        onPointerMove={handlePointerMoveStage}
+        onPointerUp={handlePointerUpStage}
+        onPointerCancel={handlePointerUpStage}
+        onWheel={handleWheel}
+      >
+        {mode === "swipe" && (
+          <>
+            <div className="absolute inset-0">{renderCanvasLayer(afterObs, true)}</div>
+            <div
+              className="absolute inset-0"
+              style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+            >
+              {renderCanvasLayer(beforeObs, false)}
+            </div>
+
+            {/* Accessible Swipe Divider */}
+            <div
+              role="slider"
+              tabIndex={0}
+              aria-label="Before and after comparison divider"
+              aria-valuemin={5}
+              aria-valuemax={95}
+              aria-valuenow={Math.round(splitPct)}
+              data-role="swipe-handle"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(5, p - 4));
+                if (e.key === "ArrowRight") setSplitPct((p) => Math.min(95, p + 4));
+              }}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                draggingSplitRef.current = true;
+                stageRef.current?.setPointerCapture(e.pointerId);
+              }}
+              style={{ left: `${splitPct}%` }}
+              className="absolute top-0 bottom-0 w-1 -ml-0.5 bg-white shadow-[0_0_16px_rgba(0,0,0,0.85)] cursor-ew-resize z-20 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            >
+              <div className="w-9 h-9 rounded-full bg-white text-[#12221b] shadow-xl border-2 border-[#1f6349] flex items-center justify-center">
+                <MoveHorizontal className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </div>
+
+            {/* Clean Human-Readable Before / After Pills */}
+            {beforeObs && beforeVis && (
+              <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-emerald-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white z-10 pointer-events-none">
+                <span className="text-emerald-300 font-semibold">Before</span> ·{" "}
+                {formatHumanDate(beforeObs.date, "short")}, 2025 · {beforeVis.shortLabel}
+                {scientificMode && beforeObs.alert_ndvi !== null && (
+                  <span className="font-mono-tabular text-slate-300 ml-1.5">
+                    (NDVI {beforeObs.alert_ndvi.toFixed(2)})
+                  </span>
+                )}
+              </div>
+            )}
+            {afterObs && afterVis && (
+              <div className="absolute top-3 right-3 bg-[#101c18]/92 border border-rose-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white z-10 pointer-events-none">
+                <span className="text-rose-300 font-semibold">After</span> ·{" "}
+                {formatHumanDate(afterObs.date, "short")}, 2025 · {afterVis.shortLabel}
+                {scientificMode && afterObs.alert_ndvi !== null && (
+                  <span className="font-mono-tabular text-slate-300 ml-1.5">
+                    (NDVI {afterObs.alert_ndvi.toFixed(2)})
+                  </span>
+                )}
+              </div>
+            )}
+          </>
+        )}
+
+        {mode === "side_by_side" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 h-full divide-y sm:divide-y-0 sm:divide-x divide-white/20">
+            <div className="relative h-full">
+              {renderCanvasLayer(beforeObs, false)}
+              {beforeObs && beforeVis && (
+                <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-emerald-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none">
+                  <span className="text-emerald-300 font-semibold">Before</span> ·{" "}
+                  {formatHumanDate(beforeObs.date, "short")}, 2025 · {beforeVis.shortLabel}
+                </div>
+              )}
+            </div>
+            <div className="relative h-full">
+              {renderCanvasLayer(afterObs, true)}
+              {afterObs && afterVis && (
+                <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-rose-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none">
+                  <span className="text-rose-300 font-semibold">After</span> ·{" "}
+                  {formatHumanDate(afterObs.date, "short")}, 2025 · {afterVis.shortLabel}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {mode === "single" && (
+          <div className="relative w-full h-full">
+            {renderCanvasLayer(afterObs, true)}
+            {afterObs && afterVis && (
+              <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-white/25 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none flex items-center gap-2">
+                <span>
+                  {formatHumanDate(afterObs.date)} · {afterVis.label}
+                </span>
+                {afterObs.cloud >= 0.25 && (
+                  <span className="inline-flex items-center gap-1 text-amber-300">
+                    <Cloud className="w-3.5 h-3.5" /> Clouds present
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Plain-English Change Legend when Highlight Change is turned ON */}
+        {showChangeOverlay && afterObs?.overlay && (
+          <div className="absolute bottom-3 right-3 bg-[#101c18]/94 border border-white/15 rounded-lg px-3 py-2.5 text-[12px] text-slate-100 space-y-1.5 z-10 pointer-events-none">
+            <div className="font-semibold text-slate-300 text-[11px]">
+              Highlighted change legend
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-xs bg-[#e11d48]" />
+              <span>Repeated loss inside outline</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-xs bg-[#f59e0b]" />
+              <span>First-time drop inside outline</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-xs bg-[#f97316]" />
+              <span>Change detected nearby (within 100 m)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-xs bg-[#94a3b8]/75" />
+              <span>Hidden by cloud or shadow</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Contextual Plain-English Visual Guidance Strip */}
+      <div className="px-4 py-2.5 bg-[#12221b] border-t border-white/10 text-[13px] text-[#cfe0d7] flex flex-wrap items-center justify-between gap-2">
+        <span>
+          {mode === "swipe"
+            ? "Drag the slider left or right (or press ← / → arrow keys) to compare before and after. "
+            : "Drag to pan and scroll to zoom. "}
+          {showOutline
+            ? "The red outline marks where a possible change was detected."
+            : "Turn on Alert outline to see the flagged boundary."}
+          {hasVisibleCloud ? " White patches may be clouds hiding the ground." : ""}
+        </span>
+        {afterObs?.mode === "false_color_swir_nir_red" && (
+          <span className="text-[12px] text-amber-200">
+            Showing vegetation-enhanced satellite view for this date (green = forest, tan = bare soil).
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,28 @@
+{
+ "image": "/data/context/mdd_basemap.webp",
+ "coordinates": [
+  [
+   -71.0302137,
+   -12.312617
+  ],
+  [
+   -69.0200499,
+   -12.312617
+  ],
+  [
+   -69.0200499,
+   -13.3889593
+  ],
+  [
+   -71.0302137,
+   -13.3889593
+  ]
+ ],
+ "bbox": [
+  -71.0302137,
+  -13.3889593,
+  -69.0200499,
+  -12.312617
+ ],
+ "attribution": "Copernicus DEM GLO-30, Hansen GFC 2024 v1.12, JRC Global Surface Water"
+}

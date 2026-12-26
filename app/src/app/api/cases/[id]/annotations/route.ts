@@ -1,0 +1,72 @@
+import { NextResponse } from "next/server";
+import { loadCaseDetail } from "@/lib/data-loader";
+import { createAnnotation, getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
+import { ANNOTATION_CATEGORIES } from "@/lib/review-schema";
+import type { AnnotationCategory, GeoJSONGeometry } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params;
+  const detail = loadCaseDetail(id);
+  if (!detail) {
+    return NextResponse.json({ error: `Case ${id} not found.` }, { status: 404 });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const geometry = body.geometry as GeoJSONGeometry | undefined;
+  if (!geometry || (geometry.type !== "Polygon" && geometry.type !== "Point")) {
+    return NextResponse.json(
+      { error: "Annotation geometry must be a valid WGS84 GeoJSON Polygon or Point." },
+      { status: 400 }
+    );
+  }
+
+  const validCats = new Set(ANNOTATION_CATEGORIES.map((c) => c.value));
+  const category = String(body.category ?? "other") as AnnotationCategory;
+  if (!validCats.has(category)) {
+    return NextResponse.json({ error: "Invalid annotation category." }, { status: 400 });
+  }
+
+  const label = String(body.label ?? "").trim();
+  if (!label) {
+    return NextResponse.json({ error: "Annotation label is required." }, { status: 400 });
+  }
+
+  const imageDate = String(body.image_date ?? detail.defaults.after_date).trim();
+  const evidenceAsOf = String(body.evidence_as_of ?? detail.defaults.as_of).trim();
+  const note = String(body.note ?? "").trim();
+  const reviewerId = String(body.reviewer_id ?? "").trim() || "Reviewer-1";
+
+  const { annotation, event } = createAnnotation({
+    case_id: id,
+    image_date: imageDate,
+    evidence_as_of: evidenceAsOf,
+    geometry_type: geometry.type,
+    geometry,
+    category,
+    label,
+    note,
+    reviewer_id: reviewerId,
+  });
+
+  return NextResponse.json(
+    {
+      annotation,
+      event,
+      annotations: listAnnotationsForCase(id),
+      events: listEventsForCase(id),
+      workflow: getAllCaseStates()[id],
+    },
+    { status: 201 }
+  );
+}

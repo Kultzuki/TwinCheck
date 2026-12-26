@@ -34,3 +34,11 @@ data/labels/reviews/
 data/labels/TwinCheck_reviewer_*.zip
 data/labels/TwinCheck_reviewer_*/
 
+# Next.js web application build artifacts & local runtime database
+app/node_modules/
+app/.next/
+app/data/
+app/test-results/
+app/playwright-report/
+
+

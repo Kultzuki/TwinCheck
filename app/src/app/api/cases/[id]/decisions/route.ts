@@ -1,0 +1,116 @@
+import { NextResponse } from "next/server";
+import { loadCaseDetail } from "@/lib/data-loader";
+import { getAllCaseStates, listEventsForCase, recordDecision } from "@/lib/db";
+import { getReasonsForAction } from "@/lib/review-schema";
+import type { DecisionAction, WatchdogRule } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params;
+  const detail = loadCaseDetail(id);
+  if (!detail) {
+    return NextResponse.json({ error: `Case ${id} not found.` }, { status: 404 });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const action = body.action as DecisionAction;
+  if (!["escalate", "dismiss", "hold"].includes(action)) {
+    return NextResponse.json({ error: "Action must be escalate, dismiss, or hold." }, { status: 400 });
+  }
+
+  const reasonCode = String(body.reason_code ?? "").trim();
+  const reasons = getReasonsForAction(action);
+  const matchedReason = reasons.find((r) => r.code === reasonCode);
+  if (!matchedReason) {
+    return NextResponse.json({ error: "Please select a valid structured reason." }, { status: 400 });
+  }
+
+  const note = String(body.note ?? "").trim();
+  if (note.length < 10) {
+    return NextResponse.json(
+      { error: "Please enter a meaningful explanation (at least 10 characters)." },
+      { status: 400 }
+    );
+  }
+
+  const reviewerId = String(body.reviewer_id ?? "").trim() || "Reviewer-1";
+  const evidenceAsOf = String(body.evidence_as_of ?? detail.defaults.as_of).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(evidenceAsOf)) {
+    return NextResponse.json({ error: "Invalid evidence_as_of date." }, { status: 400 });
+  }
+
+  const expectedOutcome =
+    body.expected_outcome !== undefined && body.expected_outcome !== null
+      ? String(body.expected_outcome).trim() || null
+      : null;
+
+  if ((action === "dismiss" || action === "hold") && (!expectedOutcome || expectedOutcome.length < 8)) {
+    return NextResponse.json(
+      {
+        error:
+          "Dismissals and holds require a testable expected future outcome so Watchdog can check new satellite evidence.",
+      },
+      { status: 400 }
+    );
+  }
+
+  const nextReviewDate =
+    body.next_review_date && /^\d{4}-\d{2}-\d{2}$/.test(String(body.next_review_date))
+      ? String(body.next_review_date)
+      : null;
+
+  const evidenceRefs = Array.isArray(body.evidence_refs)
+    ? body.evidence_refs.map((v) => String(v)).slice(0, 30)
+    : [];
+  const annotationIds = Array.isArray(body.annotation_ids)
+    ? body.annotation_ids.map((v) => String(v)).slice(0, 50)
+    : [];
+
+  // Determine the engine's reading as of the exact date reviewed (no future leakage)
+  const stepAtDate =
+    [...detail.timeline].reverse().find((s) => s.as_of <= evidenceAsOf) ?? detail.timeline[0];
+
+  const watchdogRule: WatchdogRule | null =
+    action === "dismiss" || action === "hold"
+      ? {
+          reason_code: matchedReason.code,
+          expected_outcome: expectedOutcome!,
+          check_after_date: nextReviewDate,
+          baseline_reading: stepAtDate ? stepAtDate.reading : detail.final.reading,
+          baseline_as_of: evidenceAsOf,
+          reopen_trigger_hint:
+            matchedReason.reopenTriggerHint ??
+            "Reopen if new usable satellite evidence contradicts this decision.",
+        }
+      : null;
+
+  const event = recordDecision({
+    case_id: id,
+    action,
+    reason_code: matchedReason.code,
+    reason_label: matchedReason.label,
+    note,
+    reviewer_id: reviewerId,
+    evidence_as_of: evidenceAsOf,
+    evidence_refs: evidenceRefs,
+    annotation_ids: annotationIds,
+    expected_outcome: expectedOutcome,
+    watchdog_rule: watchdogRule,
+    next_review_date: nextReviewDate,
+  });
+
+  const events = listEventsForCase(id);
+  const workflow = getAllCaseStates()[id];
+
+  return NextResponse.json({ event, events, workflow }, { status: 201 });
+}

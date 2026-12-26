@@ -1,0 +1,3931 @@
+{
+ "id": "MDD-2990",
+ "story": "withdrawn_but_real",
+ "role": "backup",
+ "lon": -70.187573,
+ "lat": -12.873434,
+ "area_ha": 0.6,
+ "first_date": "2025-08-16",
+ "raw_first_date": "2025-08-16",
+ "last_date": "2025-09-09",
+ "high_conf_frac": 0.13,
+ "protected": [],
+ "terrain": {
+  "elev_m": 265,
+  "slope_deg": 3.4,
+  "shade_2025-08-03": {
+   "cos_i": 0.75,
+   "cast_frac": 0.0
+  },
+  "shade_2025-09-10": {
+   "cos_i": 0.85,
+   "cast_frac": 0.0
+  }
+ },
+ "water_m": 7168,
+ "road_m": 20,
+ "treecover_2000_pct": 100.0,
+ "prior_loss_share": 1.0,
+ "season_prior_ndvi": -0.334,
+ "retrospective": {
+  "withdrawn_frac": 0.87,
+  "snapshot_as_seen": "v20251001",
+  "snapshot_current": "v20261223",
+  "curation_note": null,
+  "disclaimer": "Withdrawal status compares the 2025-10-01 and 2026-12-23 alert snapshots and was NOT known during 2025 historical review."
+ },
+ "priority": {
+  "score": 16,
+  "tier": "Low",
+  "method": "Deterministic point rubric (not an ML probability)",
+  "factors": [
+   {
+    "key": "insufficient_evidence",
+    "label": "Insufficient imagery — needs follow-up check",
+    "points": 16
+   }
+  ]
+ },
+ "defaults": {
+  "before_date": "2025-08-11",
+  "after_date": "2025-09-20",
+  "as_of": "2025-10-31"
+ },
+ "bounds": {
+  "chip_coordinates": [
+   [
+    -70.1994661,
+    -12.861836
+   ],
+   [
+    -70.175767,
+    -12.861836
+   ],
+   [
+    -70.175767,
+    -12.8850875
+   ],
+   [
+    -70.1994661,
+    -12.8850875
+   ]
+  ],
+  "chip_bbox": [
+   -70.1994661,
+   -12.8850875,
+   -70.175767,
+   -12.861836
+  ],
+  "wide_coordinates": [
+   [
+    -70.2407649,
+    -12.8209617
+   ],
+   [
+    -70.1341187,
+    -12.8209617
+   ],
+   [
+    -70.1341187,
+    -12.9255933
+   ],
+   [
+    -70.2407649,
+    -12.9255933
+   ]
+  ],
+  "wide_bbox": [
+   -70.2407649,
+   -12.9255933,
+   -70.1341187,
+   -12.8209617
+  ],
+  "wide_pre_image": "/data/cases/MDD-2990/img/wide_pre.webp",
+  "wide_post_image": "/data/cases/MDD-2990/img/wide_post.webp",
+  "wide_post_date": "2025-09-20"
+ },
+ "outlines": {
+  "2025-08-16": {
+   "date": "2025-08-16",
+   "area_ha": 0.16,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -70.18817,
+        -12.87364
+       ],
+       [
+        -70.188171,
+        -12.873821
+       ],
+       [
+        -70.187986,
+        -12.873822
+       ],
+       [
+        -70.187987,
+        -12.874003
+       ],
+       [
+        -70.188356,
+        -12.874001
+       ],
+       [
+        -70.188354,
+        -12.873639
+       ],
+       [
+        -70.18817,
+        -12.87364
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.18706,
+        -12.872741
+       ],
+       [
+        -70.187061,
+        -12.872922
+       ],
+       [
+        -70.187245,
+        -12.872921
+       ],
+       [
+        -70.187244,
+        -12.87274
+       ],
+       [
+        -70.18706,
+        -12.872741
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  "2025-09-09": {
+   "date": "2025-09-09",
+   "area_ha": 0.36,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -70.187066,
+        -12.874007
+       ],
+       [
+        -70.187434,
+        -12.874005
+       ],
+       [
+        -70.187433,
+        -12.873824
+       ],
+       [
+        -70.187065,
+        -12.873826
+       ],
+       [
+        -70.187066,
+        -12.874007
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.187986,
+        -12.873822
+       ],
+       [
+        -70.187987,
+        -12.874003
+       ],
+       [
+        -70.188356,
+        -12.874001
+       ],
+       [
+        -70.188354,
+        -12.873639
+       ],
+       [
+        -70.18817,
+        -12.87364
+       ],
+       [
+        -70.188171,
+        -12.873821
+       ],
+       [
+        -70.187986,
+        -12.873822
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.187985,
+        -12.873641
+       ],
+       [
+        -70.187985,
+        -12.87346
+       ],
+       [
+        -70.1878,
+        -12.873461
+       ],
+       [
+        -70.187801,
+        -12.873642
+       ],
+       [
+        -70.187985,
+        -12.873641
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.187616,
+        -12.873462
+       ],
+       [
+        -70.1878,
+        -12.873461
+       ],
+       [
+        -70.187799,
+        -12.87328
+       ],
+       [
+        -70.187615,
+        -12.873281
+       ],
+       [
+        -70.187616,
+        -12.873462
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.187247,
+        -12.873464
+       ],
+       [
+        -70.187247,
+        -12.873283
+       ],
+       [
+        -70.187062,
+        -12.873284
+       ],
+       [
+        -70.187063,
+        -12.873464
+       ],
+       [
+        -70.187247,
+        -12.873464
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -70.187245,
+        -12.872921
+       ],
+       [
+        -70.187244,
+        -12.87274
+       ],
+       [
+        -70.18706,
+        -12.872741
+       ],
+       [
+        -70.187061,
+        -12.872922
+       ],
+       [
+        -70.187245,
+        -12.872921
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "nearby_band_geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     -70.18724,
+     -12.871836
+    ],
+    [
+     -70.187241,
+     -12.872017
+    ],
+    [
+     -70.187425,
+     -12.872016
+    ],
+    [
+     -70.187426,
+     -12.872197
+    ],
+    [
+     -70.18761,
+     -12.872196
+    ],
+    [
+     -70.187611,
+     -12.872377
+    ],
+    [
+     -70.187795,
+     -12.872376
+    ],
+    [
+     -70.187796,
+     -12.872557
+    ],
+    [
+     -70.18798,
+     -12.872556
+    ],
+    [
+     -70.187981,
+     -12.872737
+    ],
+    [
+     -70.18835,
+     -12.872735
+    ],
+    [
+     -70.188351,
+     -12.872916
+    ],
+    [
+     -70.188535,
+     -12.872915
+    ],
+    [
+     -70.188536,
+     -12.873096
+    ],
+    [
+     -70.18872,
+     -12.873095
+    ],
+    [
+     -70.188721,
+     -12.873276
+    ],
+    [
+     -70.188905,
+     -12.873275
+    ],
+    [
+     -70.188906,
+     -12.873456
+    ],
+    [
+     -70.18909,
+     -12.873455
+    ],
+    [
+     -70.189091,
+     -12.873636
+    ],
+    [
+     -70.189276,
+     -12.873635
+    ],
+    [
+     -70.189277,
+     -12.873997
+    ],
+    [
+     -70.189093,
+     -12.873998
+    ],
+    [
+     -70.189094,
+     -12.874179
+    ],
+    [
+     -70.18891,
+     -12.874179
+    ],
+    [
+     -70.18891,
+     -12.87436
+    ],
+    [
+     -70.188726,
+     -12.874361
+    ],
+    [
+     -70.188727,
+     -12.874542
+    ],
+    [
+     -70.188543,
+     -12.874543
+    ],
+    [
+     -70.188543,
+     -12.874723
+    ],
+    [
+     -70.188359,
+     -12.874724
+    ],
+    [
+     -70.18836,
+     -12.874905
+    ],
+    [
+     -70.187991,
+     -12.874907
+    ],
+    [
+     -70.187991,
+     -12.874726
+    ],
+    [
+     -70.187806,
+     -12.874727
+    ],
+    [
+     -70.187805,
+     -12.874546
+    ],
+    [
+     -70.187621,
+     -12.874547
+    ],
+    [
+     -70.187622,
+     -12.874728
+    ],
+    [
+     -70.187438,
+     -12.874728
+    ],
+    [
+     -70.187439,
+     -12.874909
+    ],
+    [
+     -70.18707,
+     -12.874911
+    ],
+    [
+     -70.187069,
+     -12.87473
+    ],
+    [
+     -70.186885,
+     -12.874731
+    ],
+    [
+     -70.186884,
+     -12.87455
+    ],
+    [
+     -70.1867,
+     -12.874551
+    ],
+    [
+     -70.186699,
+     -12.87437
+    ],
+    [
+     -70.186514,
+     -12.874371
+    ],
+    [
+     -70.186514,
+     -12.87419
+    ],
+    [
+     -70.186329,
+     -12.874191
+    ],
+    [
+     -70.186328,
+     -12.87401
+    ],
+    [
+     -70.186144,
+     -12.874011
+    ],
+    [
+     -70.186143,
+     -12.87383
+    ],
+    [
+     -70.186328,
+     -12.873829
+    ],
+    [
+     -70.186326,
+     -12.873468
+    ],
+    [
+     -70.186142,
+     -12.873469
+    ],
+    [
+     -70.186141,
+     -12.873288
+    ],
+    [
+     -70.186325,
+     -12.873287
+    ],
+    [
+     -70.186323,
+     -12.872925
+    ],
+    [
+     -70.186139,
+     -12.872926
+    ],
+    [
+     -70.186138,
+     -12.872745
+    ],
+    [
+     -70.186323,
+     -12.872745
+    ],
+    [
+     -70.186322,
+     -12.872564
+    ],
+    [
+     -70.186506,
+     -12.872563
+    ],
+    [
+     -70.186505,
+     -12.872382
+    ],
+    [
+     -70.186689,
+     -12.872381
+    ],
+    [
+     -70.186689,
+     -12.8722
+    ],
+    [
+     -70.186873,
+     -12.8722
+    ],
+    [
+     -70.186872,
+     -12.872019
+    ],
+    [
+     -70.187056,
+     -12.872018
+    ],
+    [
+     -70.187055,
+     -12.871837
+    ],
+    [
+     -70.18724,
+     -12.871836
+    ]
+   ],
+   [
+    [
+     -70.187244,
+     -12.87274
+    ],
+    [
+     -70.18706,
+     -12.872741
+    ],
+    [
+     -70.187061,
+     -12.872922
+    ],
+    [
+     -70.187245,
+     -12.872921
+    ],
+    [
+     -70.187244,
+     -12.87274
+    ]
+   ],
+   [
+    [
+     -70.187799,
+     -12.87328
+    ],
+    [
+     -70.187615,
+     -12.873281
+    ],
+    [
+     -70.187616,
+     -12.873462
+    ],
+    [
+     -70.1878,
+     -12.873461
+    ],
+    [
+     -70.187799,
+     -12.87328
+    ]
+   ],
+   [
+    [
+     -70.187247,
+     -12.873283
+    ],
+    [
+     -70.187062,
+     -12.873284
+    ],
+    [
+     -70.187063,
+     -12.873464
+    ],
+    [
+     -70.187247,
+     -12.873464
+    ],
+    [
+     -70.187247,
+     -12.873283
+    ]
+   ],
+   [
+    [
+     -70.187985,
+     -12.87346
+    ],
+    [
+     -70.1878,
+     -12.873461
+    ],
+    [
+     -70.187801,
+     -12.873642
+    ],
+    [
+     -70.187985,
+     -12.873641
+    ],
+    [
+     -70.187985,
+     -12.87346
+    ]
+   ],
+   [
+    [
+     -70.188354,
+     -12.873639
+    ],
+    [
+     -70.18817,
+     -12.87364
+    ],
+    [
+     -70.188171,
+     -12.873821
+    ],
+    [
+     -70.187986,
+     -12.873822
+    ],
+    [
+     -70.187987,
+     -12.874003
+    ],
+    [
+     -70.188356,
+     -12.874001
+    ],
+    [
+     -70.188354,
+     -12.873639
+    ]
+   ],
+   [
+    [
+     -70.187433,
+     -12.873824
+    ],
+    [
+     -70.187065,
+     -12.873826
+    ],
+    [
+     -70.187066,
+     -12.874007
+    ],
+    [
+     -70.187434,
+     -12.874005
+    ],
+    [
+     -70.187433,
+     -12.873824
+    ]
+   ]
+  ]
+ },
+ "alert_baseline": null,
+ "alert_crops": null,
+ "twins": [],
+ "observations": [
+  {
+   "date": "2025-07-07",
+   "known_at": "2025-07-07T18:33:22Z",
+   "known_date": "2025-07-07",
+   "phase": "pre_alert",
+   "scene_id": "S2B_MSIL2A_20250707T145729_R039_T19LCF_20250707T183322",
+   "mode": "false_color_swir_nir_red",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.809,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-07-07.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-07-07.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-07-14",
+   "known_at": "2025-07-14T21:46:20Z",
+   "known_date": "2025-07-14",
+   "phase": "pre_alert",
+   "scene_id": "S2A_MSIL2A_20250714T145741_R039_T19LCF_20250714T214620",
+   "mode": "false_color_swir_nir_red",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.752,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-07-14.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-07-14.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-07-22",
+   "known_at": "2025-07-22T19:34:20Z",
+   "known_date": "2025-07-22",
+   "phase": "pre_alert",
+   "scene_id": "S2C_MSIL2A_20250722T145751_R039_T19LCF_20250722T193420",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.708,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-07-22.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-07-22.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-07-24",
+   "known_at": "2025-07-24T21:11:56Z",
+   "known_date": "2025-07-24",
+   "phase": "pre_alert",
+   "scene_id": "S2A_MSIL2A_20250724T145941_R039_T19LCF_20250724T211156",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-07-24.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-07-24.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-07-27",
+   "known_at": "2025-07-27T18:24:06Z",
+   "known_date": "2025-07-27",
+   "phase": "pre_alert",
+   "scene_id": "S2B_MSIL2A_20250727T145729_R039_T19LCF_20250727T182406",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.702,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-07-27.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-07-27.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-08-01",
+   "known_at": "2025-08-01T19:28:02Z",
+   "known_date": "2025-08-01",
+   "phase": "pre_alert",
+   "scene_id": "S2C_MSIL2A_20250801T145751_R039_T19LCF_20250801T192802",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.778,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-01.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-01.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-08-03",
+   "known_at": "2025-08-03T21:44:15Z",
+   "known_date": "2025-08-03",
+   "phase": "pre_alert",
+   "scene_id": "S2A_MSIL2A_20250803T145741_R039_T19LCF_20250803T214415",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.799,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-03.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-03.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-08-06",
+   "known_at": "2025-08-06T18:33:24Z",
+   "known_date": "2025-08-06",
+   "phase": "pre_alert",
+   "scene_id": "S2B_MSIL2A_20250806T145729_R039_T19LCF_20250806T183324",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.777,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-06.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-06.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-08-11",
+   "known_at": "2025-08-11T19:34:59Z",
+   "known_date": "2025-08-11",
+   "phase": "pre_alert",
+   "scene_id": "S2C_MSIL2A_20250811T145741_R039_T19LCF_20250811T193459",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.798,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-11.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-11.webp",
+   "overlay": null
+  },
+  {
+   "date": "2025-08-16",
+   "known_at": "2025-08-16T18:26:31Z",
+   "known_date": "2025-08-16",
+   "phase": "post_alert",
+   "scene_id": "S2B_MSIL2A_20250816T145729_R039_T19LCF_20250816T182631",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.249,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-16.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-16.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-08-16.png"
+  },
+  {
+   "date": "2025-08-21",
+   "known_at": "2025-08-21T19:54:58Z",
+   "known_date": "2025-08-21",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20250821T145741_R039_T19LCF_20250821T195458",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.194,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-21.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-21.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-08-21.png"
+  },
+  {
+   "date": "2025-08-23",
+   "known_at": "2025-08-23T21:38:13Z",
+   "known_date": "2025-08-23",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20250823T145741_R039_T19LCF_20250823T213813",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-23.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-23.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-08-23.png"
+  },
+  {
+   "date": "2025-08-31",
+   "known_at": "2025-08-31T19:48:14Z",
+   "known_date": "2025-08-31",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20250831T145741_R039_T19LCF_20250831T194814",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.167,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-08-31.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-08-31.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-08-31.png"
+  },
+  {
+   "date": "2025-09-02",
+   "known_at": "2025-09-02T21:17:24Z",
+   "known_date": "2025-09-02",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20250902T145941_R039_T19LCF_20250902T211724",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.2,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-02.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-02.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-02.png"
+  },
+  {
+   "date": "2025-09-05",
+   "known_at": "2025-09-05T18:31:37Z",
+   "known_date": "2025-09-05",
+   "phase": "post_alert",
+   "scene_id": "S2B_MSIL2A_20250905T145729_R039_T19LCF_20250905T183137",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 0.0,
+   "shadow": 1.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-05.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-05.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-05.png"
+  },
+  {
+   "date": "2025-09-10",
+   "known_at": "2025-09-10T19:42:13Z",
+   "known_date": "2025-09-10",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20250910T145741_R039_T19LCF_20250910T194213",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.152,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-10.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-10.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-10.png"
+  },
+  {
+   "date": "2025-09-12",
+   "known_at": "2025-09-12T21:27:13Z",
+   "known_date": "2025-09-12",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20250912T145741_R039_T19LCF_20250912T212713",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.242,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-12.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-12.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-12.png"
+  },
+  {
+   "date": "2025-09-15",
+   "known_at": "2025-09-15T20:10:41Z",
+   "known_date": "2025-09-15",
+   "phase": "post_alert",
+   "scene_id": "S2B_MSIL2A_20250915T145719_R039_T19LCF_20250915T201041",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-15.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-15.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-15.png"
+  },
+  {
+   "date": "2025-09-20",
+   "known_at": "2025-09-20T19:54:13Z",
+   "known_date": "2025-09-20",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20250920T145741_R039_T19LCF_20250920T195413",
+   "mode": "true_color_rgb",
+   "clear": 1.0,
+   "cloud": 0.0,
+   "shadow": 0.0,
+   "usable": true,
+   "alert_ndvi": 0.162,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-20.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-20.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-20.png"
+  },
+  {
+   "date": "2025-09-22",
+   "known_at": "2025-09-22T21:00:13Z",
+   "known_date": "2025-09-22",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20250922T145941_R039_T19LCF_20250922T210013",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-22.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-22.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-22.png"
+  },
+  {
+   "date": "2025-09-30",
+   "known_at": "2025-09-30T19:22:18Z",
+   "known_date": "2025-09-30",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20250930T145741_R039_T19LCF_20250930T192218",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-09-30.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-09-30.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-09-30.png"
+  },
+  {
+   "date": "2025-10-05",
+   "known_at": "2025-10-05T20:04:32Z",
+   "known_date": "2025-10-05",
+   "phase": "post_alert",
+   "scene_id": "S2B_MSIL2A_20251005T145729_R039_T19LCF_20251005T200432",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-05.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-05.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-05.png"
+  },
+  {
+   "date": "2025-10-10",
+   "known_at": "2025-10-10T19:45:16Z",
+   "known_date": "2025-10-10",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20251010T145741_R039_T19LCF_20251010T194516",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-10.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-10.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-10.png"
+  },
+  {
+   "date": "2025-10-12",
+   "known_at": "2025-10-12T19:38:19Z",
+   "known_date": "2025-10-12",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20251012T145941_R039_T19LCF_20251012T193819",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-12.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-12.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-12.png"
+  },
+  {
+   "date": "2025-10-20",
+   "known_at": "2025-10-20T18:05:15Z",
+   "known_date": "2025-10-20",
+   "phase": "post_alert",
+   "scene_id": "S2C_MSIL2A_20251020T145741_R039_T19LCF_20251020T180515",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-20.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-20.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-20.png"
+  },
+  {
+   "date": "2025-10-22",
+   "known_at": "2025-10-22T19:44:16Z",
+   "known_date": "2025-10-22",
+   "phase": "post_alert",
+   "scene_id": "S2A_MSIL2A_20251022T145741_R039_T19LCF_20251022T194416",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-22.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-22.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-22.png"
+  },
+  {
+   "date": "2025-10-25",
+   "known_at": "2025-10-25T18:32:06Z",
+   "known_date": "2025-10-25",
+   "phase": "post_alert",
+   "scene_id": "S2B_MSIL2A_20251025T145729_R039_T19LCF_20251025T183206",
+   "mode": "true_color_rgb",
+   "clear": 0.0,
+   "cloud": 1.0,
+   "shadow": 0.0,
+   "usable": false,
+   "alert_ndvi": null,
+   "twin_median_ndvi": null,
+   "image": "/data/cases/MDD-2990/img/2025-10-25.webp",
+   "thumb": "/data/cases/MDD-2990/thumbs/2025-10-25.webp",
+   "overlay": "/data/cases/MDD-2990/overlays/2025-10-25.png"
+  }
+ ],
+ "radar_series": [
+  {
+   "track": "127",
+   "points": [
+    {
+     "date": "2025-05-31",
+     "known_at": "2025-09-26T07:55:13Z",
+     "known_date": "2025-09-26",
+     "alert_db": -12.04,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-12",
+     "known_at": "2025-09-26T18:13:11Z",
+     "known_date": "2025-09-26",
+     "alert_db": -12.1,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-24",
+     "known_at": "2025-09-26T23:45:02Z",
+     "known_date": "2025-09-26",
+     "alert_db": -11.3,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-06",
+     "known_at": "2025-09-27T05:28:27Z",
+     "known_date": "2025-09-27",
+     "alert_db": -11.4,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-18",
+     "known_at": "2025-09-27T09:12:27Z",
+     "known_date": "2025-09-27",
+     "alert_db": -13.45,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-30",
+     "known_at": "2025-09-27T15:21:09Z",
+     "known_date": "2025-09-27",
+     "alert_db": -12.2,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-11",
+     "known_at": "2025-09-27T22:12:53Z",
+     "known_date": "2025-09-27",
+     "alert_db": -11.76,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-09-28T06:52:15Z",
+     "known_date": "2025-09-28",
+     "alert_db": -17.01,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-16",
+     "known_at": "2025-09-16T15:14:37Z",
+     "known_date": "2025-09-16",
+     "alert_db": -16.29,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-28",
+     "known_at": "2025-10-01T21:11:58Z",
+     "known_date": "2025-10-01",
+     "alert_db": -16.54,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T13:17:01Z",
+     "known_date": "2025-10-10",
+     "alert_db": -15.51,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T15:17:38Z",
+     "known_date": "2025-10-22",
+     "alert_db": -14.76,
+     "twin_median_db": null
+    }
+   ]
+  },
+  {
+   "track": "149",
+   "points": [
+    {
+     "date": "2025-05-02",
+     "known_at": "2025-05-03T03:29:54Z",
+     "known_date": "2025-05-03",
+     "alert_db": -12.81,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-05-14",
+     "known_at": "2025-05-15T23:26:49Z",
+     "known_date": "2025-05-15",
+     "alert_db": -14.09,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-05-26",
+     "known_at": "2025-05-27T17:55:48Z",
+     "known_date": "2025-05-27",
+     "alert_db": -13.11,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-01",
+     "known_at": "2025-09-26T09:24:51Z",
+     "known_date": "2025-09-26",
+     "alert_db": -14.02,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-07",
+     "known_at": "2025-06-15T08:28:26Z",
+     "known_date": "2025-06-15",
+     "alert_db": -12.0,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-13",
+     "known_at": "2025-09-26T18:30:01Z",
+     "known_date": "2025-09-26",
+     "alert_db": -14.55,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-19",
+     "known_at": "2025-06-29T04:30:54Z",
+     "known_date": "2025-06-29",
+     "alert_db": -12.62,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-06-25",
+     "known_at": "2025-09-27T00:32:15Z",
+     "known_date": "2025-09-27",
+     "alert_db": -16.12,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-01",
+     "known_at": "2025-07-10T00:35:57Z",
+     "known_date": "2025-07-10",
+     "alert_db": -14.78,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-07",
+     "known_at": "2025-09-27T06:14:28Z",
+     "known_date": "2025-09-27",
+     "alert_db": -14.54,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-13",
+     "known_at": "2025-07-16T09:42:30Z",
+     "known_date": "2025-07-16",
+     "alert_db": -13.0,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-19",
+     "known_at": "2025-09-27T09:53:08Z",
+     "known_date": "2025-09-27",
+     "alert_db": -15.08,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-25",
+     "known_at": "2025-07-26T05:01:59Z",
+     "known_date": "2025-07-26",
+     "alert_db": -11.83,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-07-31",
+     "known_at": "2025-09-27T16:36:30Z",
+     "known_date": "2025-09-27",
+     "alert_db": -13.68,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-06",
+     "known_at": "2025-08-07T04:57:21Z",
+     "known_date": "2025-08-07",
+     "alert_db": -13.69,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-12",
+     "known_at": "2025-09-27T22:57:54Z",
+     "known_date": "2025-09-27",
+     "alert_db": -17.15,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-18",
+     "known_at": "2025-08-19T04:01:24Z",
+     "known_date": "2025-08-19",
+     "alert_db": -17.04,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-24",
+     "known_at": "2025-09-28T07:23:48Z",
+     "known_date": "2025-09-28",
+     "alert_db": -15.67,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-08-30",
+     "known_at": "2025-08-31T04:00:49Z",
+     "known_date": "2025-08-31",
+     "alert_db": -16.63,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-28T13:05:41Z",
+     "known_date": "2025-09-28",
+     "alert_db": -16.6,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-11",
+     "known_at": "2025-09-12T02:55:34Z",
+     "known_date": "2025-09-12",
+     "alert_db": -15.94,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-18T11:55:46Z",
+     "known_date": "2025-09-18",
+     "alert_db": -18.85,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-23",
+     "known_at": "2025-09-24T18:47:46Z",
+     "known_date": "2025-09-24",
+     "alert_db": -17.19,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-09-29",
+     "known_at": "2025-10-03T19:46:03Z",
+     "known_date": "2025-10-03",
+     "alert_db": -17.7,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-06T03:20:03Z",
+     "known_date": "2025-10-06",
+     "alert_db": -18.65,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-11",
+     "known_at": "2025-10-18T03:18:36Z",
+     "known_date": "2025-10-18",
+     "alert_db": -17.91,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-17",
+     "known_at": "2025-10-18T03:32:07Z",
+     "known_date": "2025-10-18",
+     "alert_db": -14.91,
+     "twin_median_db": null
+    },
+    {
+     "date": "2025-10-29",
+     "known_at": "2025-10-30T03:19:47Z",
+     "known_date": "2025-10-30",
+     "alert_db": -17.47,
+     "twin_median_db": null
+    }
+   ]
+  }
+ ],
+ "fire_points": [
+  {
+   "date": "2025-08-14",
+   "lon": -70.18,
+   "lat": -12.8704,
+   "distance_m": 821,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-14",
+   "lon": -70.1737,
+   "lat": -12.8679,
+   "distance_m": 1558,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-18",
+   "lon": -70.19624,
+   "lat": -12.87613,
+   "distance_m": 900,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-21",
+   "lon": -70.17885,
+   "lat": -12.88853,
+   "distance_m": 1851,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-21",
+   "lon": -70.17764,
+   "lat": -12.88869,
+   "distance_m": 1933,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-30",
+   "lon": -70.18169,
+   "lat": -12.87905,
+   "distance_m": 821,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-30",
+   "lon": -70.18243,
+   "lat": -12.88129,
+   "distance_m": 964,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-08-30",
+   "lon": -70.1859,
+   "lat": -12.8834,
+   "distance_m": 1058,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-04",
+   "lon": -70.19141,
+   "lat": -12.86324,
+   "distance_m": 1157,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-11",
+   "lon": -70.18296,
+   "lat": -12.86612,
+   "distance_m": 871,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-11",
+   "lon": -70.16677,
+   "lat": -12.87052,
+   "distance_m": 2227,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-11",
+   "lon": -70.16576,
+   "lat": -12.87158,
+   "distance_m": 2326,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-11",
+   "lon": -70.166,
+   "lat": -12.87735,
+   "distance_m": 2327,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-11",
+   "lon": -70.16558,
+   "lat": -12.87176,
+   "distance_m": 2344,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-12",
+   "lon": -70.1901,
+   "lat": -12.88831,
+   "distance_m": 1605,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-18",
+   "lon": -70.17599,
+   "lat": -12.86942,
+   "distance_m": 1269,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-18",
+   "lon": -70.17387,
+   "lat": -12.86872,
+   "distance_m": 1511,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-18",
+   "lon": -70.17121,
+   "lat": -12.86862,
+   "distance_m": 1792,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-20",
+   "lon": -70.16604,
+   "lat": -12.87208,
+   "distance_m": 2293,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-09-28",
+   "lon": -70.19064,
+   "lat": -12.87244,
+   "distance_m": 295,
+   "within_check_radius": true
+  },
+  {
+   "date": "2025-10-05",
+   "lon": -70.17166,
+   "lat": -12.87644,
+   "distance_m": 1705,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-10-05",
+   "lon": -70.16914,
+   "lat": -12.87805,
+   "distance_m": 2008,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-10-05",
+   "lon": -70.16702,
+   "lat": -12.87585,
+   "distance_m": 2196,
+   "within_check_radius": false
+  },
+  {
+   "date": "2025-10-05",
+   "lon": -70.1661,
+   "lat": -12.8742,
+   "distance_m": 2285,
+   "within_check_radius": false
+  }
+ ],
+ "final": {
+  "as_of": "2025-10-31",
+  "reading": "not_enough_evidence",
+  "twins_used": 0,
+  "confidence": "low",
+  "forest_ha": 0.16,
+  "lost_ha": null,
+  "first_loss_seen": null,
+  "checks": {
+   "cloud": {
+    "status": "no_view",
+    "clear_views": 7,
+    "images": 18,
+    "last_clear": "2025-09-20",
+    "alert_day_clear": 1.0
+   },
+   "season": {
+    "status": "not_enough",
+    "change": null,
+    "twin_change": null
+   },
+   "radar": {
+    "status": "not_enough",
+    "tracks": [
+     {
+      "track": "127",
+      "before": 7,
+      "after": 3,
+      "last_date": "2025-10-22"
+     },
+     {
+      "track": "149",
+      "before": 16,
+      "after": 3,
+      "last_date": "2025-10-29"
+     }
+    ]
+   },
+   "river": {
+    "status": "part_forest",
+    "forest_share": 0.44,
+    "past_water_share": 0.0,
+    "water_m": 7168
+   },
+   "nearby": {
+    "status": "not_enough",
+    "lost_ha": null,
+    "within_m": 100
+   },
+   "fire": {
+    "status": "nearby",
+    "count": 1,
+    "first": "2025-09-28",
+    "last": "2025-09-28",
+    "timing": "unknown"
+   }
+  },
+  "optical": [
+   {
+    "date": "2025-08-16",
+    "known_at": "2025-08-16T18:26:31Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-08-21",
+    "known_at": "2025-08-21T19:54:58Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-08-23",
+    "known_at": "2025-08-23T21:38:13Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-08-31",
+    "known_at": "2025-08-31T19:48:14Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-02",
+    "known_at": "2025-09-02T21:17:24Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-05",
+    "known_at": "2025-09-05T18:31:37Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-10",
+    "known_at": "2025-09-10T19:42:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-15",
+    "known_at": "2025-09-15T20:10:41Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-09-30",
+    "known_at": "2025-09-30T19:22:18Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-05",
+    "known_at": "2025-10-05T20:04:32Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-10",
+    "known_at": "2025-10-10T19:45:16Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T19:44:16Z",
+    "clear": 0.0,
+    "twins": 0
+   },
+   {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "as_of": "2025-08-16",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 1,
+     "images": 1,
+     "last_clear": "2025-08-16",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 0,
+       "last_date": null
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 1,
+   "last_optical": {
+    "date": "2025-08-16",
+    "known_at": "2025-08-16T18:26:31Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-08-19",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 1,
+     "images": 1,
+     "last_clear": "2025-08-16",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 1,
+       "last_date": "2025-08-18"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 1,
+   "last_optical": {
+    "date": "2025-08-16",
+    "known_at": "2025-08-16T18:26:31Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-08-21",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 2,
+     "images": 2,
+     "last_clear": "2025-08-21",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 1,
+       "last_date": "2025-08-18"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 2,
+   "last_optical": {
+    "date": "2025-08-21",
+    "known_at": "2025-08-21T19:54:58Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-08-23",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 2,
+     "images": 3,
+     "last_clear": "2025-08-21",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 1,
+       "last_date": "2025-08-18"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 3,
+   "last_optical": {
+    "date": "2025-08-23",
+    "known_at": "2025-08-23T21:38:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-08-31",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 3,
+     "images": 4,
+     "last_clear": "2025-08-31",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 2,
+       "last_date": "2025-08-30"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 4,
+   "last_optical": {
+    "date": "2025-08-31",
+    "known_at": "2025-08-31T19:48:14Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-02",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 4,
+     "images": 5,
+     "last_clear": "2025-09-02",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 2,
+       "last_date": "2025-08-30"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 5,
+   "last_optical": {
+    "date": "2025-09-02",
+    "known_at": "2025-09-02T21:17:24Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-05",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.12,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 4,
+     "images": 6,
+     "last_clear": "2025-09-02",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 2,
+       "last_date": "2025-08-30"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.75,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-08-16",
+   "optical_count": 6,
+   "last_optical": {
+    "date": "2025-09-05",
+    "known_at": "2025-09-05T18:31:37Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-09",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 4,
+     "images": 6,
+     "last_clear": "2025-09-02",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 2,
+       "last_date": "2025-08-30"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 6,
+   "last_optical": {
+    "date": "2025-09-05",
+    "known_at": "2025-09-05T18:31:37Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-10",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 5,
+     "images": 7,
+     "last_clear": "2025-09-10",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 2,
+       "last_date": "2025-08-30"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 7,
+   "last_optical": {
+    "date": "2025-09-10",
+    "known_at": "2025-09-10T19:42:13Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-12",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 6,
+     "images": 8,
+     "last_clear": "2025-09-12",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-11"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 8,
+   "last_optical": {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-15",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 6,
+     "images": 9,
+     "last_clear": "2025-09-12",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 0,
+       "last_date": null
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-11"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 9,
+   "last_optical": {
+    "date": "2025-09-15",
+    "known_at": "2025-09-15T20:10:41Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-16",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 6,
+     "images": 9,
+     "last_clear": "2025-09-12",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-11"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 9,
+   "last_optical": {
+    "date": "2025-09-15",
+    "known_at": "2025-09-15T20:10:41Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-18",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 6,
+     "images": 9,
+     "last_clear": "2025-09-12",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 9,
+   "last_optical": {
+    "date": "2025-09-15",
+    "known_at": "2025-09-15T20:10:41Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-20",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 10,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 10,
+   "last_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-22",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 11,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 11,
+   "last_optical": {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-24",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 11,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 0,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 9,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 11,
+   "last_optical": {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-26",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 11,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 3,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 11,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 11,
+   "last_optical": {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-27",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 11,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 1,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "none_seen",
+     "count": 0
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 11,
+   "last_optical": {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-28",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 11,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 2,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 11,
+   "last_optical": {
+    "date": "2025-09-22",
+    "known_at": "2025-09-22T21:00:13Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-09-30",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 12,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 2,
+       "last_date": "2025-09-16"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 12,
+   "last_optical": {
+    "date": "2025-09-30",
+    "known_at": "2025-09-30T19:22:18Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-01",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 12,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-09-28"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-23"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 12,
+   "last_optical": {
+    "date": "2025-09-30",
+    "known_at": "2025-09-30T19:22:18Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-03",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 12,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-09-28"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-29"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 12,
+   "last_optical": {
+    "date": "2025-09-30",
+    "known_at": "2025-09-30T19:22:18Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-05",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 13,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-09-28"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-09-29"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 13,
+   "last_optical": {
+    "date": "2025-10-05",
+    "known_at": "2025-10-05T20:04:32Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-06",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 13,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-09-28"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-05"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 13,
+   "last_optical": {
+    "date": "2025-10-05",
+    "known_at": "2025-10-05T20:04:32Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-10",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 14,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-10"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-05"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 14,
+   "last_optical": {
+    "date": "2025-10-10",
+    "known_at": "2025-10-10T19:45:16Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-12",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 15,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-10"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-05"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 15,
+   "last_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-18",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 15,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-10"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 15,
+   "last_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-20",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 16,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-10"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 16,
+   "last_optical": {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-22",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 17,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-22"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 17,
+   "last_optical": {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T19:44:16Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-25",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 18,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-22"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-17"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 18,
+   "last_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-30",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 18,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-22"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-29"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 18,
+   "last_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  },
+  {
+   "as_of": "2025-10-31",
+   "reading": "not_enough_evidence",
+   "twins_used": 0,
+   "confidence": "low",
+   "forest_ha": 0.16,
+   "lost_ha": null,
+   "first_loss_seen": null,
+   "checks": {
+    "cloud": {
+     "status": "no_view",
+     "clear_views": 7,
+     "images": 18,
+     "last_clear": "2025-09-20",
+     "alert_day_clear": 1.0
+    },
+    "season": {
+     "status": "not_enough",
+     "change": null,
+     "twin_change": null
+    },
+    "radar": {
+     "status": "not_enough",
+     "tracks": [
+      {
+       "track": "127",
+       "before": 7,
+       "after": 3,
+       "last_date": "2025-10-22"
+      },
+      {
+       "track": "149",
+       "before": 16,
+       "after": 3,
+       "last_date": "2025-10-29"
+      }
+     ]
+    },
+    "river": {
+     "status": "part_forest",
+     "forest_share": 0.44,
+     "past_water_share": 0.0,
+     "water_m": 7168
+    },
+    "nearby": {
+     "status": "not_enough",
+     "lost_ha": null,
+     "within_m": 100
+    },
+    "fire": {
+     "status": "nearby",
+     "count": 1,
+     "first": "2025-09-28",
+     "last": "2025-09-28",
+     "timing": "unknown"
+    }
+   },
+   "outline_date": "2025-09-09",
+   "optical_count": 18,
+   "last_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 0.0,
+    "twins": 0
+   }
+  }
+ ],
+ "provenance": {
+  "crs_source": "EPSG:32719",
+  "crs_display": "EPSG:3857",
+  "crs_vectors": "EPSG:4326",
+  "alert_source": "Global Nature Watch integrated alerts (v20251001 replay snapshot)",
+  "optical_source": "Copernicus Sentinel-2 L2A (Planetary Computer, baseline >= 04.00 offset corrected)",
+  "radar_source": "NASA OPERA RTC-S1 (same-track VH backscatter, production time enforced)",
+  "cloud_mask": "OmniCloudMask",
+  "context_sources": "Copernicus DEM GLO-30, Hansen GFC 2024 v1.12, JRC Global Surface Water, NASA FIRMS, OpenStreetMap (ODbL)",
+  "publication_note": "Alert dates approximate provider publication dates; daily confidence histories are unavailable."
+ }
+}

@@ -1,0 +1,548 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Flag,
+  PauseCircle,
+  XCircle,
+} from "lucide-react";
+import type {
+  CaseDetail,
+  CaseSummary,
+  DecisionAction,
+  ReviewAnnotation,
+  ReviewEvent,
+  TimelineStep,
+} from "@/lib/types";
+import { addDaysIso, getReasonsForAction } from "@/lib/review-schema";
+import {
+  buildReadableEvidenceCitations,
+  checkDecisionDiscrepancy,
+  formatHumanDate,
+} from "@/lib/plain-language";
+
+interface DecisionSectionProps {
+  caseData: CaseDetail;
+  activeStep: TimelineStep;
+  annotations: ReviewAnnotation[];
+  nextPendingCase: CaseSummary | null;
+  onSubmit: (payload: {
+    action: DecisionAction;
+    reason_code: string;
+    note: string;
+    reviewer_id: string;
+    evidence_as_of: string;
+    evidence_refs: string[];
+    annotation_ids: string[];
+    expected_outcome: string | null;
+    next_review_date: string | null;
+  }) => Promise<ReviewEvent>;
+}
+
+const DECISION_OPTIONS: Array<{
+  action: DecisionAction;
+  title: string;
+  description: string;
+  consequence: string;
+  accentCls: string;
+  selectedCls: string;
+  icon: typeof Flag;
+}> = [
+  {
+    action: "escalate",
+    title: "Flag for investigation",
+    description:
+      "The available evidence suggests that forest clearing may have occurred and further follow-up is needed.",
+    consequence:
+      "Saves your decision in the local review history (does not notify external authorities).",
+    accentCls: "text-[var(--status-danger)]",
+    selectedCls: "border-[var(--status-danger)] bg-[var(--status-danger-bg)] ring-1 ring-[var(--status-danger)]/30",
+    icon: Flag,
+  },
+  {
+    action: "hold",
+    title: "Wait for more evidence",
+    description:
+      "Current images or comparison areas are insufficient to make a reliable decision right now.",
+    consequence:
+      "Places this alert on hold and records what future satellite passes should clarify.",
+    accentCls: "text-[var(--status-warning)]",
+    selectedCls: "border-[#d98218] bg-[var(--status-warning-bg)] ring-1 ring-[#d98218]/30",
+    icon: PauseCircle,
+  },
+  {
+    action: "dismiss",
+    title: "Dismiss this alert",
+    description:
+      "The available evidence suggests this alert does not currently require further investigation.",
+    consequence:
+      "Records your reason and a checkable expectation for future satellite images.",
+    accentCls: "text-[var(--ink-primary)]",
+    selectedCls: "border-[var(--brand-forest)] bg-[var(--bg-sage)] ring-1 ring-[var(--brand-forest)]/30",
+    icon: XCircle,
+  },
+];
+
+export function DecisionSection({
+  caseData,
+  activeStep,
+  annotations,
+  nextPendingCase,
+  onSubmit,
+}: DecisionSectionProps) {
+  const [selectedAction, setSelectedAction] = useState<DecisionAction | null>(null);
+  const [reasonCode, setReasonCode] = useState("");
+  const [note, setNote] = useState("");
+  const [reviewerId, setReviewerId] = useState("Reviewer-1");
+  const [expectedOutcome, setExpectedOutcome] = useState("");
+  const [nextReviewDate, setNextReviewDate] = useState("");
+  const [selectedRefs, setSelectedRefs] = useState<string[]>([]);
+  const [selectedAnnIds, setSelectedAnnIds] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [savedEvent, setSavedEvent] = useState<ReviewEvent | null>(null);
+
+  const readableCitations = useMemo(
+    () => buildReadableEvidenceCitations(caseData, activeStep),
+    [caseData, activeStep]
+  );
+
+  const reasons = useMemo(
+    () => (selectedAction ? getReasonsForAction(selectedAction) : []),
+    [selectedAction]
+  );
+
+  const discrepancy = useMemo(
+    () =>
+      selectedAction
+        ? checkDecisionDiscrepancy(selectedAction, activeStep.reading)
+        : null,
+    [selectedAction, activeStep.reading]
+  );
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("twincheck_reviewer_id");
+      if (saved) setReviewerId(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const chooseAction = (action: DecisionAction) => {
+    setSelectedAction(action);
+    setSavedEvent(null);
+    setError(null);
+    const list = getReasonsForAction(action);
+    const first = list[0];
+    setReasonCode(first?.code ?? "");
+    setExpectedOutcome(first?.defaultExpectedOutcome ?? "");
+    setNextReviewDate(
+      first?.defaultFollowUpDays
+        ? addDaysIso(activeStep.as_of, first.defaultFollowUpDays)
+        : ""
+    );
+    setSelectedRefs(readableCitations.filter((c) => c.recommended).map((c) => c.id));
+    setSelectedAnnIds(annotations.filter((a) => !a.archived).map((a) => a.id));
+  };
+
+  const handleReasonChange = (code: string) => {
+    setReasonCode(code);
+    const found = reasons.find((r) => r.code === code);
+    if (found?.defaultExpectedOutcome) setExpectedOutcome(found.defaultExpectedOutcome);
+    if (found?.defaultFollowUpDays) {
+      setNextReviewDate(addDaysIso(activeStep.as_of, found.defaultFollowUpDays));
+    }
+  };
+
+  const toggleRef = (id: string) =>
+    setSelectedRefs((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+
+  const toggleAnn = (id: string) =>
+    setSelectedAnnIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedAction) return;
+    setError(null);
+    if (note.trim().length < 10) {
+      setError("Please write a short explanation (at least 10 characters) describing what you observed.");
+      return;
+    }
+    if ((selectedAction === "dismiss" || selectedAction === "hold") && expectedOutcome.trim().length < 8) {
+      setError("Please describe what you would expect to see in future clear satellite images.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      try {
+        window.localStorage.setItem("twincheck_reviewer_id", reviewerId.trim() || "Reviewer-1");
+      } catch {
+        // ignore
+      }
+      const ev = await onSubmit({
+        action: selectedAction,
+        reason_code: reasonCode,
+        note: note.trim(),
+        reviewer_id: reviewerId.trim() || "Reviewer-1",
+        evidence_as_of: activeStep.as_of,
+        evidence_refs: selectedRefs,
+        annotation_ids: selectedAnnIds,
+        expected_outcome: selectedAction === "escalate" ? null : expectedOutcome.trim(),
+        next_review_date: selectedAction === "escalate" ? null : nextReviewDate || null,
+      });
+      setSavedEvent(ev);
+      setSelectedAction(null);
+      setNote("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save your decision.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section
+      id="decision-section"
+      aria-labelledby="decision-heading"
+      className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24"
+    >
+      <div className="space-y-1">
+        <div className="text-[12.5px] font-semibold text-[var(--brand-forest)] uppercase tracking-wide">
+          Record your decision
+        </div>
+        <h2
+          id="decision-heading"
+          className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--ink-primary)]"
+        >
+          What should happen next for this alert?
+        </h2>
+        <p className="text-[14.5px] text-[var(--ink-secondary)]">
+          Choose the option that best matches what you saw in the satellite imagery through{" "}
+          <strong>{formatHumanDate(activeStep.as_of)}</strong>. Previous decisions are always kept
+          in the review history.
+        </p>
+      </div>
+
+      {/* Post-Decision Confirmation Card */}
+      {savedEvent && (
+        <div
+          role="status"
+          className="bg-[var(--status-positive-bg)] border border-[var(--status-positive-border)] rounded-xl p-4 sm:p-5 space-y-3"
+        >
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[var(--status-positive)] shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <div className="text-[15.5px] font-semibold text-[#114b27]">
+                Decision saved to review history
+              </div>
+              <p className="text-[14px] text-[#1c5d35]">
+                Recorded <strong>{savedEvent.reason_label}</strong> by {savedEvent.reviewer_id} for
+                evidence through {formatHumanDate(savedEvent.evidence_as_of)}.
+                {savedEvent.expected_outcome
+                  ? ` Your future check expectation has been saved for later follow-up.`
+                  : " Your decision is now included in exported case reports."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {nextPendingCase && nextPendingCase.id !== caseData.id && (
+              <Link
+                href={`/cases/${nextPendingCase.id}`}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[14px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white transition-colors"
+              >
+                <span>Review next alert ({nextPendingCase.id})</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-medium bg-white border border-[var(--border-soft)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+            >
+              Return to all alerts
+            </Link>
+            <a
+              href="#history-section"
+              className="text-[13.5px] font-semibold text-[var(--brand-forest)] hover:underline px-1"
+            >
+              View in review history ↓
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Three Clear, Self-Explanatory Decision Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {DECISION_OPTIONS.map((opt) => {
+          const Icon = opt.icon;
+          const active = selectedAction === opt.action;
+          return (
+            <button
+              key={opt.action}
+              type="button"
+              onClick={() => chooseAction(opt.action)}
+              aria-pressed={active}
+              className={`text-left rounded-xl p-4 border transition-all flex flex-col justify-between gap-3 ${
+                active
+                  ? opt.selectedCls
+                  : "bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)] hover:bg-white"
+              }`}
+            >
+              <div className="space-y-1.5">
+                <div className={`inline-flex items-center gap-2 text-[15.5px] font-semibold ${opt.accentCls}`}>
+                  <Icon className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
+                  <span>{opt.title}</span>
+                </div>
+                <p className="text-[13.5px] text-[var(--ink-secondary)] leading-relaxed">
+                  {opt.description}
+                </p>
+              </div>
+              <p className="text-[12px] text-[var(--ink-muted)] pt-2 border-t border-[var(--border-soft)]">
+                {opt.consequence}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Contextual Form for the Selected Decision */}
+      {selectedAction && (
+        <form
+          onSubmit={handleSubmit}
+          className="bg-[var(--bg-page)] border border-[var(--border-strong)] rounded-xl p-4 sm:p-5 space-y-4"
+        >
+          {/* Respectful Discrepancy Notice when decision conflicts with strong evidence */}
+          {discrepancy && (
+            <div
+              role="alert"
+              className="bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-xl p-3.5 text-[13.5px] text-[#7c3b07] flex items-start gap-2.5"
+            >
+              <AlertTriangle className="w-4.5 h-4.5 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{discrepancy}</span>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="decision-reason"
+                className="block text-[13.5px] font-semibold text-[var(--ink-primary)] mb-1.5"
+              >
+                Choose a reason
+              </label>
+              <select
+                id="decision-reason"
+                value={reasonCode}
+                onChange={(e) => handleReasonChange(e.target.value)}
+                className="w-full px-3 py-2.5 bg-white border border-[var(--border-strong)] rounded-xl text-[14px]"
+                required
+              >
+                {reasons.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="decision-reviewer"
+                className="block text-[13.5px] font-semibold text-[var(--ink-primary)] mb-1.5"
+              >
+                Your name or reviewer ID
+              </label>
+              <input
+                id="decision-reviewer"
+                type="text"
+                value={reviewerId}
+                onChange={(e) => setReviewerId(e.target.value)}
+                placeholder="e.g. Ana Silva or Reviewer-1"
+                className="w-full px-3 py-2.5 bg-white border border-[var(--border-strong)] rounded-xl text-[14px]"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="decision-note"
+              className="block text-[13.5px] font-semibold text-[var(--ink-primary)] mb-1.5"
+            >
+              Why did you make this decision?
+            </label>
+            <textarea
+              id="decision-note"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              rows={3}
+              placeholder="Summarize what you saw in the before-and-after imagery, nearby forests, or cloud/radar checks..."
+              className="w-full px-3.5 py-2.5 bg-white border border-[var(--border-strong)] rounded-xl text-[14px]"
+              required
+            />
+          </div>
+
+          {/* Only shown for Dismiss & Wait decisions */}
+          {(selectedAction === "dismiss" || selectedAction === "hold") && (
+            <div className="bg-[var(--status-info-bg)] border border-[var(--status-info-border)] rounded-xl p-4 space-y-3">
+              <div>
+                <div className="text-[14px] font-semibold text-[#123d5e]">
+                  What should we check next?
+                </div>
+                <p className="text-[13px] text-[#1c527a] mt-0.5">
+                  Record what you expect future clear satellite images to show. This expectation is
+                  saved in your review record now; automatic re-checking against new imagery is
+                  planned for a future update.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="md:col-span-2">
+                  <label
+                    htmlFor="decision-expected"
+                    className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1"
+                  >
+                    What would you expect to see in future images?
+                  </label>
+                  <input
+                    id="decision-expected"
+                    type="text"
+                    value={expectedOutcome}
+                    onChange={(e) => setExpectedOutcome(e.target.value)}
+                    className="w-full px-3 py-2 bg-white border border-[var(--border-strong)] rounded-lg text-[13.5px]"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="decision-next-date"
+                    className="block text-[13px] font-semibold text-[var(--ink-primary)] mb-1"
+                  >
+                    When to check again
+                  </label>
+                  <input
+                    id="decision-next-date"
+                    type="date"
+                    value={nextReviewDate}
+                    onChange={(e) => setNextReviewDate(e.target.value)}
+                    className="w-full px-3 py-2 bg-white border border-[var(--border-strong)] rounded-lg text-[13.5px]"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Readable Evidence Citations */}
+          <div className="space-y-2">
+            <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+              Which evidence helped you decide?
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {readableCitations.map((c) => {
+                const checked = selectedRefs.includes(c.id);
+                return (
+                  <label
+                    key={c.id}
+                    className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-[13px] cursor-pointer transition-colors ${
+                      checked
+                        ? "bg-[var(--bg-sage)] border-[var(--brand-forest)] text-[var(--ink-primary)]"
+                        : "bg-white border-[var(--border-soft)] text-[var(--ink-secondary)]"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleRef(c.id)}
+                      className="accent-[var(--brand-forest)] mt-0.5 w-4 h-4 shrink-0"
+                    />
+                    <span>{c.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          {annotations.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
+                Include your map notes ({selectedAnnIds.length} selected)
+              </div>
+              <div className="space-y-1.5">
+                {annotations.map((a) => (
+                  <label
+                    key={a.id}
+                    className="flex items-center gap-2.5 text-[13px] bg-white px-3 py-2 rounded-lg border border-[var(--border-soft)] cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedAnnIds.includes(a.id)}
+                      onChange={() => toggleAnn(a.id)}
+                      className="accent-[var(--brand-forest)] w-4 h-4"
+                    />
+                    <span className="font-medium text-[var(--ink-primary)]">{a.label}</span>
+                    <span className="text-[12px] text-[var(--ink-muted)] ml-auto">
+                      {formatHumanDate(a.image_date, "short")}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] text-[var(--status-danger)] text-[13.5px] font-medium"
+            >
+              {error}
+            </div>
+          )}
+
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-soft)]">
+            <span className="text-[12.5px] text-[var(--ink-muted)]">
+              Your decision will be saved in the review history for evidence through{" "}
+              {formatHumanDate(activeStep.as_of)}.
+            </span>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setSelectedAction(null)}
+                className="px-4 py-2 rounded-xl text-[13.5px] font-medium bg-white border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={submitting}
+                className={`px-5 py-2 rounded-xl text-[14px] font-semibold text-white disabled:opacity-50 transition-colors ${
+                  selectedAction === "escalate"
+                    ? "bg-[var(--status-danger)] hover:bg-[#911c13]"
+                    : selectedAction === "hold"
+                    ? "bg-[#b45309] hover:bg-[#92400e]"
+                    : "bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)]"
+                }`}
+              >
+                {submitting
+                  ? "Saving..."
+                  : selectedAction === "escalate"
+                  ? "Save flag for investigation"
+                  : selectedAction === "hold"
+                  ? "Save wait for evidence"
+                  : "Save dismissal"}
+              </button>
+            </div>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}

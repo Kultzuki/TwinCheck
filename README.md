@@ -57,7 +57,8 @@ Public Data Sources
     pipeline/95_score.py ───► Benchmark scoring & summary
               │
               ▼
-    [Planned] Next.js / MapLibre / SQLite Review App + Watchdog + Audit Log
+    scripts/prepare_app_data.py ► Offline WebP imagery, GeoJSONs & validation JSON
+    app/ (Next.js + MapLibre + SQLite) ► Review Queue, Investigation Workspace, Validation
 ```
 
 ---
@@ -116,13 +117,13 @@ On the **54 real alerts with definite reviewer agreement** (6 unresolved cases r
 - [x] **Data preflight & ingestion (`pipeline/00_preflight.py`–`40_shortlist.py`):** 8/8 preflight checks passing; versioned alert snapshots (`data/alerts/snapshots/*.npz`), context layers, Sentinel-2 time series, and 29 curated case profiles.
 - [x] **Spatial twin & multi-sensor evidence engine (`pipeline/50_stacks.py`–`75_report.py`, `engine.py`):** Dated optical + same-track OPERA radar replay and undisturbed-forest self-tests.
 - [x] **Blind benchmark pipeline (`pipeline/80_label_select.py`–`95_score.py`):** Frozen evaluation protocol and scoring scripts.
-- [x] **Automated test suite (`tests/`):** Pytest unit and pipeline checks.
+- [x] **Phase 4 & 4.5 — Offline-Capable Review Web Application & UX Overhaul (`scripts/prepare_app_data.py`, `app/`):** Next.js App Router, React, TypeScript, MapLibre GL JS, and local SQLite workspace redesigned around plain-English conservation workflows and progressive disclosure: prioritized Alerts home with regional map and URL-preserved filters, Before-and-After satellite comparison centerpiece, interactive map with drawing notes, anti-leakage historical replay timeline, elevated Nearby Forest Comparison (Spatial Twins), question-driven Evidence review with expandable scientific measurements, self-explanatory decision workflow with discrepancy notices, dedicated Review History (`/history`), How It Works guide (`/how-it-works`), and dual-audience Research & Results (`/validation`).
+- [x] **Automated test suites (`tests/`, `app/e2e/`):** 38 pytest checks (engine, pipeline, benchmark, CRS alignment, anti-leakage, privacy) and 7 comprehensive Playwright browser end-to-end suites covering 6 real cases (`MDD-0235`, `MDD-1245`, `MDD-1197`, `MDD-2990`, `MDD-0535`, `MDD-3412`), offline operation, and desktop/laptop/tablet/mobile layouts.
 
 **Planned (Not Yet Built):**
-- [ ] **Phase 4 — Review Web App:** Next.js, React, MapLibre, and SQLite offline-capable workspace with ranked queue, dated image viewer, annotation drawing, and structured decisions.
-- [ ] **Phase 5 — Watchdog & Audit Trail:** Reason-specific reopen rules on new evidence and append-only, hash-linked event export with verification.
-- [ ] **Phase 6 — Polish & Usability:** Guided tour, reset sandbox, keyboard navigation, contrast, and responsive layouts.
-- [ ] **Phase 7 — Final Packaging:** Final demo video, presentation deck, and deployment checks.
+- [ ] **Phase 5 — Watchdog & Audit Trail:** Reason-specific reopen rules on new evidence and SHA-256 hash-linked event export with a Verify button.
+- [ ] **Phase 6 — Polish & Usability:** Guided tour, reset sandbox, keyboard shortcuts, and external usability testing.
+- [ ] **Phase 7 — Final Packaging:** Final demo video, presentation deck, and submission checks.
 
 ---
 
@@ -158,6 +159,23 @@ Store your NASA Earthdata token outside this repository at `~/.config/twincheck/
 .venv/bin/python pipeline/75_report.py           # validates samples & generates report
 ```
 
+### Review web application (Phase 4, runs 100% offline once prepared)
+
+```bash
+# 1. Regenerate offline web assets from existing local satellite caches (only needed if pipeline outputs change)
+.venv/bin/python scripts/prepare_app_data.py
+
+# 2. Install web dependencies & start the local application
+cd app
+npm install
+npm run build
+npm run start
+# Open http://localhost:3000
+
+# Run application typecheck, lint, and Playwright end-to-end tests
+npm run typecheck && npm run lint && npm run test:e2e
+```
+
 Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-1245.json).
 
 ---
@@ -190,7 +208,9 @@ Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-124
 | Path | Contents |
 |---|---|
 | `pipeline/` | Ingestion, context, evidence engine, self-test, and benchmark scripts |
-| `tests/` | Automated pytest unit and benchmark checks |
+| `scripts/` | Offline web-asset preparation script (`prepare_app_data.py`) |
+| `app/` | Next.js + MapLibre + SQLite review workspace (`src/`, `public/data/`, `e2e/`) |
+| `tests/` | Automated pytest unit, alignment, anti-leakage, and benchmark checks |
 | `docs/` | Public case documentation (`CASES.md`) |
 | `data/alerts/snapshots/` | Versioned alert snapshots (`.npz`) preserved for reproducibility |
 | `data/engine/` | Case replay JSONs and self-test summaries |

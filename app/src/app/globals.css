@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  /* Living Conservation Intelligence Palette */
+  --bg-page: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f2ec;
+  --bg-sage: #ebf3ee;
+  --bg-dark: #101c18;
+
+  --border-soft: #e2e5dc;
+  --border-strong: #c8cec2;
+
+  --ink-primary: #14201b;
+  --ink-secondary: #415149;
+  --ink-muted: #607068;
+
+  --brand-forest: #164433;
+  --brand-forest-hover: #103326;
+  --brand-forest-mid: #1f6349;
+  --brand-forest-soft: #e6f2ec;
+
+  --status-danger: #b42318;
+  --status-danger-bg: #fef3f2;
+  --status-danger-border: #fecdca;
+
+  --status-warning: #9a4d09;
+  --status-warning-bg: #fef7e8;
+  --status-warning-border: #f9db9d;
+
+  --status-positive: #166534;
+  --status-positive-bg: #ecfdf3;
+  --status-positive-border: #abefc6;
+
+  --status-info: #175480;
+  --status-info-bg: #eff7ff;
+  --status-info-border: #b9ddfa;
+
+  --status-neutral: #475467;
+  --status-neutral-bg: #f2f4f7;
+  --status-neutral-border: #d0d5dd;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--brand-forest-mid);
+    outline-offset: 2px;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* MapLibre UI refinements */
+.maplibregl-ctrl-group {
+  background: rgba(16, 28, 24, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+}
+.maplibregl-ctrl-group button {
+  color: #f1f5f3 !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+.maplibregl-ctrl-scale {
+  background: rgba(16, 28, 24, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  color: #f8faf9 !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Print-friendly case report layout */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}

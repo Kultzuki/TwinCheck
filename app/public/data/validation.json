@@ -1,0 +1,1782 @@
+{
+ "generated_at": "2026-12-26T18:28:24.977672+00:00",
+ "historical_alerts": {
+  "region": "Madre de Dios, Peru",
+  "window": [
+   "2025-08-01",
+   "2025-09-30"
+  ],
+  "snapshot_as_seen": "v20251001",
+  "snapshot_current": "v20261223",
+  "total_clusters": 3457,
+  "withdrawn_rate_low_conf": 0.3766,
+  "withdrawn_rate_high_conf": 0.0103,
+  "clusters_mostly_withdrawn": 29,
+  "withdrawn_audit_counts": {
+   "unchanged_forest": 10,
+   "seasonal": 7,
+   "river": 3,
+   "already_open": 3,
+   "visible_loss": 6
+  },
+  "audit_caveat": "Observational AI visual assessment of 29 mostly withdrawn clusters (>=0.5 ha), not ground truth."
+ },
+ "phase2_heldout": {
+  "windows": 24,
+  "controls_total": 480,
+  "controls_flagged": 2,
+  "controls_flag_rate": 0.0042,
+  "table": [
+   {
+    "sample": "Forest controls",
+    "when": "Day 14",
+    "total": 480,
+    "loss_supported": 0,
+    "possible_loss": 0,
+    "no_loss_seen": 345,
+    "shared_change": 43,
+    "not_forest_before": 0,
+    "not_enough_evidence": 92
+   },
+   {
+    "sample": "Forest controls",
+    "when": "Day 30",
+    "total": 480,
+    "loss_supported": 1,
+    "possible_loss": 3,
+    "no_loss_seen": 432,
+    "shared_change": 41,
+    "not_forest_before": 0,
+    "not_enough_evidence": 3
+   },
+   {
+    "sample": "Forest controls",
+    "when": "Oct 31",
+    "total": 480,
+    "loss_supported": 1,
+    "possible_loss": 1,
+    "no_loss_seen": 450,
+    "shared_change": 27,
+    "not_forest_before": 0,
+    "not_enough_evidence": 1
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Day 14",
+    "total": 65,
+    "loss_supported": 36,
+    "possible_loss": 9,
+    "no_loss_seen": 2,
+    "shared_change": 0,
+    "not_forest_before": 3,
+    "not_enough_evidence": 15
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Day 30",
+    "total": 65,
+    "loss_supported": 53,
+    "possible_loss": 1,
+    "no_loss_seen": 3,
+    "shared_change": 0,
+    "not_forest_before": 2,
+    "not_enough_evidence": 6
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Oct 31",
+    "total": 65,
+    "loss_supported": 57,
+    "possible_loss": 0,
+    "no_loss_seen": 1,
+    "shared_change": 0,
+    "not_forest_before": 3,
+    "not_enough_evidence": 4
+   }
+  ],
+  "flagged_details": [
+   {
+    "area": "RND-08",
+    "size_ha": 1.6,
+    "reading": "loss_supported",
+    "optical_flags": 3,
+    "judged": 6,
+    "radar": [
+     {
+      "track": "149",
+      "gap_db": -0.26,
+      "z": -0.9
+     },
+     {
+      "track": "127",
+      "gap_db": -0.71,
+      "z": -2.4
+     }
+    ]
+   },
+   {
+    "area": "RND-16",
+    "size_ha": 0.48,
+    "reading": "possible_loss",
+    "optical_flags": 0,
+    "judged": 6,
+    "radar": [
+     {
+      "track": "076",
+      "gap_db": 0.99,
+      "z": 3.3
+     },
+     {
+      "track": "127",
+      "gap_db": -1.63,
+      "z": -4.5
+     }
+    ]
+   }
+  ]
+ },
+ "phase2_dev": {
+  "windows": 29,
+  "controls_total": 580,
+  "controls_flagged": 2,
+  "controls_flag_rate": 0.0034,
+  "table": [
+   {
+    "sample": "Forest controls",
+    "when": "Day 14",
+    "total": 580,
+    "loss_supported": 0,
+    "possible_loss": 0,
+    "no_loss_seen": 439,
+    "shared_change": 37,
+    "not_forest_before": 0,
+    "not_enough_evidence": 104
+   },
+   {
+    "sample": "Forest controls",
+    "when": "Day 30",
+    "total": 580,
+    "loss_supported": 0,
+    "possible_loss": 2,
+    "no_loss_seen": 506,
+    "shared_change": 58,
+    "not_forest_before": 0,
+    "not_enough_evidence": 14
+   },
+   {
+    "sample": "Forest controls",
+    "when": "Oct 31",
+    "total": 580,
+    "loss_supported": 0,
+    "possible_loss": 2,
+    "no_loss_seen": 546,
+    "shared_change": 26,
+    "not_forest_before": 0,
+    "not_enough_evidence": 6
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Day 14",
+    "total": 103,
+    "loss_supported": 75,
+    "possible_loss": 10,
+    "no_loss_seen": 3,
+    "shared_change": 0,
+    "not_forest_before": 2,
+    "not_enough_evidence": 13
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Day 30",
+    "total": 103,
+    "loss_supported": 92,
+    "possible_loss": 2,
+    "no_loss_seen": 3,
+    "shared_change": 0,
+    "not_forest_before": 2,
+    "not_enough_evidence": 4
+   },
+   {
+    "sample": "Provider alerts (high-conf)",
+    "when": "Oct 31",
+    "total": 103,
+    "loss_supported": 97,
+    "possible_loss": 0,
+    "no_loss_seen": 0,
+    "shared_change": 1,
+    "not_forest_before": 2,
+    "not_enough_evidence": 3
+   }
+  ],
+  "flagged_details": [
+   {
+    "area": "MDD-0535",
+    "size_ha": 0.4,
+    "reading": "possible_loss",
+    "optical_flags": 0,
+    "judged": 13,
+    "radar": [
+     {
+      "track": "149",
+      "gap_db": -0.57,
+      "z": -1.2
+     },
+     {
+      "track": "127",
+      "gap_db": -1.28,
+      "z": -4.3
+     }
+    ]
+   },
+   {
+    "area": "MDD-2147",
+    "size_ha": 0.36,
+    "reading": "possible_loss",
+    "optical_flags": 0,
+    "judged": 9,
+    "radar": [
+     {
+      "track": "149",
+      "gap_db": -0.45,
+      "z": -0.7
+     },
+     {
+      "track": "076",
+      "gap_db": -1.23,
+      "z": -3.1
+     },
+     {
+      "track": "127",
+      "gap_db": 0.79,
+      "z": 2.6
+     }
+    ]
+   }
+  ]
+ },
+ "phase3_agreement": {
+  "total_cases": 80,
+  "real_alerts": 70,
+  "hidden_controls": 10,
+  "reviewers": 2,
+  "total_assessments": 160,
+  "overall_exact_agreement": 0.8125,
+  "real_alerts_exact_agreement": 0.7857142857142857,
+  "real_alerts_definite_agreement": 0.7714285714285715,
+  "controls_agreement": 1.0,
+  "cohens_kappa_all": 0.691,
+  "cohens_kappa_real": 0.648,
+  "by_confidence": [
+   {
+    "group": "Low confidence",
+    "exact": 29,
+    "definite": 28,
+    "total": 35
+   },
+   {
+    "group": "Mixed confidence",
+    "exact": 14,
+    "definite": 14,
+    "total": 20
+   },
+   {
+    "group": "High confidence",
+    "exact": 12,
+    "definite": 12,
+    "total": 15
+   },
+   {
+    "group": "Hidden controls",
+    "exact": 10,
+    "definite": 10,
+    "total": 10
+   }
+  ],
+  "confusion_matrix": {
+   "labels": [
+    "Loss",
+    "No loss",
+    "Not forest",
+    "Cannot tell"
+   ],
+   "rows": [
+    [
+     30,
+     0,
+     0,
+     0
+    ],
+    [
+     12,
+     18,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     6,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "followup_note": "A subsequent owner visual follow-up on the 12 direct Loss vs. No-loss splits plus 1 nonforest split added 10 cases (9 loss, 1 nonforest) evaluated separately from the 54 independent blind agreements. Six cases remain unresolved and unscored."
+ },
+ "phase3_scores": {
+  "blind": {
+   "7": {
+    "basic": {
+     "n": 54,
+     "tp": 7,
+     "fp": 0,
+     "tn": 19,
+     "fn": 18,
+     "wait_loss": 5,
+     "wait_other": 5,
+     "coverage": 0.8148148148148148,
+     "accuracy": 0.5909090909090909,
+     "precision": 1.0,
+     "recall": 0.28,
+     "f1": 0.4375,
+     "caught": 0.23333333333333334,
+     "correct": 0.48148148148148145
+    },
+    "twins": {
+     "n": 54,
+     "tp": 7,
+     "fp": 0,
+     "tn": 20,
+     "fn": 17,
+     "wait_loss": 6,
+     "wait_other": 4,
+     "coverage": 0.8148148148148148,
+     "accuracy": 0.6136363636363636,
+     "precision": 1.0,
+     "recall": 0.2916666666666667,
+     "f1": 0.45161290322580644,
+     "caught": 0.23333333333333334,
+     "correct": 0.5
+    },
+    "full": {
+     "n": 54,
+     "tp": 1,
+     "fp": 0,
+     "tn": 15,
+     "fn": 7,
+     "wait_loss": 22,
+     "wait_other": 9,
+     "coverage": 0.42592592592592593,
+     "accuracy": 0.6956521739130435,
+     "precision": 1.0,
+     "recall": 0.125,
+     "f1": 0.2222222222222222,
+     "caught": 0.03333333333333333,
+     "correct": 0.2962962962962963
+    }
+   },
+   "14": {
+    "basic": {
+     "n": 54,
+     "tp": 12,
+     "fp": 3,
+     "tn": 21,
+     "fn": 16,
+     "wait_loss": 2,
+     "wait_other": 0,
+     "coverage": 0.9629629629629629,
+     "accuracy": 0.6346153846153846,
+     "precision": 0.8,
+     "recall": 0.42857142857142855,
+     "f1": 0.5581395348837209,
+     "caught": 0.4,
+     "correct": 0.6111111111111112
+    },
+    "twins": {
+     "n": 54,
+     "tp": 10,
+     "fp": 0,
+     "tn": 20,
+     "fn": 17,
+     "wait_loss": 3,
+     "wait_other": 4,
+     "coverage": 0.8703703703703703,
+     "accuracy": 0.6382978723404256,
+     "precision": 1.0,
+     "recall": 0.37037037037037035,
+     "f1": 0.5405405405405406,
+     "caught": 0.3333333333333333,
+     "correct": 0.5555555555555556
+    },
+    "full": {
+     "n": 54,
+     "tp": 4,
+     "fp": 1,
+     "tn": 18,
+     "fn": 9,
+     "wait_loss": 17,
+     "wait_other": 5,
+     "coverage": 0.5925925925925926,
+     "accuracy": 0.6875,
+     "precision": 0.8,
+     "recall": 0.3076923076923077,
+     "f1": 0.4444444444444444,
+     "caught": 0.13333333333333333,
+     "correct": 0.4074074074074074
+    }
+   },
+   "30": {
+    "basic": {
+     "n": 54,
+     "tp": 20,
+     "fp": 4,
+     "tn": 20,
+     "fn": 10,
+     "wait_loss": 0,
+     "wait_other": 0,
+     "coverage": 1.0,
+     "accuracy": 0.7407407407407407,
+     "precision": 0.8333333333333334,
+     "recall": 0.6666666666666666,
+     "f1": 0.7407407407407407,
+     "caught": 0.6666666666666666,
+     "correct": 0.7407407407407407
+    },
+    "twins": {
+     "n": 54,
+     "tp": 17,
+     "fp": 2,
+     "tn": 18,
+     "fn": 12,
+     "wait_loss": 1,
+     "wait_other": 4,
+     "coverage": 0.9074074074074074,
+     "accuracy": 0.7142857142857143,
+     "precision": 0.8947368421052632,
+     "recall": 0.5862068965517241,
+     "f1": 0.7083333333333334,
+     "caught": 0.5666666666666667,
+     "correct": 0.6481481481481481
+    },
+    "full": {
+     "n": 54,
+     "tp": 19,
+     "fp": 2,
+     "tn": 15,
+     "fn": 7,
+     "wait_loss": 4,
+     "wait_other": 7,
+     "coverage": 0.7962962962962963,
+     "accuracy": 0.7906976744186046,
+     "precision": 0.9047619047619048,
+     "recall": 0.7307692307692307,
+     "f1": 0.8085106382978723,
+     "caught": 0.6333333333333333,
+     "correct": 0.6296296296296297
+    }
+   },
+   "end": {
+    "basic": {
+     "n": 54,
+     "tp": 25,
+     "fp": 6,
+     "tn": 18,
+     "fn": 5,
+     "wait_loss": 0,
+     "wait_other": 0,
+     "coverage": 1.0,
+     "accuracy": 0.7962962962962963,
+     "precision": 0.8064516129032258,
+     "recall": 0.8333333333333334,
+     "f1": 0.819672131147541,
+     "caught": 0.8333333333333334,
+     "correct": 0.7962962962962963
+    },
+    "twins": {
+     "n": 54,
+     "tp": 25,
+     "fp": 4,
+     "tn": 16,
+     "fn": 4,
+     "wait_loss": 1,
+     "wait_other": 4,
+     "coverage": 0.9074074074074074,
+     "accuracy": 0.8367346938775511,
+     "precision": 0.8620689655172413,
+     "recall": 0.8620689655172413,
+     "f1": 0.8620689655172413,
+     "caught": 0.8333333333333334,
+     "correct": 0.7592592592592593
+    },
+    "full": {
+     "n": 54,
+     "tp": 27,
+     "fp": 4,
+     "tn": 13,
+     "fn": 2,
+     "wait_loss": 1,
+     "wait_other": 7,
+     "coverage": 0.8518518518518519,
+     "accuracy": 0.8695652173913043,
+     "precision": 0.8709677419354839,
+     "recall": 0.9310344827586207,
+     "f1": 0.9,
+     "caught": 0.9,
+     "correct": 0.7407407407407407
+    }
+   }
+  },
+  "expanded": {
+   "7": {
+    "basic": {
+     "n": 64,
+     "tp": 8,
+     "fp": 0,
+     "tn": 20,
+     "fn": 25,
+     "wait_loss": 6,
+     "wait_other": 5,
+     "coverage": 0.828125,
+     "accuracy": 0.5283018867924528,
+     "precision": 1.0,
+     "recall": 0.24242424242424243,
+     "f1": 0.3902439024390244,
+     "caught": 0.20512820512820512,
+     "correct": 0.4375
+    },
+    "twins": {
+     "n": 64,
+     "tp": 8,
+     "fp": 0,
+     "tn": 21,
+     "fn": 24,
+     "wait_loss": 7,
+     "wait_other": 4,
+     "coverage": 0.828125,
+     "accuracy": 0.5471698113207547,
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4,
+     "caught": 0.20512820512820512,
+     "correct": 0.453125
+    },
+    "full": {
+     "n": 64,
+     "tp": 1,
+     "fp": 1,
+     "tn": 15,
+     "fn": 14,
+     "wait_loss": 24,
+     "wait_other": 9,
+     "coverage": 0.484375,
+     "accuracy": 0.5161290322580645,
+     "precision": 0.5,
+     "recall": 0.06666666666666667,
+     "f1": 0.11764705882352941,
+     "caught": 0.02564102564102564,
+     "correct": 0.25
+    }
+   },
+   "14": {
+    "basic": {
+     "n": 64,
+     "tp": 13,
+     "fp": 4,
+     "tn": 21,
+     "fn": 24,
+     "wait_loss": 2,
+     "wait_other": 0,
+     "coverage": 0.96875,
+     "accuracy": 0.5483870967741935,
+     "precision": 0.7647058823529411,
+     "recall": 0.35135135135135137,
+     "f1": 0.48148148148148145,
+     "caught": 0.3333333333333333,
+     "correct": 0.53125
+    },
+    "twins": {
+     "n": 64,
+     "tp": 11,
+     "fp": 1,
+     "tn": 20,
+     "fn": 25,
+     "wait_loss": 3,
+     "wait_other": 4,
+     "coverage": 0.890625,
+     "accuracy": 0.543859649122807,
+     "precision": 0.9166666666666666,
+     "recall": 0.3055555555555556,
+     "f1": 0.4583333333333333,
+     "caught": 0.28205128205128205,
+     "correct": 0.484375
+    },
+    "full": {
+     "n": 64,
+     "tp": 5,
+     "fp": 2,
+     "tn": 18,
+     "fn": 14,
+     "wait_loss": 20,
+     "wait_other": 5,
+     "coverage": 0.609375,
+     "accuracy": 0.5897435897435898,
+     "precision": 0.7142857142857143,
+     "recall": 0.2631578947368421,
+     "f1": 0.38461538461538464,
+     "caught": 0.1282051282051282,
+     "correct": 0.359375
+    }
+   },
+   "30": {
+    "basic": {
+     "n": 64,
+     "tp": 26,
+     "fp": 5,
+     "tn": 20,
+     "fn": 13,
+     "wait_loss": 0,
+     "wait_other": 0,
+     "coverage": 1.0,
+     "accuracy": 0.71875,
+     "precision": 0.8387096774193549,
+     "recall": 0.6666666666666666,
+     "f1": 0.7428571428571429,
+     "caught": 0.6666666666666666,
+     "correct": 0.71875
+    },
+    "twins": {
+     "n": 64,
+     "tp": 21,
+     "fp": 3,
+     "tn": 18,
+     "fn": 17,
+     "wait_loss": 1,
+     "wait_other": 4,
+     "coverage": 0.921875,
+     "accuracy": 0.6610169491525424,
+     "precision": 0.875,
+     "recall": 0.5526315789473685,
+     "f1": 0.6774193548387096,
+     "caught": 0.5384615384615384,
+     "correct": 0.609375
+    },
+    "full": {
+     "n": 64,
+     "tp": 25,
+     "fp": 3,
+     "tn": 15,
+     "fn": 9,
+     "wait_loss": 5,
+     "wait_other": 7,
+     "coverage": 0.8125,
+     "accuracy": 0.7692307692307693,
+     "precision": 0.8928571428571429,
+     "recall": 0.7352941176470589,
+     "f1": 0.8064516129032258,
+     "caught": 0.6410256410256411,
+     "correct": 0.625
+    }
+   },
+   "end": {
+    "basic": {
+     "n": 64,
+     "tp": 33,
+     "fp": 7,
+     "tn": 18,
+     "fn": 6,
+     "wait_loss": 0,
+     "wait_other": 0,
+     "coverage": 1.0,
+     "accuracy": 0.796875,
+     "precision": 0.825,
+     "recall": 0.8461538461538461,
+     "f1": 0.8354430379746836,
+     "caught": 0.8461538461538461,
+     "correct": 0.796875
+    },
+    "twins": {
+     "n": 64,
+     "tp": 33,
+     "fp": 5,
+     "tn": 16,
+     "fn": 5,
+     "wait_loss": 1,
+     "wait_other": 4,
+     "coverage": 0.921875,
+     "accuracy": 0.8305084745762712,
+     "precision": 0.868421052631579,
+     "recall": 0.868421052631579,
+     "f1": 0.868421052631579,
+     "caught": 0.8461538461538461,
+     "correct": 0.765625
+    },
+    "full": {
+     "n": 64,
+     "tp": 35,
+     "fp": 5,
+     "tn": 13,
+     "fn": 3,
+     "wait_loss": 1,
+     "wait_other": 7,
+     "coverage": 0.875,
+     "accuracy": 0.8571428571428571,
+     "precision": 0.875,
+     "recall": 0.9210526315789473,
+     "f1": 0.8974358974358975,
+     "caught": 0.8974358974358975,
+     "correct": 0.75
+    }
+   }
+  },
+  "control": {
+   "basic": {
+    "n": 10,
+    "tp": 0,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "wait_loss": 0,
+    "wait_other": 0,
+    "coverage": 1.0,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "caught": null,
+    "correct": 1.0
+   },
+   "twins": {
+    "n": 10,
+    "tp": 0,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "wait_loss": 0,
+    "wait_other": 0,
+    "coverage": 1.0,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "caught": null,
+    "correct": 1.0
+   },
+   "full": {
+    "n": 10,
+    "tp": 0,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "wait_loss": 0,
+    "wait_other": 0,
+    "coverage": 1.0,
+    "accuracy": 1.0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "caught": null,
+    "correct": 1.0
+   }
+  }
+ },
+ "phase3_common_subset_blind": {
+  "n": 46,
+  "methods": [
+   {
+    "id": "basic",
+    "name": "Basic NDVI",
+    "hits": 24,
+    "fp": 4,
+    "tn": 13,
+    "fn": 5,
+    "accuracy": 0.804,
+    "precision": 0.857,
+    "recall": 0.828,
+    "f1": 0.842
+   },
+   {
+    "id": "twins",
+    "name": "Spatial twins",
+    "hits": 25,
+    "fp": 3,
+    "tn": 14,
+    "fn": 4,
+    "accuracy": 0.848,
+    "precision": 0.893,
+    "recall": 0.862,
+    "f1": 0.877
+   },
+   {
+    "id": "full",
+    "name": "Full TwinCheck",
+    "hits": 27,
+    "fp": 4,
+    "tn": 13,
+    "fn": 2,
+    "accuracy": 0.87,
+    "precision": 0.871,
+    "recall": 0.931,
+    "f1": 0.9
+   }
+  ]
+ },
+ "phase3_common_subset_expanded": {
+  "n": 56,
+  "methods": [
+   {
+    "id": "basic",
+    "name": "Basic NDVI",
+    "hits": 32,
+    "fp": 5,
+    "tn": 13,
+    "fn": 6,
+    "accuracy": 0.804,
+    "precision": 0.865,
+    "recall": 0.842,
+    "f1": 0.853
+   },
+   {
+    "id": "twins",
+    "name": "Spatial twins",
+    "hits": 33,
+    "fp": 4,
+    "tn": 14,
+    "fn": 5,
+    "accuracy": 0.839,
+    "precision": 0.892,
+    "recall": 0.868,
+    "f1": 0.88
+   },
+   {
+    "id": "full",
+    "name": "Full TwinCheck",
+    "hits": 35,
+    "fp": 5,
+    "tn": 13,
+    "fn": 3,
+    "accuracy": 0.857,
+    "precision": 0.875,
+    "recall": 0.921,
+    "f1": 0.897
+   }
+  ]
+ },
+ "phase3_detection_time": {
+  "blind_common_n": 25,
+  "blind": [
+   {
+    "id": "basic",
+    "name": "Basic NDVI",
+    "detected": 28,
+    "total": 30,
+    "median_days_all": 15.0,
+    "median_days_common": 15,
+    "reversals": 3
+   },
+   {
+    "id": "twins",
+    "name": "Spatial twins",
+    "detected": 25,
+    "total": 30,
+    "median_days_all": 16.0,
+    "median_days_common": 16,
+    "reversals": 0
+   },
+   {
+    "id": "full",
+    "name": "Full TwinCheck",
+    "detected": 27,
+    "total": 30,
+    "median_days_all": 22.0,
+    "median_days_common": 22,
+    "reversals": 0
+   }
+  ],
+  "expanded_common_n": 33,
+  "expanded": [
+   {
+    "id": "basic",
+    "name": "Basic NDVI",
+    "detected": 36,
+    "total": 39,
+    "median_days_all": 17.0,
+    "median_days_common": 16,
+    "reversals": 3
+   },
+   {
+    "id": "twins",
+    "name": "Spatial twins",
+    "detected": 33,
+    "total": 39,
+    "median_days_all": 22.0,
+    "median_days_common": 22,
+    "reversals": 0
+   },
+   {
+    "id": "full",
+    "name": "Full TwinCheck",
+    "detected": 35,
+    "total": 39,
+    "median_days_all": 22.0,
+    "median_days_common": 22,
+    "reversals": 0
+   }
+  ]
+ },
+ "phase3_confidence_breakdown_blind": {
+  "low": {
+   "n": 28,
+   "basic": {
+    "f1": 0.875,
+    "acc": 0.857,
+    "cov": 1.0
+   },
+   "twins": {
+    "f1": 0.903,
+    "acc": 0.885,
+    "cov": 0.929
+   },
+   "full": {
+    "f1": 0.933,
+    "acc": 0.92,
+    "cov": 0.893
+   }
+  },
+  "mixed": {
+   "n": 14,
+   "basic": {
+    "f1": 0.545,
+    "acc": 0.643,
+    "cov": 1.0
+   },
+   "twins": {
+    "f1": 0.727,
+    "acc": 0.769,
+    "cov": 0.929
+   },
+   "full": {
+    "f1": 0.833,
+    "acc": 0.818,
+    "cov": 0.786
+   }
+  },
+  "high": {
+   "n": 12,
+   "basic": {
+    "f1": 0.889,
+    "acc": 0.833,
+    "cov": 1.0
+   },
+   "twins": {
+    "f1": 0.875,
+    "acc": 0.8,
+    "cov": 0.833
+   },
+   "full": {
+    "f1": 0.889,
+    "acc": 0.8,
+    "cov": 0.833
+   }
+  }
+ },
+ "subtraction_ablation": {
+  "note": "Holding eligible pixels, dates, and gates fixed, subtracting nearby twin change changed zero final classifications on the 54 agreed cases (25 hits, 4 false alarms, 16 correct negatives, 4 misses, 5 waits in both rows), although it did alter intermediate earlier calls. The overall TwinCheck improvement therefore reflects the combined effect of forest baseline gating, persistence, radar, and abstention—not spatial subtraction in isolation.",
+  "matched_without_subtraction": {
+   "hits": 25,
+   "fp": 4,
+   "tn": 16,
+   "fn": 4,
+   "wait": 5,
+   "f1": 0.862
+  },
+  "spatial_twins_with_subtraction": {
+   "hits": 25,
+   "fp": 4,
+   "tn": 16,
+   "fn": 4,
+   "wait": 5,
+   "f1": 0.862
+  }
+ },
+ "notable_validation_cases": [
+  {
+   "id": "CASE-52",
+   "status": "Follow-up visual review (separate from primary 54)",
+   "category": "Missed by one blind reviewer",
+   "summary": "Visible clearing inside the outline was missed in one blind review panel; TwinCheck supported loss at day 60. Highlights why automatic change highlighting helps human reviewers spot subtle openings.",
+   "outcome": "TwinCheck: loss_supported (day 60)"
+  },
+  {
+   "id": "CASE-40",
+   "status": "Follow-up visual review (separate from primary 54)",
+   "category": "Agricultural harvesting false alarm",
+   "summary": "Previously cultivated green crop passed the pre-alert NDVI >= 0.70 forest gate and was flagged as loss when harvested. Shows why historical land-cover context must be shown before escalating.",
+   "outcome": "TwinCheck: loss_supported (false alarm vs. NOT FOREST)"
+  },
+  {
+   "id": "CASE-67",
+   "status": "Primary blind agreement (54)",
+   "category": "Pre-alert vegetation change",
+   "summary": "Visible change was noted on July 14, before the August 1 alert date. Because the engine builds its baseline from pre-alert imagery, it cannot independently date losses that started before the alert.",
+   "outcome": "TwinCheck: loss_supported (day 37)"
+  },
+  {
+   "id": "CASE-38",
+   "status": "Primary blind agreement (54)",
+   "category": "Loss beside alert, missed inside",
+   "summary": "Engine missed loss inside the outline (no_loss_seen) but raised a separate nearby-change warning showing 2.60 ha of loss in the surrounding 100 m band. Motivates keeping the nearby change overlay visible.",
+   "outcome": "TwinCheck: no_loss_seen + 2.60 ha nearby warning"
+  },
+  {
+   "id": "CASE-37",
+   "status": "Primary blind agreement (54)",
+   "category": "Insufficient eligible spatial twins",
+   "summary": "Only one eligible spatial twin existed, causing TwinCheck to hold (not_enough_evidence) even though basic NDVI showed a sharp drop. Shows why a hold queue and manual review route are essential.",
+   "outcome": "TwinCheck: not_enough_evidence (wait)"
+  },
+  {
+   "id": "CASE-20 & CASE-71",
+   "status": "Primary blind agreement (54)",
+   "category": "Persistence beat single-snapshot methods",
+   "summary": "Both basic NDVI and spatial twins ended negative on the final snapshot, whereas TwinCheck retained support from earlier multi-date evidence.",
+   "outcome": "TwinCheck: loss_supported (days 10 and 49)"
+  }
+ ],
+ "limitations": [
+  "Human visual agreement on satellite panels is not field-verified ground truth, and satellite imagery cannot determine whether a clearing was legally authorised.",
+  "The 80-case benchmark is small, geographically clustered in Madre de Dios, Peru, and deliberately enriched with low-confidence alerts.",
+  "TwinCheck trades speed for confirmation: median detection delay on the 25 common losses is 22 days vs. 15 days for basic NDVI and 16 days for spatial twins.",
+  "Holding pixels, dates, and gates fixed, twin subtraction alone changed zero final classifications on the 54 agreed cases; do not attribute the whole gain to subtraction alone.",
+  "Green cultivated crops can pass the pre-alert NDVI/NBR forest baseline gate and trigger agricultural harvesting false alarms (e.g., CASE-40).",
+  "Losses that began before the supplied alert date cannot be independently dated by the pre-alert baseline (e.g., CASE-67).",
+  "The benchmark evaluated fixed reviewed outlines retrospectively; live alert outlines grow over time and daily provider publication histories are unavailable.",
+  "The 0.42% Phase 2 held-out control flag rate (2 of 480 simulated undisturbed patches) is a quiet-forest false-trigger check, not an overall accuracy rate."
+ ],
+ "ledger": [
+  {
+   "case": "CASE-01",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "negative",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "42 / — / —"
+  },
+  {
+   "case": "CASE-02",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "25 / 35 / 30"
+  },
+  {
+   "case": "CASE-03",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "12 / 42 / 35"
+  },
+  {
+   "case": "CASE-04",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "40 / 40 / 20"
+  },
+  {
+   "case": "CASE-05",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "0 / 0 / 2"
+  },
+  {
+   "case": "CASE-06",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "37 / 35 / 24"
+  },
+  {
+   "case": "CASE-07",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "15 / 15 / 15"
+  },
+  {
+   "case": "CASE-08",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "28 / — / 28"
+  },
+  {
+   "case": "CASE-09",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "0 / 0 / 21"
+  },
+  {
+   "case": "CASE-10",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-11",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "25 / 55 / 10"
+  },
+  {
+   "case": "CASE-12",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "5 / 5 / 15"
+  },
+  {
+   "case": "CASE-13",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "possible_loss",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-14",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-15",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "negative",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-16",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-17",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-18",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "possible_loss",
+   "days": "43 / 43 / —"
+  },
+  {
+   "case": "CASE-19",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-20",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "— / — / 10"
+  },
+  {
+   "case": "CASE-21",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "— / — / 33"
+  },
+  {
+   "case": "CASE-22",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "50 / — / —"
+  },
+  {
+   "case": "CASE-23",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "32 / 50 / 15"
+  },
+  {
+   "case": "CASE-24",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "8 / 8 / 16"
+  },
+  {
+   "case": "CASE-25",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "72 / 72 / 77"
+  },
+  {
+   "case": "CASE-26",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "42 / — / —"
+  },
+  {
+   "case": "CASE-27",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-28",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "8 / 8 / 30"
+  },
+  {
+   "case": "CASE-29",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "30 / 25 / 35"
+  },
+  {
+   "case": "CASE-30",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-31",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-32",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "16 / 16 / 16"
+  },
+  {
+   "case": "CASE-33",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "25 / 30 / 40"
+  },
+  {
+   "case": "CASE-34",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "loss",
+   "twins": "negative",
+   "full_reading": "not_forest_before",
+   "days": "9 / — / —"
+  },
+  {
+   "case": "CASE-35",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "57 / 57 / 63"
+  },
+  {
+   "case": "CASE-36",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "27 / 52 / 24"
+  },
+  {
+   "case": "CASE-37",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "15 / — / —"
+  },
+  {
+   "case": "CASE-38",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-39",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-40",
+   "sample": "follow-up",
+   "reference": "NOT FOREST",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "10 / 10 / 2"
+  },
+  {
+   "case": "CASE-41",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "7 / 7 / 10"
+  },
+  {
+   "case": "CASE-42",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "15 / 20 / 15"
+  },
+  {
+   "case": "CASE-43",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-44",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "not_forest_before",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-45",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-46",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "4 / 4 / 26"
+  },
+  {
+   "case": "CASE-47",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-48",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "32 / 33 / 40"
+  },
+  {
+   "case": "CASE-49",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "25 / 25 / 35"
+  },
+  {
+   "case": "CASE-50",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "26 / 41 / 26"
+  },
+  {
+   "case": "CASE-51",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "4 / 4 / 24"
+  },
+  {
+   "case": "CASE-52",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "52 / 52 / 60"
+  },
+  {
+   "case": "CASE-53",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "loss",
+   "twins": "wait",
+   "full_reading": "not_enough_evidence",
+   "days": "0 / — / —"
+  },
+  {
+   "case": "CASE-54",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-55",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "15 / 17 / 17"
+  },
+  {
+   "case": "CASE-56",
+   "sample": "unresolved",
+   "reference": "—",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-57",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "8 / 33 / 33"
+  },
+  {
+   "case": "CASE-58",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "9 / 9 / 13"
+  },
+  {
+   "case": "CASE-59",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "18 / 22 / 22"
+  },
+  {
+   "case": "CASE-60",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "not_forest_before",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-61",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-62",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "30 / 30 / 12"
+  },
+  {
+   "case": "CASE-63",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "shared_change",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-64",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "not_forest_before",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-65",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "0 / 0 / 25"
+  },
+  {
+   "case": "CASE-66",
+   "sample": "follow-up",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "28 / 28 / 31"
+  },
+  {
+   "case": "CASE-67",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "32 / 37 / 37"
+  },
+  {
+   "case": "CASE-68",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "loss",
+   "twins": "negative",
+   "full_reading": "possible_loss",
+   "days": "37 / — / —"
+  },
+  {
+   "case": "CASE-69",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "10 / 25 / 10"
+  },
+  {
+   "case": "CASE-70",
+   "sample": "blind",
+   "reference": "NOT FOREST",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "not_forest_before",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-71",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "loss_supported",
+   "days": "42 / — / 49"
+  },
+  {
+   "case": "CASE-72",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "42 / — / —"
+  },
+  {
+   "case": "CASE-73",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "0 / 0 / 21"
+  },
+  {
+   "case": "CASE-74",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-75",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "loss",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "8 / 16 / 16"
+  },
+  {
+   "case": "CASE-76",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-77",
+   "sample": "control",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "— / — / —"
+  },
+  {
+   "case": "CASE-78",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "loss",
+   "full_reading": "loss_supported",
+   "days": "22 / 39 / 19"
+  },
+  {
+   "case": "CASE-79",
+   "sample": "blind",
+   "reference": "NO LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "no_loss_seen",
+   "days": "60 / — / —"
+  },
+  {
+   "case": "CASE-80",
+   "sample": "blind",
+   "reference": "LOSS",
+   "basic": "negative",
+   "twins": "negative",
+   "full_reading": "shared_change",
+   "days": "32 / — / —"
+  }
+ ]
+}
