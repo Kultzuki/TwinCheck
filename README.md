@@ -50,11 +50,11 @@ Public Data Sources
     pipeline/engine.py ─────► Spatial twin matching & evidence logic
     pipeline/60_evidence.py ► Dated case replays (data/engine/cases/)
     pipeline/70_selftest.py ► Undisturbed-forest & provider-alert tests
-    pipeline/75_report.py ──► docs/PHASE2.md
+    pipeline/75_report.py ──► Validation report generation
               │
               ▼
     pipeline/90_benchmark.py► Blind benchmark predictions
-    pipeline/95_score.py ───► docs/PHASE3.md & docs/PHASE3_RESULTS.md
+    pipeline/95_score.py ───► Benchmark scoring & summary
               │
               ▼
     [Planned] Next.js / MapLibre / SQLite Review App + Watchdog + Audit Log
@@ -85,9 +85,7 @@ At least **5 clear twins** are required for an optical comparison; fewer results
 
 ## Validation Results
 
-Full tables and case ledgers are in [docs/PHASE2.md](docs/PHASE2.md), [docs/PHASE3.md](docs/PHASE3.md), and [docs/PHASE3_RESULTS.md](docs/PHASE3_RESULTS.md).
-
-### 1. Held-Out Undisturbed Forest Controls (Phase 2 — [docs/PHASE2.md](docs/PHASE2.md))
+### 1. Held-Out Undisturbed Forest Controls (Phase 2)
 
 Evaluated without tuning on 24 random held-out areas:
 
@@ -100,7 +98,7 @@ Evaluated without tuning on 24 random held-out areas:
 
 By October 31, the engine flagged **2 of 480 forest controls (0.42%)**—1 `loss supported` and 1 `possible loss`—while supporting **57 of 65 (87.7%)** high-confidence provider alerts.
 
-### 2. Blind 80-Case Benchmark (Phase 3C — [docs/PHASE3.md](docs/PHASE3.md))
+### 2. Blind 80-Case Benchmark (Phase 3C)
 
 On the **54 real alerts with definite reviewer agreement** (6 unresolved cases remain unscored; all 10 hidden negative controls were correctly negative for all methods):
 
@@ -116,8 +114,8 @@ On the **54 real alerts with definite reviewer agreement** (6 unresolved cases r
 
 **Implemented:**
 - [x] **Data preflight & ingestion (`pipeline/00_preflight.py`–`40_shortlist.py`):** 8/8 preflight checks passing; versioned alert snapshots (`data/alerts/snapshots/*.npz`), context layers, Sentinel-2 time series, and 29 curated case profiles.
-- [x] **Spatial twin & multi-sensor evidence engine (`pipeline/50_stacks.py`–`75_report.py`, `engine.py`):** Dated optical + same-track OPERA radar replay, undisturbed-forest self-tests, and `docs/PHASE2.md` report.
-- [x] **Blind benchmark pipeline (`pipeline/80_label_select.py`–`95_score.py`):** Frozen evaluation protocol, scoring scripts, and `docs/PHASE3.md` / `docs/PHASE3_RESULTS.md`.
+- [x] **Spatial twin & multi-sensor evidence engine (`pipeline/50_stacks.py`–`75_report.py`, `engine.py`):** Dated optical + same-track OPERA radar replay and undisturbed-forest self-tests.
+- [x] **Blind benchmark pipeline (`pipeline/80_label_select.py`–`95_score.py`):** Frozen evaluation protocol and scoring scripts.
 - [x] **Automated test suite (`tests/`):** Pytest unit and pipeline checks.
 
 **Planned (Not Yet Built):**
@@ -157,7 +155,7 @@ Store your NASA Earthdata token outside this repository at `~/.config/twincheck/
 .venv/bin/python pipeline/60_evidence.py         # dated case histories
 .venv/bin/python pipeline/70_selftest.py case    # development areas
 .venv/bin/python pipeline/70_selftest.py random  # held-out random areas (do not tune on these)
-.venv/bin/python pipeline/75_report.py           # validates samples & writes docs/PHASE2.md
+.venv/bin/python pipeline/75_report.py           # validates samples & generates report
 ```
 
 Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-1245.json).
@@ -181,7 +179,7 @@ Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-124
 ## Limitations & Disclosures
 
 - **No field ground truth:** Benchmark labels reflect blind visual interpretation of satellite panels, not field visits or legal records. Imagery cannot show whether clearing was authorised.
-- **Desk research only:** User workflow insights in [docs/USER_EVIDENCE.md](docs/USER_EVIDENCE.md) are derived from published literature, not direct interviews.
+- **Desk research only:** User workflow insights are derived from published literature, not direct interviews.
 - **Small, clustered sample:** The 80-case benchmark and 24 random control areas are geographically clustered in Madre de Dios, Peru, and nearby patches share imagery.
 - **Historical replay constraints:** The replay uses the 2025-10-01 snapshot for outlines and twin screening; daily provider confidence histories and historical road maps are unavailable.
 - **Pre-alert losses & edge cases:** Cultivated green crops can pass the vegetation baseline gate, and losses occurring before the alert date cannot be independently dated by the current baseline.
@@ -193,7 +191,7 @@ Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-124
 |---|---|
 | `pipeline/` | Ingestion, context, evidence engine, self-test, and benchmark scripts |
 | `tests/` | Automated pytest unit and benchmark checks |
-| `docs/` | Public reports (`PHASE0_REPORT.md`, `PHASE2.md`, `PHASE3.md`, `PHASE3_PROTOCOL.md`, `PHASE3_RESULTS.md`, `CASES.md`, `LABELLING_GUIDE.md`, `REVIEW_AGREEMENT.md`, `USER_EVIDENCE.md`) |
+| `docs/` | Public case documentation (`CASES.md`) |
 | `data/alerts/snapshots/` | Versioned alert snapshots (`.npz`) preserved for reproducibility |
 | `data/engine/` | Case replay JSONs and self-test summaries |
 | `data/evidence/` | Time series and visual evidence sheets for candidate alerts |

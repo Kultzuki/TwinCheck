@@ -17,6 +17,14 @@ pipeline/cache/
 # Internal / historical docs
 docs/HANDOFF.md
 docs/BLUEPRINT_v2_CORRECTIONS.md
+docs/LABELLING_GUIDE.md
+docs/PHASE0_REPORT.md
+docs/PHASE2.md
+docs/PHASE3.md
+docs/PHASE3_PROTOCOL.md
+docs/PHASE3_RESULTS.md
+docs/REVIEW_AGREEMENT.md
+docs/USER_EVIDENCE.md
 
 # Private labelling data and large reviewer bundles
 data/labels/selection.json
