@@ -21,8 +21,8 @@ TwinCheck builds an auditable, evidence-first review pipeline:
 
 1. **Spatial Twin Baseline** — Compare each alert against nearby, undisturbed forest with matching terrain and seasonal behaviour on the *same* date, isolating local change from regional drying or cloud artifacts.
 2. **Multi-Sensor Evidence Engine** — Evaluate cloud cover, optical greenness (Sentinel-2), same-track radar (OPERA RTC-S1), fire hotspots, river/water history, and prior forest cover, treating **"insufficient evidence"** as a valid outcome rather than forcing a guess.
-3. **Hold & Watchdog Workflow (Planned)** — Dismissals and holds record structured expectations so newly acquired, usable imagery—never another cloudy scene—can reopen them.
-4. **Tamper-Evident Audit Trail (Planned)** — Append-only, hash-linked review history with JSON/print export.
+3. **Watchdog Re-evaluation Engine** — Dismissals and holds record structured expectations (`watchdog-rules/1.0`) so newly acquired, usable satellite imagery—never another cloudy scene or elapsed time alone—can reopen questionable decisions for human reconsideration.
+4. **Tamper-Evident Audit Trail** — Append-only, SHA-256 hash-linked per-case review history (`twincheck-audit/1.0`) with JSON/print export, independent verification, optional trusted-reference comparison, and isolated-copy tamper detection.
 
 *Wording note: TwinCheck reports "suspected clearing, authorisation unknown" rather than claiming illegality; satellite imagery cannot determine whether clearing was legally permitted.*
 
@@ -118,10 +118,10 @@ On the **54 real alerts with definite reviewer agreement** (6 unresolved cases r
 - [x] **Spatial twin & multi-sensor evidence engine (`pipeline/50_stacks.py`–`75_report.py`, `engine.py`):** Dated optical + same-track OPERA radar replay and undisturbed-forest self-tests.
 - [x] **Blind benchmark pipeline (`pipeline/80_label_select.py`–`95_score.py`):** Frozen evaluation protocol and scoring scripts.
 - [x] **Phase 4 & 4.5 — Offline-Capable Review Web Application & UX Overhaul (`scripts/prepare_app_data.py`, `app/`):** Next.js App Router, React, TypeScript, MapLibre GL JS, and local SQLite workspace redesigned around plain-English conservation workflows and progressive disclosure: prioritized Alerts home with regional map and URL-preserved filters, Before-and-After satellite comparison centerpiece, interactive map with drawing notes, anti-leakage historical replay timeline, elevated Nearby Forest Comparison (Spatial Twins), question-driven Evidence review with expandable scientific measurements, self-explanatory decision workflow with discrepancy notices, dedicated Review History (`/history`), How It Works guide (`/how-it-works`), and dual-audience Research & Results (`/validation`).
-- [x] **Automated test suites (`tests/`, `app/e2e/`):** 38 pytest checks (engine, pipeline, benchmark, CRS alignment, anti-leakage, privacy) and 7 comprehensive Playwright browser end-to-end suites covering 6 real cases (`MDD-0235`, `MDD-1245`, `MDD-1197`, `MDD-2990`, `MDD-0535`, `MDD-3412`), offline operation, and desktop/laptop/tablet/mobile layouts.
+- [x] **Phase 5 — Watchdog & Tamper-Evident Audit Trail (`app/src/lib/watchdog.ts`, `audit-chain.ts`, `docs/PHASE5.md`, `docs/WATCHDOG_RULES.md`, `docs/PHASE5_RESULTS.md`):** Reason-specific Watchdog evaluation across all 8 dismissal and 5 hold reasons, strict anti-leakage evidence eligibility, Historical Watchdog Replay UI, signature reopened-alert before/after experience, atomic SHA-256 hash-linked SQLite audit chain with safe legacy migration, stored & exported JSON verification with isolated tamper demonstration, and reproducible offline Watchdog replay evaluation (`scripts/evaluate_watchdog.ts`).
+- [x] **Automated test suites (`tests/`, `app/tests/`, `app/e2e/`):** 38 pytest checks, 9 Phase 5 Node unit/DB/audit-chain tests, and 9 Playwright browser end-to-end suites covering `MDD-0235`, `MDD-1245`, `MDD-0093`, `MDD-1197`, `MDD-2990`, `MDD-0535`, and `MDD-3412`, offline operation, Watchdog reopening, audit verification, and desktop/laptop/tablet/mobile layouts.
 
 **Planned (Not Yet Built):**
-- [ ] **Phase 5 — Watchdog & Audit Trail:** Reason-specific reopen rules on new evidence and SHA-256 hash-linked event export with a Verify button.
 - [ ] **Phase 6 — Polish & Usability:** Guided tour, reset sandbox, keyboard shortcuts, and external usability testing.
 - [ ] **Phase 7 — Final Packaging:** Final demo video, presentation deck, and submission checks.
 

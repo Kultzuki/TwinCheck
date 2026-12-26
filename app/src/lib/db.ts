@@ -4,24 +4,55 @@ import crypto from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import type {
   AnnotationCategory,
+  CaseDetail,
   CaseWorkflowState,
   DecisionAction,
   GeoJSONGeometry,
   ReviewAnnotation,
   ReviewEvent,
+  WatchdogEvaluationPayload,
   WatchdogRule,
-  WorkflowStatus,
 } from "./types";
+import {
+  AUDIT_CHAIN_VERSION,
+  computeContentDigest,
+  computeEventHash,
+  GENESIS_PREV_HASH,
+} from "./audit-chain";
+import { evaluateWatchdog } from "./watchdog";
 
 const DB_DIR = path.join(process.cwd(), "data");
-const DB_PATH = process.env.TWINCHECK_DB_PATH || path.join(DB_DIR, "twincheck.db");
 
 let cachedDb: DatabaseSync | null = null;
+let cachedDbPath: string | null = null;
+
+function resolveDbPath(): string {
+  return process.env.TWINCHECK_DB_PATH || path.join(DB_DIR, "twincheck.db");
+}
+
+/** Allows isolated automated tests to close and swap the SQLite database safely. */
+export function resetDbCacheForTests(): void {
+  if (cachedDb) {
+    try {
+      cachedDb.close();
+    } catch {
+      // ignore close errors
+    }
+  }
+  cachedDb = null;
+  cachedDbPath = null;
+}
 
 function initSchema(db: DatabaseSync) {
   db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
+    PRAGMA busy_timeout = 5000;
+
+    CREATE TABLE IF NOT EXISTS schema_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
 
     CREATE TABLE IF NOT EXISTS review_events (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,6 +70,7 @@ function initSchema(db: DatabaseSync) {
       annotation_ids_json TEXT NOT NULL DEFAULT '[]',
       expected_outcome TEXT,
       watchdog_rule_json TEXT,
+      watchdog_payload_json TEXT,
       next_review_date TEXT,
       prev_event_hash TEXT,
       event_hash TEXT
@@ -65,14 +97,137 @@ function initSchema(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_annotations_case_id
       ON annotations(case_id, created_at);
   `);
+
+  // Safe, non-destructive column migration for pre-Phase 5 databases
+  const cols = db.prepare("PRAGMA table_info(review_events)").all() as Array<{ name: string }>;
+  const hasWatchdogPayload = cols.some((c) => c.name === "watchdog_payload_json");
+  if (!hasWatchdogPayload) {
+    db.exec("ALTER TABLE review_events ADD COLUMN watchdog_payload_json TEXT;");
+  }
+
+  // Safely enroll any pre-Phase 5 unhashed legacy records (never overwrites existing hashes)
+  migrateLegacyUnhashedEvents(db);
+}
+
+/**
+ * Repeatable, non-destructive migration for Phase 4 databases that contain
+ * review_events rows with NULL prev_event_hash / event_hash.
+ *
+ * Safety guarantees:
+ * - Preserves every existing record, content, timestamp, and ordering.
+ * - NEVER recomputes or overwrites any row that already has a non-null event_hash
+ *   (so corruption in a populated chain is never silently repaired).
+ * - Records legacy migration metadata in schema_meta so exports honestly disclose
+ *   that cryptographic protection began at migration time.
+ */
+export function migrateLegacyUnhashedEvents(db: DatabaseSync): { migratedCount: number } {
+  const nullCases = db
+    .prepare("SELECT DISTINCT case_id FROM review_events WHERE event_hash IS NULL OR prev_event_hash IS NULL")
+    .all() as Array<{ case_id: string }>;
+
+  if (nullCases.length === 0) {
+    return { migratedCount: 0 };
+  }
+
+  let migratedCount = 0;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const updateStmt = db.prepare(
+      "UPDATE review_events SET prev_event_hash = ?, event_hash = ? WHERE id = ? AND event_hash IS NULL"
+    );
+
+    for (const { case_id } of nullCases) {
+      const rows = db
+        .prepare("SELECT * FROM review_events WHERE case_id = ? ORDER BY id ASC")
+        .all(case_id) as Record<string, unknown>[];
+
+      let prevHash = GENESIS_PREV_HASH;
+      for (const raw of rows) {
+        const ev = rowToEvent(raw);
+        if (ev.event_hash && ev.prev_event_hash) {
+          // Existing populated hash: preserve untouched
+          prevHash = ev.event_hash;
+          continue;
+        }
+        const computed = computeEventHash({
+          event_uuid: ev.event_uuid,
+          case_id: ev.case_id,
+          event_type: ev.event_type,
+          reviewer_id: ev.reviewer_id,
+          created_at: ev.created_at,
+          evidence_as_of: ev.evidence_as_of,
+          decision_action: ev.decision_action,
+          reason_code: ev.reason_code,
+          reason_label: ev.reason_label,
+          note: ev.note,
+          evidence_refs: ev.evidence_refs,
+          annotation_ids: ev.annotation_ids,
+          expected_outcome: ev.expected_outcome,
+          watchdog_rule: ev.watchdog_rule,
+          watchdog_payload: ev.watchdog_payload ?? null,
+          next_review_date: ev.next_review_date,
+          prev_event_hash: prevHash,
+        });
+        updateStmt.run(prevHash, computed, ev.id);
+        prevHash = computed;
+        migratedCount += 1;
+      }
+    }
+
+    if (migratedCount > 0) {
+      const now = new Date().toISOString();
+      db.prepare(
+        "INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('legacy_chain_migrated_at', ?)"
+      ).run(now);
+      const existingTotal = db
+        .prepare("SELECT value FROM schema_meta WHERE key = 'legacy_chain_migrated_count'")
+        .get() as { value: string } | undefined;
+      const total = Number(existingTotal?.value ?? 0) + migratedCount;
+      db.prepare(
+        "INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('legacy_chain_migrated_count', ?)"
+      ).run(String(total));
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+
+  return { migratedCount };
+}
+
+export function getLegacyMigrationInfo(): {
+  migrated_at: string | null;
+  migrated_count: number;
+} {
+  const db = getDb();
+  const atRow = db
+    .prepare("SELECT value FROM schema_meta WHERE key = 'legacy_chain_migrated_at'")
+    .get() as { value: string } | undefined;
+  const countRow = db
+    .prepare("SELECT value FROM schema_meta WHERE key = 'legacy_chain_migrated_count'")
+    .get() as { value: string } | undefined;
+  return {
+    migrated_at: atRow?.value ?? null,
+    migrated_count: Number(countRow?.value ?? 0),
+  };
 }
 
 export function getDb(): DatabaseSync {
-  if (cachedDb) return cachedDb;
-  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  const db = new DatabaseSync(DB_PATH);
+  const dbPath = resolveDbPath();
+  if (cachedDb && cachedDbPath === dbPath) return cachedDb;
+  if (cachedDb) {
+    try {
+      cachedDb.close();
+    } catch {
+      // ignore
+    }
+  }
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  const db = new DatabaseSync(dbPath);
   initSchema(db);
   cachedDb = db;
+  cachedDbPath = dbPath;
   return db;
 }
 
@@ -95,6 +250,9 @@ function rowToEvent(row: Record<string, unknown>): ReviewEvent {
     watchdog_rule: row.watchdog_rule_json
       ? (JSON.parse(String(row.watchdog_rule_json)) as WatchdogRule)
       : null,
+    watchdog_payload: row.watchdog_payload_json
+      ? (JSON.parse(String(row.watchdog_payload_json)) as WatchdogEvaluationPayload)
+      : null,
     next_review_date: (row.next_review_date as string | null) ?? null,
     prev_event_hash: (row.prev_event_hash as string | null) ?? null,
     event_hash: (row.event_hash as string | null) ?? null,
@@ -116,6 +274,95 @@ function rowToAnnotation(row: Record<string, unknown>): ReviewAnnotation {
     created_at: String(row.created_at),
     archived: Boolean(row.archived),
   };
+}
+
+interface AppendEventInput {
+  case_id: string;
+  event_type: ReviewEvent["event_type"];
+  reviewer_id: string;
+  created_at?: string;
+  evidence_as_of: string;
+  decision_action: DecisionAction | null;
+  reason_code: string | null;
+  reason_label: string | null;
+  note: string;
+  evidence_refs: string[];
+  annotation_ids: string[];
+  expected_outcome: string | null;
+  watchdog_rule: WatchdogRule | null;
+  watchdog_payload: WatchdogEvaluationPayload | null;
+  next_review_date: string | null;
+}
+
+/**
+ * Centralized hash-linked event writer.
+ * Must be called inside an active BEGIN IMMEDIATE transaction so concurrent
+ * writers cannot fork the per-case SHA-256 chain.
+ */
+function insertChainedEventInTx(db: DatabaseSync, input: AppendEventInput): ReviewEvent {
+  const lastRow = db
+    .prepare("SELECT event_hash FROM review_events WHERE case_id = ? ORDER BY id DESC LIMIT 1")
+    .get(input.case_id) as { event_hash: string | null } | undefined;
+
+  const prevEventHash = lastRow?.event_hash ?? GENESIS_PREV_HASH;
+  const eventUuid = crypto.randomUUID();
+  const createdAt = input.created_at ?? new Date().toISOString();
+
+  const eventHash = computeEventHash({
+    event_uuid: eventUuid,
+    case_id: input.case_id,
+    event_type: input.event_type,
+    reviewer_id: input.reviewer_id,
+    created_at: createdAt,
+    evidence_as_of: input.evidence_as_of,
+    decision_action: input.decision_action,
+    reason_code: input.reason_code,
+    reason_label: input.reason_label,
+    note: input.note,
+    evidence_refs: input.evidence_refs,
+    annotation_ids: input.annotation_ids,
+    expected_outcome: input.expected_outcome,
+    watchdog_rule: input.watchdog_rule,
+    watchdog_payload: input.watchdog_payload,
+    next_review_date: input.next_review_date,
+    prev_event_hash: prevEventHash,
+  });
+
+  const res = db
+    .prepare(`
+      INSERT INTO review_events (
+        event_uuid, case_id, event_type, reviewer_id, created_at,
+        evidence_as_of, decision_action, reason_code, reason_label, note,
+        evidence_refs_json, annotation_ids_json, expected_outcome,
+        watchdog_rule_json, watchdog_payload_json, next_review_date,
+        prev_event_hash, event_hash
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `)
+    .run(
+      eventUuid,
+      input.case_id,
+      input.event_type,
+      input.reviewer_id,
+      createdAt,
+      input.evidence_as_of,
+      input.decision_action,
+      input.reason_code,
+      input.reason_label,
+      input.note,
+      JSON.stringify(input.evidence_refs),
+      JSON.stringify(input.annotation_ids),
+      input.expected_outcome,
+      input.watchdog_rule ? JSON.stringify(input.watchdog_rule) : null,
+      input.watchdog_payload ? JSON.stringify(input.watchdog_payload) : null,
+      input.next_review_date,
+      prevEventHash,
+      eventHash
+    );
+
+  const row = db
+    .prepare("SELECT * FROM review_events WHERE id = ?")
+    .get(Number(res.lastInsertRowid)) as Record<string, unknown>;
+  return rowToEvent(row);
 }
 
 export function listEventsForCase(caseId: string): ReviewEvent[] {
@@ -150,9 +397,79 @@ export function listAllAnnotations(): ReviewAnnotation[] {
   return rows.map(rowToAnnotation);
 }
 
+export function defaultCaseWorkflowState(caseId: string, annotationCount = 0): CaseWorkflowState {
+  return {
+    case_id: caseId,
+    status: "pending",
+    latest_decision: null,
+    latest_watchdog_event: null,
+    reopen_event: null,
+    monitoring_state: "not_monitored",
+    next_review_date: null,
+    updated_at: null,
+    event_count: 0,
+    annotation_count: annotationCount,
+  };
+}
+
+export function projectCaseState(
+  caseId: string,
+  events: ReviewEvent[],
+  annotationCount = 0
+): CaseWorkflowState {
+  const state = defaultCaseWorkflowState(caseId, annotationCount);
+
+  for (const ev of events) {
+    state.event_count += 1;
+    state.updated_at = ev.created_at;
+
+    if (ev.decision_action) {
+      state.status =
+        ev.decision_action === "escalate"
+          ? "escalated"
+          : ev.decision_action === "dismiss"
+          ? "dismissed"
+          : "hold";
+      state.latest_decision = ev;
+      state.reopen_event = null;
+      state.latest_watchdog_event = null;
+      state.next_review_date = ev.next_review_date;
+      state.monitoring_state =
+        ev.decision_action === "escalate"
+          ? "not_monitored"
+          : ev.decision_action === "hold"
+          ? "awaiting_imagery"
+          : "monitoring";
+    } else if (ev.event_type === "case_reopened") {
+      // Only reopen if this event corresponds to the current active decision (not superseded)
+      const targetUuid = ev.watchdog_payload?.evaluated_decision_uuid;
+      if (!targetUuid || state.latest_decision?.event_uuid === targetUuid) {
+        state.status = "reopened";
+        state.reopen_event = ev;
+        state.latest_watchdog_event = ev;
+        state.monitoring_state = "reopened";
+      }
+    } else if (
+      ev.event_type === "watchdog_checked" ||
+      ev.event_type === "watchdog_no_usable_evidence" ||
+      ev.event_type === "watchdog_evidence_updated"
+    ) {
+      const targetUuid = ev.watchdog_payload?.evaluated_decision_uuid;
+      if (!targetUuid || state.latest_decision?.event_uuid === targetUuid) {
+        state.latest_watchdog_event = ev;
+        if (state.status !== "reopened" && ev.watchdog_payload?.monitoring_state) {
+          state.monitoring_state = ev.watchdog_payload.monitoring_state;
+        }
+      }
+    }
+  }
+
+  return state;
+}
+
 export function getAllCaseStates(): Record<string, CaseWorkflowState> {
   const db = getDb();
-  const events = db
+  const rows = db
     .prepare("SELECT * FROM review_events ORDER BY id ASC")
     .all() as Record<string, unknown>[];
   const annCounts = db
@@ -162,49 +479,30 @@ export function getAllCaseStates(): Record<string, CaseWorkflowState> {
   const annMap = new Map<string, number>();
   for (const r of annCounts) annMap.set(String(r.case_id), Number(r.cnt));
 
-  const states: Record<string, CaseWorkflowState> = {};
-
-  for (const raw of events) {
+  const eventsByCase = new Map<string, ReviewEvent[]>();
+  for (const raw of rows) {
     const ev = rowToEvent(raw);
-    const prev = states[ev.case_id] ?? {
-      case_id: ev.case_id,
-      status: "pending" as WorkflowStatus,
-      latest_decision: null,
-      next_review_date: null,
-      updated_at: null,
-      event_count: 0,
-      annotation_count: annMap.get(ev.case_id) ?? 0,
-    };
-    prev.event_count += 1;
-    prev.updated_at = ev.created_at;
-    if (ev.decision_action) {
-      prev.status =
-        ev.decision_action === "escalate"
-          ? "escalated"
-          : ev.decision_action === "dismiss"
-          ? "dismissed"
-          : "hold";
-      prev.latest_decision = ev;
-      prev.next_review_date = ev.next_review_date;
-    }
-    states[ev.case_id] = prev;
+    const list = eventsByCase.get(ev.case_id) ?? [];
+    list.push(ev);
+    eventsByCase.set(ev.case_id, list);
   }
 
+  const states: Record<string, CaseWorkflowState> = {};
+  for (const [cid, evs] of eventsByCase.entries()) {
+    states[cid] = projectCaseState(cid, evs, annMap.get(cid) ?? 0);
+  }
   for (const [cid, cnt] of annMap.entries()) {
     if (!states[cid]) {
-      states[cid] = {
-        case_id: cid,
-        status: "pending",
-        latest_decision: null,
-        next_review_date: null,
-        updated_at: null,
-        event_count: 0,
-        annotation_count: cnt,
-      };
+      states[cid] = defaultCaseWorkflowState(cid, cnt);
     }
   }
-
   return states;
+}
+
+export function getCaseState(caseId: string): CaseWorkflowState {
+  const events = listEventsForCase(caseId);
+  const anns = listAnnotationsForCase(caseId).filter((a) => !a.archived);
+  return projectCaseState(caseId, events, anns.length);
 }
 
 export function recordDecision(input: {
@@ -222,8 +520,6 @@ export function recordDecision(input: {
   next_review_date: string | null;
 }): ReviewEvent {
   const db = getDb();
-  const eventUuid = crypto.randomUUID();
-  const createdAt = new Date().toISOString();
   const eventType =
     input.action === "escalate"
       ? "decision_escalate"
@@ -231,37 +527,30 @@ export function recordDecision(input: {
       ? "decision_dismiss"
       : "decision_hold";
 
-  const stmt = db.prepare(`
-    INSERT INTO review_events (
-      event_uuid, case_id, event_type, reviewer_id, created_at,
-      evidence_as_of, decision_action, reason_code, reason_label, note,
-      evidence_refs_json, annotation_ids_json, expected_outcome,
-      watchdog_rule_json, next_review_date, prev_event_hash, event_hash
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)
-  `);
-
-  const res = stmt.run(
-    eventUuid,
-    input.case_id,
-    eventType,
-    input.reviewer_id,
-    createdAt,
-    input.evidence_as_of,
-    input.action,
-    input.reason_code,
-    input.reason_label,
-    input.note,
-    JSON.stringify(input.evidence_refs),
-    JSON.stringify(input.annotation_ids),
-    input.expected_outcome,
-    input.watchdog_rule ? JSON.stringify(input.watchdog_rule) : null,
-    input.next_review_date
-  );
-
-  const row = db
-    .prepare("SELECT * FROM review_events WHERE id = ?")
-    .get(Number(res.lastInsertRowid)) as Record<string, unknown>;
-  return rowToEvent(row);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const event = insertChainedEventInTx(db, {
+      case_id: input.case_id,
+      event_type: eventType,
+      reviewer_id: input.reviewer_id,
+      evidence_as_of: input.evidence_as_of,
+      decision_action: input.action,
+      reason_code: input.reason_code,
+      reason_label: input.reason_label,
+      note: input.note,
+      evidence_refs: input.evidence_refs,
+      annotation_ids: input.annotation_ids,
+      expected_outcome: input.expected_outcome,
+      watchdog_rule: input.watchdog_rule,
+      watchdog_payload: null,
+      next_review_date: input.next_review_date,
+    });
+    db.exec("COMMIT");
+    return event;
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
 }
 
 export function createAnnotation(input: {
@@ -279,54 +568,247 @@ export function createAnnotation(input: {
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
 
-  db.prepare(`
-    INSERT INTO annotations (
-      id, case_id, image_date, evidence_as_of, geometry_type,
-      geometry_json, category, label, note, reviewer_id, created_at, archived
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
-  `).run(
+  // Cryptographically commit annotation geometry and metadata into the chained audit event
+  const annotationDigest = computeContentDigest({
     id,
-    input.case_id,
-    input.image_date,
-    input.evidence_as_of,
-    input.geometry_type,
-    JSON.stringify(input.geometry),
-    input.category,
-    input.label,
-    input.note,
-    input.reviewer_id,
-    createdAt
-  );
+    case_id: input.case_id,
+    image_date: input.image_date,
+    evidence_as_of: input.evidence_as_of,
+    geometry_type: input.geometry_type,
+    geometry: input.geometry,
+    category: input.category,
+    label: input.label,
+    note: input.note,
+    reviewer_id: input.reviewer_id,
+    created_at: createdAt,
+  });
 
-  // Append an audit event recording the annotation so full review history captures it
-  const eventUuid = crypto.randomUUID();
-  const evRes = db.prepare(`
-    INSERT INTO review_events (
-      event_uuid, case_id, event_type, reviewer_id, created_at,
-      evidence_as_of, decision_action, reason_code, reason_label, note,
-      evidence_refs_json, annotation_ids_json, expected_outcome,
-      watchdog_rule_json, next_review_date, prev_event_hash, event_hash
-    ) VALUES (?, ?, 'annotation_created', ?, ?, ?, NULL, ?, ?, ?, ?, ?, NULL, NULL, NULL, NULL, NULL)
-  `).run(
-    eventUuid,
-    input.case_id,
-    input.reviewer_id,
-    createdAt,
-    input.evidence_as_of,
-    input.category,
-    input.label,
-    input.note || `Added ${input.geometry_type.toLowerCase()} annotation on ${input.image_date} imagery.`,
-    JSON.stringify([`imagery:${input.image_date}`]),
-    JSON.stringify([id])
-  );
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    db.prepare(`
+      INSERT INTO annotations (
+        id, case_id, image_date, evidence_as_of, geometry_type,
+        geometry_json, category, label, note, reviewer_id, created_at, archived
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+    `).run(
+      id,
+      input.case_id,
+      input.image_date,
+      input.evidence_as_of,
+      input.geometry_type,
+      JSON.stringify(input.geometry),
+      input.category,
+      input.label,
+      input.note,
+      input.reviewer_id,
+      createdAt
+    );
 
-  const annRow = db.prepare("SELECT * FROM annotations WHERE id = ?").get(id) as Record<string, unknown>;
-  const evRow = db
-    .prepare("SELECT * FROM review_events WHERE id = ?")
-    .get(Number(evRes.lastInsertRowid)) as Record<string, unknown>;
+    const event = insertChainedEventInTx(db, {
+      case_id: input.case_id,
+      event_type: "annotation_created",
+      reviewer_id: input.reviewer_id,
+      created_at: createdAt,
+      evidence_as_of: input.evidence_as_of,
+      decision_action: null,
+      reason_code: input.category,
+      reason_label: input.label,
+      note:
+        input.note ||
+        `Added ${input.geometry_type.toLowerCase()} map note on ${input.image_date} imagery.`,
+      evidence_refs: [`imagery:${input.image_date}`, `annotation_sha256:${annotationDigest}`],
+      annotation_ids: [id],
+      expected_outcome: null,
+      watchdog_rule: null,
+      watchdog_payload: null,
+      next_review_date: null,
+    });
 
-  return {
-    annotation: rowToAnnotation(annRow),
-    event: rowToEvent(evRow),
-  };
+    const annRow = db
+      .prepare("SELECT * FROM annotations WHERE id = ?")
+      .get(id) as Record<string, unknown>;
+
+    db.exec("COMMIT");
+    return {
+      annotation: rowToAnnotation(annRow),
+      event,
+    };
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
 }
+
+export interface WatchdogCheckResult {
+  eligible: boolean;
+  reason?: string;
+  idempotent: boolean;
+  reopened: boolean;
+  evaluation: WatchdogEvaluationPayload | null;
+  event: ReviewEvent | null;
+  events: ReviewEvent[];
+  workflow: CaseWorkflowState;
+}
+
+/**
+ * Authoritative, atomic, idempotent Watchdog check and persistence.
+ * Runs inside BEGIN IMMEDIATE so concurrent identical requests cannot create
+ * duplicate reopening events or fork the SHA-256 audit chain.
+ */
+export function runAndRecordWatchdogCheck(input: {
+  caseData: CaseDetail;
+  evaluationAsOf: string;
+  triggeredBy?: string;
+}): WatchdogCheckResult {
+  const db = getDb();
+  const caseId = input.caseData.id;
+
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const rawRows = db
+      .prepare("SELECT * FROM review_events WHERE case_id = ? ORDER BY id ASC")
+      .all(caseId) as Record<string, unknown>[];
+    const events = rawRows.map(rowToEvent);
+    const annCountRow = db
+      .prepare("SELECT COUNT(*) as cnt FROM annotations WHERE case_id = ? AND archived = 0")
+      .get(caseId) as { cnt: number };
+    const annCount = Number(annCountRow?.cnt ?? 0);
+
+    const currentWorkflow = projectCaseState(caseId, events, annCount);
+    const latestDecision = currentWorkflow.latest_decision;
+
+    if (!latestDecision || (latestDecision.decision_action !== "dismiss" && latestDecision.decision_action !== "hold")) {
+      db.exec("COMMIT");
+      return {
+        eligible: false,
+        reason:
+          latestDecision?.decision_action === "escalate"
+            ? "This alert is already flagged for investigation and is not being monitored for reopening."
+            : "Record a dismissal or hold decision first so Watchdog knows what expectation to check.",
+        idempotent: true,
+        reopened: false,
+        evaluation: null,
+        event: null,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
+    const rule: WatchdogRule = latestDecision.watchdog_rule ?? {
+      reason_code: latestDecision.reason_code ?? "other_dismiss",
+      expected_outcome:
+        latestDecision.expected_outcome ??
+        "Future clear satellite observations should remain consistent with the original decision.",
+      check_after_date: latestDecision.next_review_date,
+      baseline_reading: "not_enough_evidence",
+      baseline_as_of: latestDecision.evidence_as_of,
+      reopen_trigger_hint: "Reopen if new usable satellite evidence contradicts this decision.",
+    };
+
+    const previousWatchdogForDecision = events.filter(
+      (e) =>
+        e.watchdog_payload?.evaluated_decision_uuid === latestDecision.event_uuid
+    );
+
+    const evaluation = evaluateWatchdog({
+      caseData: input.caseData,
+      decisionEvent: latestDecision,
+      watchdogRule: rule,
+      evaluationAsOf: input.evaluationAsOf,
+      previousWatchdogEvents: previousWatchdogForDecision,
+    });
+
+    // Guard 1: If this decision already caused a reopening, never create a duplicate reopen event
+    const existingReopen = previousWatchdogForDecision.find(
+      (e) => e.event_type === "case_reopened"
+    );
+    if (existingReopen && evaluation.should_reopen) {
+      db.exec("COMMIT");
+      return {
+        eligible: true,
+        idempotent: true,
+        reopened: false,
+        evaluation: existingReopen.watchdog_payload ?? evaluation,
+        event: existingReopen,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
+    // Guard 2: Idempotent deduplication — if the exact same check fingerprint & outcome
+    // was already recorded for this decision, do not spam duplicate DB rows
+    const duplicateCheck = [...previousWatchdogForDecision]
+      .reverse()
+      .find(
+        (e) =>
+          e.watchdog_payload?.evidence_fingerprint === evaluation.evidence_fingerprint &&
+          e.watchdog_payload?.outcome === evaluation.outcome &&
+          e.watchdog_payload?.evaluation_as_of === evaluation.evaluation_as_of
+      );
+    if (duplicateCheck) {
+      db.exec("COMMIT");
+      return {
+        eligible: true,
+        idempotent: true,
+        reopened: false,
+        evaluation: duplicateCheck.watchdog_payload ?? evaluation,
+        event: duplicateCheck,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
+    const eventType: ReviewEvent["event_type"] = evaluation.should_reopen
+      ? "case_reopened"
+      : evaluation.outcome === "no_new_observations" ||
+        evaluation.outcome === "no_new_usable_evidence"
+      ? "watchdog_no_usable_evidence"
+      : evaluation.outcome === "expectation_consistent"
+      ? "watchdog_checked"
+      : "watchdog_evidence_updated";
+
+    const evidenceRefs: string[] = [
+      ...evaluation.new_usable_optical_dates.map((d) => `optical:${d}`),
+      ...evaluation.new_radar_dates.map((d) => `radar_pass:${d}`),
+      `watchdog_rule:${evaluation.rule_version}`,
+    ];
+
+    const newEvent = insertChainedEventInTx(db, {
+      case_id: caseId,
+      event_type: eventType,
+      reviewer_id: input.triggeredBy?.trim()
+        ? `Watchdog (${input.triggeredBy.trim()})`
+        : "Watchdog",
+      evidence_as_of: input.evaluationAsOf,
+      decision_action: null,
+      reason_code: evaluation.outcome,
+      reason_label: evaluation.plain_headline,
+      note: evaluation.plain_summary,
+      evidence_refs: evidenceRefs,
+      annotation_ids: [],
+      expected_outcome: evaluation.what_expected,
+      watchdog_rule: rule,
+      watchdog_payload: evaluation,
+      next_review_date: evaluation.needs_another_check ? rule.check_after_date : null,
+    });
+
+    const updatedEvents = [...events, newEvent];
+    const updatedWorkflow = projectCaseState(caseId, updatedEvents, annCount);
+
+    db.exec("COMMIT");
+    return {
+      eligible: true,
+      idempotent: false,
+      reopened: eventType === "case_reopened",
+      evaluation,
+      event: newEvent,
+      events: updatedEvents,
+      workflow: updatedWorkflow,
+    };
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+}
+
+export const DB_AUDIT_CHAIN_VERSION = AUDIT_CHAIN_VERSION;

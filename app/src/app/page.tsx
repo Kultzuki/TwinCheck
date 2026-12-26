@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { loadCasesManifest } from "@/lib/data-loader";
-import { getAllCaseStates } from "@/lib/db";
+import { defaultCaseWorkflowState, getAllCaseStates } from "@/lib/db";
 import { QueueClient } from "@/components/queue/QueueClient";
 
 export const dynamic = "force-dynamic";
@@ -10,15 +10,7 @@ export default function HomePage() {
   const states = getAllCaseStates();
   const cases = manifest.cases.map((c) => ({
     ...c,
-    workflow: states[c.id] ?? {
-      case_id: c.id,
-      status: "pending" as const,
-      latest_decision: null,
-      next_review_date: null,
-      updated_at: null,
-      event_count: 0,
-      annotation_count: 0,
-    },
+    workflow: states[c.id] ?? defaultCaseWorkflowState(c.id),
   }));
 
   return (

@@ -44,6 +44,8 @@ import { TwinExplorer } from "./TwinExplorer";
 import { DecisionSection } from "./DecisionSection";
 import { HistoryPanel } from "./HistoryPanel";
 import { PrintReport } from "./PrintReport";
+import { ReopenedAlertBanner } from "./ReopenedAlertBanner";
+import { WatchdogPanel } from "./WatchdogPanel";
 
 interface WorkspaceClientProps {
   caseData: CaseDetail;
@@ -245,6 +247,46 @@ export function WorkspaceClient({
     setWorkflow(data.workflow);
     showToast(`Saved your decision for ${caseData.id}.`);
     return data.event as ReviewEvent;
+  };
+
+  const handleRunWatchdogCheck = async (targetAsOf: string) => {
+    let reviewerId = "Reviewer-1";
+    try {
+      reviewerId = window.localStorage.getItem("twincheck_reviewer_id") || "Reviewer-1";
+    } catch {
+      // ignore
+    }
+    const res = await fetch(`/api/cases/${caseData.id}/watchdog/check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        evaluation_as_of: targetAsOf,
+        triggered_by: reviewerId,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok && res.status !== 409) {
+      throw new Error(data.error || "Could not run Watchdog evaluation.");
+    }
+    if (Array.isArray(data.events)) setEvents(data.events);
+    if (data.workflow) setWorkflow(data.workflow);
+    if (data.reopened) {
+      showToast(`Watchdog reopened ${caseData.id} for another review.`);
+    } else if (data.eligible && data.evaluation) {
+      showToast(data.evaluation.plain_headline);
+    }
+    return data;
+  };
+
+  const handleReviewNewEvidence = (baselineImgDate: string, triggerImgDate: string) => {
+    setStageMode("compare");
+    const targetAsOf =
+      workflow.reopen_event?.watchdog_payload?.evaluation_as_of ?? caseData.defaults.as_of;
+    setAsOfDate(targetAsOf);
+    setBeforeDate(baselineImgDate);
+    setAfterDate(triggerImgDate);
+    setActiveImageDate(triggerImgDate);
+    document.getElementById("visual-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleLocateTwin = (lon: number, lat: number, id: string) => {
@@ -514,6 +556,16 @@ export function WorkspaceClient({
             </div>
           </section>
 
+          {/* SIGNATURE REOPENED-ALERT EXPERIENCE (shown whenever Watchdog reopened this alert) */}
+          {workflow.status === "reopened" && workflow.reopen_event && (
+            <ReopenedAlertBanner
+              caseData={caseData}
+              reopenEvent={workflow.reopen_event}
+              scientificMode={scientificMode}
+              onReviewNewEvidence={handleReviewNewEvidence}
+            />
+          )}
+
           {/* 2. SATELLITE IMAGERY CENTERPIECE + CHANGE OVER TIME */}
           <section id="visual-stage" className="space-y-4 scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -607,6 +659,15 @@ export function WorkspaceClient({
               events={events}
               onChangeAsOf={handleChangeAsOf}
               onSelectImageDate={handleSelectImageDate}
+            />
+
+            <WatchdogPanel
+              caseData={caseData}
+              activeStep={activeStep}
+              workflow={workflow}
+              scientificMode={scientificMode}
+              onChangeAsOf={handleChangeAsOf}
+              onRunWatchdogCheck={handleRunWatchdogCheck}
             />
           </section>
 

@@ -147,6 +147,11 @@ export const PLAIN_WORKFLOW_STATUS: Record<
     shortLabel: "Dismissed",
     description: "A reviewer concluded this alert does not need investigation right now and recorded what to check next.",
   },
+  reopened: {
+    label: "Reopened for review",
+    shortLabel: "Reopened",
+    description: "Watchdog found new satellite evidence that contradicts or updates an earlier dismissal or hold.",
+  },
 };
 
 export const PLAIN_PRIORITY_TIER: Record<
@@ -827,6 +832,9 @@ export function formatStoredEvidenceRef(ref: string): string {
   if (ref === "nearby:loss_beside_alert") return "Additional change beside outline";
   if (ref === "fire:nearby") return "Nearby fire hotspots noted";
   if (ref === "fire:none_seen") return "No nearby fire hotspots";
+  if (ref.startsWith("radar_pass:")) return `Radar pass (${formatHumanDate(ref.slice(11), "short")})`;
+  if (ref.startsWith("annotation_sha256:")) return "Map note integrity commitment";
+  if (ref.startsWith("watchdog_rule:")) return "Watchdog rule evaluation";
   return ref;
 }
 

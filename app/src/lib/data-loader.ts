@@ -21,3 +21,9 @@ export function loadValidationBundle(): Record<string, unknown> {
   const file = path.join(PUBLIC_DATA_DIR, "validation.json");
   return JSON.parse(fs.readFileSync(file, "utf-8")) as Record<string, unknown>;
 }
+
+export function loadWatchdogEvaluation(): Record<string, unknown> | null {
+  const file = path.join(PUBLIC_DATA_DIR, "watchdog_eval.json");
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, "utf-8")) as Record<string, unknown>;
+}

@@ -397,13 +397,21 @@ export function DecisionSection({
             <div className="bg-[var(--status-info-bg)] border border-[var(--status-info-border)] rounded-xl p-4 space-y-3">
               <div>
                 <div className="text-[14px] font-semibold text-[#123d5e]">
-                  What should we check next?
+                  Watchdog monitoring — what should we check next?
                 </div>
                 <p className="text-[13px] text-[#1c527a] mt-0.5">
-                  Record what you expect future clear satellite images to show. This expectation is
-                  saved in your review record now; automatic re-checking against new imagery is
-                  planned for a future update.
+                  TwinCheck remembers why you{" "}
+                  {selectedAction === "hold" ? "placed this alert on hold" : "dismissed this alert"}{" "}
+                  and what you expect future clear images to show. After saving, you can advance
+                  through later archived observations and run Watchdog to see whether new usable
+                  evidence supports or contradicts your decision.
                 </p>
+                {reasons.find((r) => r.code === reasonCode)?.reopenTriggerHint && (
+                  <p className="text-[12.5px] text-[#123d5e] mt-1.5 bg-white/70 rounded-lg px-3 py-1.5 border border-[var(--status-info-border)]">
+                    <strong>When Watchdog will revisit this:</strong>{" "}
+                    {reasons.find((r) => r.code === reasonCode)?.reopenTriggerHint}
+                  </p>
+                )}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div className="md:col-span-2">

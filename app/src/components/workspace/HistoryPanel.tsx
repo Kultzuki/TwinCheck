@@ -1,9 +1,20 @@
 "use client";
 
-import { Calendar, Clock, Download, FileText, MapPin, ShieldCheck } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  Calendar,
+  Clock,
+  Download,
+  FileText,
+  MapPin,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+} from "lucide-react";
 import type { CaseDetail, ReviewAnnotation, ReviewEvent } from "@/lib/types";
 import { ReviewStatusBadge } from "@/components/ui/Badges";
 import { formatHumanDate, formatStoredEvidenceRef } from "@/lib/plain-language";
+import { AuditVerifyTool } from "@/components/audit/AuditVerifyTool";
 
 interface HistoryPanelProps {
   caseData: CaseDetail;
@@ -13,6 +24,8 @@ interface HistoryPanelProps {
   onPrint: () => void;
 }
 
+type EventFilter = "all" | "decisions" | "watchdog" | "notes";
+
 export function HistoryPanel({
   caseData,
   events,
@@ -20,7 +33,22 @@ export function HistoryPanel({
   onFocusAnnotation,
   onPrint,
 }: HistoryPanelProps) {
+  const [filter, setFilter] = useState<EventFilter>("all");
   const annById = new Map(annotations.map((a) => [a.id, a]));
+
+  const filteredEvents = useMemo(() => {
+    const rev = [...events].reverse();
+    if (filter === "all") return rev;
+    if (filter === "decisions") return rev.filter((e) => Boolean(e.decision_action));
+    if (filter === "notes") return rev.filter((e) => e.event_type === "annotation_created");
+    return rev.filter(
+      (e) =>
+        e.event_type === "case_reopened" ||
+        e.event_type === "watchdog_checked" ||
+        e.event_type === "watchdog_no_usable_evidence" ||
+        e.event_type === "watchdog_evidence_updated"
+    );
+  }, [events, filter]);
 
   return (
     <section
@@ -35,10 +63,11 @@ export function HistoryPanel({
             className="text-[19px] font-semibold text-[var(--ink-primary)] flex items-center gap-2"
           >
             <ShieldCheck className="w-5 h-5 text-[var(--brand-forest)]" aria-hidden="true" />
-            <span>Review history &amp; saved map notes</span>
+            <span>Tamper-evident review history &amp; map notes</span>
           </h2>
           <p className="text-[13.5px] text-[var(--ink-secondary)] mt-0.5">
-            Every decision and map note is preserved chronologically and never silently erased.
+            Every decision, Watchdog check, reopening, and map note is preserved chronologically
+            and linked by SHA-256 integrity hashes.
           </p>
         </div>
 
@@ -62,11 +91,14 @@ export function HistoryPanel({
         </div>
       </div>
 
+      {/* Inline Audit Verification & Isolated Tamper Demo */}
+      <AuditVerifyTool caseId={caseData.id} compact />
+
       {/* Saved Map Notes */}
       {annotations.length > 0 && (
         <div className="space-y-2.5">
           <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
-            Saved map notes ({annotations.length})
+            Map notes ({annotations.length})
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             {[...annotations].reverse().map((ann) => (
@@ -97,18 +129,50 @@ export function HistoryPanel({
         </div>
       )}
 
-      {/* Chronological Decision & Note Log */}
-      <div className="space-y-2.5">
-        <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
-          Recorded activity ({events.length})
-        </h3>
-        {events.length === 0 ? (
+      {/* Chronological Decision, Watchdog & Note Log */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
+            Recorded activity ({filteredEvents.length}
+            {filter !== "all" ? ` of ${events.length}` : ""})
+          </h3>
+
+          {events.length > 0 && (
+            <div className="inline-flex rounded-lg border border-[var(--border-soft)] bg-[var(--bg-page)] p-0.5 text-[12.5px]">
+              {(
+                [
+                  ["all", "All"],
+                  ["decisions", "Decisions"],
+                  ["watchdog", "Watchdog"],
+                  ["notes", "Map notes"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setFilter(key)}
+                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                    filter === key
+                      ? "bg-white text-[var(--ink-primary)] shadow-2xs"
+                      : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {filteredEvents.length === 0 ? (
           <div className="bg-[var(--bg-page)] border border-dashed border-[var(--border-strong)] rounded-xl p-6 text-center text-[14px] text-[var(--ink-muted)]">
-            No decisions or map notes have been recorded for this alert yet.
+            {events.length === 0
+              ? "No decisions, Watchdog checks, or map notes have been recorded for this alert yet."
+              : "No recorded entries match the selected filter."}
           </div>
         ) : (
           <ol className="space-y-3">
-            {[...events].reverse().map((ev) => {
+            {filteredEvents.map((ev) => {
               const status =
                 ev.decision_action === "escalate"
                   ? "escalated"
@@ -116,17 +180,33 @@ export function HistoryPanel({
                   ? "dismissed"
                   : ev.decision_action === "hold"
                   ? "hold"
+                  : ev.event_type === "case_reopened"
+                  ? "reopened"
                   : null;
+
+              const isWatchdogCheck =
+                ev.event_type === "watchdog_checked" ||
+                ev.event_type === "watchdog_no_usable_evidence" ||
+                ev.event_type === "watchdog_evidence_updated";
 
               return (
                 <li
                   key={ev.event_uuid}
-                  className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-4 space-y-2 text-[14px]"
+                  className={`border rounded-xl p-4 space-y-2 text-[14px] ${
+                    ev.event_type === "case_reopened"
+                      ? "bg-[#fffbeb] border-[#f59e0b]"
+                      : "bg-[var(--bg-page)] border-[var(--border-soft)]"
+                  }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       {status ? (
                         <ReviewStatusBadge status={status} compact />
+                      ) : isWatchdogCheck ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--bg-sage)] text-[var(--brand-forest)] border border-[#b8d8c8] text-[12px] font-semibold">
+                          <RefreshCw className="w-3 h-3" />
+                          <span>Watchdog check</span>
+                        </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--status-info-bg)] text-[var(--status-info)] border border-[var(--status-info-border)] text-[12px] font-semibold">
                           <MapPin className="w-3.5 h-3.5" />
@@ -138,13 +218,22 @@ export function HistoryPanel({
                       </span>
                     </div>
                     <span className="text-[12.5px] text-[var(--ink-muted)]">
-                      Reviewed by <strong>{ev.reviewer_id}</strong>
+                      {ev.event_type === "case_reopened" || isWatchdogCheck ? (
+                        <span className="inline-flex items-center gap-1">
+                          <RotateCcw className="w-3 h-3" />
+                          <strong>{ev.reviewer_id}</strong>
+                        </span>
+                      ) : (
+                        <>
+                          Reviewed by <strong>{ev.reviewer_id}</strong>
+                        </>
+                      )}
                     </span>
                   </div>
 
                   <p className="text-[var(--ink-primary)] leading-relaxed">{ev.note}</p>
 
-                  {ev.expected_outcome && (
+                  {ev.expected_outcome && ev.decision_action && (
                     <div className="bg-[var(--status-info-bg)] border border-[var(--status-info-border)] rounded-lg px-3.5 py-2 text-[13px] text-[#123d5e] space-y-1">
                       <div>
                         <strong>What to check next:</strong> {ev.expected_outcome}
@@ -152,7 +241,7 @@ export function HistoryPanel({
                       {ev.next_review_date && (
                         <div className="inline-flex items-center gap-1.5 text-[12.5px]">
                           <Calendar className="w-3.5 h-3.5" />
-                          <span>Suggested follow-up: {formatHumanDate(ev.next_review_date)}</span>
+                          <span>Scheduled check: {formatHumanDate(ev.next_review_date)}</span>
                         </div>
                       )}
                     </div>
@@ -185,7 +274,17 @@ export function HistoryPanel({
                       <Clock className="w-3.5 h-3.5" />
                       <span>Saved {new Date(ev.created_at).toLocaleString()}</span>
                     </span>
-                    <span>Based on evidence through {formatHumanDate(ev.evidence_as_of)}</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span>Based on evidence through {formatHumanDate(ev.evidence_as_of)}</span>
+                      {ev.event_hash && (
+                        <span
+                          className="font-mono-tabular text-[11px] opacity-80"
+                          title={`SHA-256 event integrity hash: ${ev.event_hash}`}
+                        >
+                          Hash {ev.event_hash.slice(0, 10)}…
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </li>
               );

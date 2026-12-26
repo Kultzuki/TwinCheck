@@ -51,7 +51,7 @@ export function EvidenceTimeline({
     const list: Array<{
       date: string;
       label: string;
-      kind: "alert" | "possible" | "supported" | "fire" | "radar" | "decision";
+      kind: "alert" | "possible" | "supported" | "fire" | "radar" | "decision" | "reopened" | "cloudy";
     }> = [{ date: caseData.first_date, label: "Alert appeared", kind: "alert" }];
     let sawPossible = false;
     let sawSupported = false;
@@ -92,6 +92,21 @@ export function EvidenceTimeline({
           date: ev.evidence_as_of,
           label: `Decision: ${PLAIN_WORKFLOW_STATUS[st].shortLabel}`,
           kind: "decision",
+        });
+      } else if (ev.event_type === "case_reopened") {
+        list.push({
+          date: ev.evidence_as_of,
+          label: "Alert reopened",
+          kind: "reopened",
+        });
+      } else if (
+        ev.event_type === "watchdog_no_usable_evidence" &&
+        ev.watchdog_payload?.new_cloudy_optical_dates?.length
+      ) {
+        list.push({
+          date: ev.evidence_as_of,
+          label: "Cloudy pass skipped",
+          kind: "cloudy",
         });
       }
     }
@@ -185,6 +200,10 @@ export function EvidenceTimeline({
               ? "bg-indigo-50 text-indigo-900 border-indigo-200"
               : m.kind === "decision"
               ? "bg-[var(--status-positive-bg)] text-[var(--status-positive)] border-[var(--status-positive-border)]"
+              : m.kind === "reopened"
+              ? "bg-[#fef3c7] text-[#92400e] border-[#f59e0b]"
+              : m.kind === "cloudy"
+              ? "bg-slate-100 text-slate-700 border-slate-300"
               : "bg-[var(--bg-subtle)] text-[var(--ink-primary)] border-[var(--border-soft)]";
           return (
             <button
@@ -197,6 +216,8 @@ export function EvidenceTimeline({
               {m.kind === "radar" && <Radio className="w-3.5 h-3.5" aria-hidden="true" />}
               {m.kind === "supported" && <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />}
               {m.kind === "decision" && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
+              {m.kind === "reopened" && <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />}
+              {m.kind === "cloudy" && <Cloud className="w-3.5 h-3.5" aria-hidden="true" />}
               <span>{m.label}</span>
               <span className="opacity-75">· {formatHumanDate(m.date, "short")}</span>
             </button>

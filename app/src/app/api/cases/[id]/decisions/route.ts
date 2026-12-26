@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
-import { getAllCaseStates, listEventsForCase, recordDecision } from "@/lib/db";
+import { getCaseState, listEventsForCase, recordDecision } from "@/lib/db";
 import { getReasonsForAction } from "@/lib/review-schema";
+import { WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
 import type { DecisionAction, WatchdogRule } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -91,6 +92,7 @@ export async function POST(
           reopen_trigger_hint:
             matchedReason.reopenTriggerHint ??
             "Reopen if new usable satellite evidence contradicts this decision.",
+          rule_version: WATCHDOG_RULE_VERSION,
         }
       : null;
 
@@ -110,7 +112,7 @@ export async function POST(
   });
 
   const events = listEventsForCase(id);
-  const workflow = getAllCaseStates()[id];
+  const workflow = getCaseState(id);
 
   return NextResponse.json({ event, events, workflow }, { status: 201 });
 }

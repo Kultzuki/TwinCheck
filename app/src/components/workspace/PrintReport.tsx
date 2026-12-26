@@ -112,9 +112,26 @@ export function PrintReport({
         )}
       </div>
 
+      {workflow.reopen_event?.watchdog_payload && (
+        <div className="border-2 border-amber-600 bg-amber-50 rounded p-3 space-y-1.5 print-break-avoid">
+          <div className="font-bold text-[13px]">
+            Watchdog Reopening Notice — {workflow.reopen_event.watchdog_payload.plain_headline}
+          </div>
+          <div>
+            <strong>What was expected:</strong> {workflow.reopen_event.watchdog_payload.what_expected}
+          </div>
+          <div>
+            <strong>What changed:</strong> {workflow.reopen_event.watchdog_payload.what_changed}
+          </div>
+          <div>
+            <strong>Why it returned:</strong> {workflow.reopen_event.watchdog_payload.why_outcome}
+          </div>
+        </div>
+      )}
+
       <div className="space-y-2 print-break-avoid">
         <h2 className="text-[14px] font-bold border-b border-gray-300 pb-1">
-          Review History ({events.length} recorded entries)
+          Tamper-Evident Review History ({events.length} recorded entries)
         </h2>
         {events.length === 0 ? (
           <p className="text-gray-600">No reviewer decisions recorded yet.</p>
@@ -162,7 +179,7 @@ export function PrintReport({
       {annotations.length > 0 && (
         <div className="space-y-1.5 print-break-avoid">
           <h2 className="text-[14px] font-bold border-b border-gray-300 pb-1">
-            Saved Map Notes ({annotations.length})
+            Map Notes ({annotations.length})
           </h2>
           {annotations.map((a) => (
             <div key={a.id} className="text-[11px] border border-gray-200 rounded p-2">
@@ -175,13 +192,20 @@ export function PrintReport({
 
       <footer className="border-t border-gray-300 pt-2 text-[10px] text-gray-600 space-y-1">
         <div>
+          <strong>Tamper-evident audit chain:</strong>{" "}
+          {events.length > 0 && events[events.length - 1]?.event_hash
+            ? `SHA-256 linked across ${events.length} event(s). Final chain reference: ${events[events.length - 1]!.event_hash}. Verify by exporting JSON and uploading to TwinCheck's Review History verifier.`
+            : "No review events recorded yet."}
+        </div>
+        <div>
           <strong>Data sources:</strong> {caseData.provenance.alert_source};{" "}
           {caseData.provenance.optical_source}; {caseData.provenance.radar_source};{" "}
           {caseData.provenance.context_sources}.
         </div>
         <div>
-          <strong>Interpretation notice:</strong> Suspected clearing, authorisation unknown.
-          Satellite imagery cannot determine whether clearing was legally permitted.
+          <strong>Interpretation &amp; limitations:</strong> Suspected clearing, authorisation
+          unknown. Satellite imagery cannot determine whether clearing was legally permitted or map
+          farm parcel boundaries. Historical replay uses archived Aug–Oct 2025 imagery.
         </div>
       </footer>
     </section>

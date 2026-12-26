@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
-import { getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
+import {
+  getCaseState,
+  getLegacyMigrationInfo,
+  listAnnotationsForCase,
+  listEventsForCase,
+} from "@/lib/db";
+import { AUDIT_CHAIN_VERSION, verifyEventChain } from "@/lib/audit-chain";
+import { WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
 
 export const dynamic = "force-dynamic";
 
@@ -16,23 +23,34 @@ export async function GET(
 
   const events = listEventsForCase(id);
   const annotations = listAnnotationsForCase(id);
-  const workflow = getAllCaseStates()[id] ?? {
-    case_id: id,
-    status: "pending",
-    latest_decision: null,
-    next_review_date: null,
-    updated_at: null,
-    event_count: 0,
-    annotation_count: 0,
-  };
+  const workflow = getCaseState(id);
+  const verification = verifyEventChain(events, { expectedCaseId: id });
+  const legacyMigration = getLegacyMigrationInfo();
+
+  const watchdogEvents = events.filter(
+    (e) =>
+      e.event_type === "watchdog_checked" ||
+      e.event_type === "watchdog_no_usable_evidence" ||
+      e.event_type === "watchdog_evidence_updated" ||
+      e.event_type === "case_reopened"
+  );
 
   const payload = {
-    schema: "twincheck.case_report/1",
+    schema: "twincheck.case_report/2",
     exported_at: new Date().toISOString(),
     audit_integrity: {
-      storage_mode: "append_only_sqlite",
-      tamper_evident_hash_chain: false,
-      note: "Events are stored append-only with reserved prev_event_hash and event_hash fields. Cryptographic hash-chain verification is scheduled for Phase 5.",
+      storage_mode: "append_only_sqlite_sha256_chain",
+      tamper_evident_hash_chain: true,
+      chain_version: AUDIT_CHAIN_VERSION,
+      hash_algorithm: "SHA-256",
+      event_count: events.length,
+      final_chain_hash: verification.final_chain_hash,
+      verification_scope: verification.verification_scope,
+      what_this_proves: verification.what_this_proves,
+      what_this_cannot_prove: verification.what_this_cannot_prove,
+      legacy_migration: legacyMigration,
+      verification_instructions:
+        "Upload this JSON file to TwinCheck's Review History verification tool (or POST to /api/audit/verify) to independently recompute every SHA-256 event hash. To detect complete local rewriting or deletion of trailing events, save the final_chain_hash and event_count separately when exporting and compare them during verification.",
     },
     case: {
       id: detail.id,
@@ -64,8 +82,23 @@ export async function GET(
       retrospective_archive_comparison: detail.retrospective,
       legal_disclaimer:
         "Satellite imagery indicates suspected vegetation change only and cannot determine whether clearing was legally authorised.",
+      scientific_limitations: [
+        "Archived historical replay uses Madre de Dios Aug–Oct 2025 imagery, not a live satellite feed.",
+        "Satellite imagery cannot determine legal authorisation or property/parcel boundaries.",
+        "Cloud cover and small forest footprints (<0.20 ha) can leave alerts inconclusive.",
+        "Provider alert withdrawal does not establish whether forest loss occurred.",
+      ],
     },
     workflow_state: workflow,
+    watchdog_summary: {
+      rule_version: WATCHDOG_RULE_VERSION,
+      monitoring_state: workflow.monitoring_state,
+      active_rule: workflow.latest_decision?.watchdog_rule ?? null,
+      checks_recorded: watchdogEvents.length,
+      reopened: workflow.status === "reopened",
+      reopen_event: workflow.reopen_event,
+      latest_watchdog_event: workflow.latest_watchdog_event,
+    },
     annotations,
     review_history: events,
     imagery_references: detail.observations.map((o) => ({

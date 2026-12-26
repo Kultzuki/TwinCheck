@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
-import { getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
+import { getCaseState, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -15,16 +15,7 @@ export async function GET(
   }
   const events = listEventsForCase(id);
   const annotations = listAnnotationsForCase(id);
-  const allStates = getAllCaseStates();
-  const workflow = allStates[id] ?? {
-    case_id: id,
-    status: "pending",
-    latest_decision: null,
-    next_review_date: null,
-    updated_at: null,
-    event_count: 0,
-    annotation_count: 0,
-  };
+  const workflow = getCaseState(id);
 
   return NextResponse.json({
     case: detail,

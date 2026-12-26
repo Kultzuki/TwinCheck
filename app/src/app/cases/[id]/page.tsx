@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { loadCaseDetail, loadCasesManifest } from "@/lib/data-loader";
-import { getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
+import { getCaseState, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
 import { WorkspaceClient } from "@/components/workspace/WorkspaceClient";
 
 export const dynamic = "force-dynamic";
@@ -19,16 +19,7 @@ export default async function CaseWorkspacePage({
   const manifest = loadCasesManifest();
   const events = listEventsForCase(id);
   const annotations = listAnnotationsForCase(id);
-  const allStates = getAllCaseStates();
-  const workflow = allStates[id] ?? {
-    case_id: id,
-    status: "pending" as const,
-    latest_decision: null,
-    next_review_date: null,
-    updated_at: null,
-    event_count: 0,
-    annotation_count: 0,
-  };
+  const workflow = getCaseState(id);
 
   return (
     <WorkspaceClient

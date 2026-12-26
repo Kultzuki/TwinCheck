@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadCasesManifest } from "@/lib/data-loader";
-import { getAllCaseStates } from "@/lib/db";
+import { defaultCaseWorkflowState, getAllCaseStates } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -10,15 +10,7 @@ export async function GET() {
     const states = getAllCaseStates();
     const cases = manifest.cases.map((c) => ({
       ...c,
-      workflow: states[c.id] ?? {
-        case_id: c.id,
-        status: "pending",
-        latest_decision: null,
-        next_review_date: null,
-        updated_at: null,
-        event_count: 0,
-        annotation_count: 0,
-      },
+      workflow: states[c.id] ?? defaultCaseWorkflowState(c.id),
     }));
     return NextResponse.json({
       ...manifest,

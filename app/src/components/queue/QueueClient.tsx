@@ -11,6 +11,7 @@ import {
   HelpCircle,
   List,
   Map as MapIcon,
+  RotateCcw,
   Search,
   Shield,
   SlidersHorizontal,
@@ -49,6 +50,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
   const [readingFilter, setReadingFilter] = useState(searchParams.get("evidence") ?? "all");
   const [onlyProtected, setOnlyProtected] = useState(searchParams.get("protected") === "1");
   const [onlyFeatured, setOnlyFeatured] = useState(searchParams.get("featured") === "1");
+  const [onlyMonitored, setOnlyMonitored] = useState(searchParams.get("monitored") === "1");
   const [sortBy, setSortBy] = useState<SortKey>(
     (searchParams.get("sort") as SortKey) || "priority"
   );
@@ -85,19 +87,27 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
     if (readingFilter !== "all") params.set("evidence", readingFilter);
     if (onlyProtected) params.set("protected", "1");
     if (onlyFeatured) params.set("featured", "1");
+    if (onlyMonitored) params.set("monitored", "1");
     if (sortBy !== "priority") params.set("sort", sortBy);
     const qs = params.toString();
     const target = qs ? `/?${qs}` : "/";
     window.history.replaceState(null, "", target);
-  }, [search, statusFilter, readingFilter, onlyProtected, onlyFeatured, sortBy]);
+  }, [search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
 
   const stats = useMemo(() => {
     const pending = cases.filter((c) => c.workflow.status === "pending").length;
+    const reopened = cases.filter((c) => c.workflow.status === "reopened").length;
     const urgent = cases.filter((c) => c.priority.tier === "Urgent").length;
-    const reviewed = cases.length - pending;
+    const reviewed = cases.filter((c) => c.workflow.status !== "pending").length;
     const escalated = cases.filter((c) => c.workflow.status === "escalated").length;
     const hold = cases.filter((c) => c.workflow.status === "hold").length;
     const dismissed = cases.filter((c) => c.workflow.status === "dismissed").length;
+    const monitored = cases.filter(
+      (c) =>
+        c.workflow.status === "dismissed" ||
+        c.workflow.status === "hold" ||
+        c.workflow.status === "reopened"
+    ).length;
     const inParks = cases.filter((c) => c.protected.length > 0).length;
     const needsMoreImages = cases.filter(
       (c) => c.reading === "not_enough_evidence" || c.reading === "possible_loss"
@@ -105,11 +115,13 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
     const totalVisibleLossHa = cases.reduce((acc, c) => acc + (c.lost_ha ?? 0), 0);
     return {
       pending,
+      reopened,
       urgent,
       reviewed,
       escalated,
       hold,
       dismissed,
+      monitored,
       inParks,
       needsMoreImages,
       totalVisibleLossHa,
@@ -129,10 +141,24 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
       if (readingFilter !== "all" && c.reading !== readingFilter) return false;
       if (onlyProtected && c.protected.length === 0) return false;
       if (onlyFeatured && c.role !== "demo") return false;
+      if (
+        onlyMonitored &&
+        c.workflow.status !== "dismissed" &&
+        c.workflow.status !== "hold" &&
+        c.workflow.status !== "reopened"
+      ) {
+        return false;
+      }
       return true;
     });
 
     return [...list].sort((a, b) => {
+      // Always surface reopened alerts at the top of priority ordering so they are never missed
+      if (sortBy === "priority") {
+        const aRe = a.workflow.status === "reopened" ? 1 : 0;
+        const bRe = b.workflow.status === "reopened" ? 1 : 0;
+        if (aRe !== bRe) return bRe - aRe;
+      }
       switch (sortBy) {
         case "priority":
           return b.priority.score - a.priority.score || (b.lost_ha ?? 0) - (a.lost_ha ?? 0);
@@ -144,10 +170,11 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
           return a.id.localeCompare(b.id);
       }
     });
-  }, [cases, search, statusFilter, readingFilter, onlyProtected, onlyFeatured, sortBy]);
+  }, [cases, search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
 
   const mostUrgentNext = useMemo(() => {
     return (
+      cases.find((c) => c.workflow.status === "reopened") ??
       cases.find((c) => c.workflow.status === "pending") ??
       cases.find((c) => c.workflow.status === "hold") ??
       cases[0]
@@ -159,7 +186,8 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
       statusFilter !== "all" ||
       readingFilter !== "all" ||
       onlyProtected ||
-      onlyFeatured
+      onlyFeatured ||
+      onlyMonitored
   );
 
   const clearAllFilters = () => {
@@ -168,6 +196,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
     setReadingFilter("all");
     setOnlyProtected(false);
     setOnlyFeatured(false);
+    setOnlyMonitored(false);
   };
 
   return (
@@ -216,6 +245,34 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
             </Link>
           </div>
         </div>
+
+        {/* Reopened-by-Watchdog Alert Banner (only shown when real reopened cases exist) */}
+        {stats.reopened > 0 && (
+          <div
+            role="status"
+            className="bg-[#fffbeb] border-2 border-[#f59e0b] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div className="flex items-start gap-2.5 text-[#78350f]">
+              <RotateCcw className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="text-[14px]">
+                <strong className="text-[#451a03]">
+                  {stats.reopened} alert{stats.reopened === 1 ? "" : "s"} reopened by Watchdog for
+                  another look.
+                </strong>{" "}
+                New archived satellite evidence no longer matches an earlier dismissal or hold.
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setStatusFilter(statusFilter === "reopened" ? "all" : "reopened")
+              }
+              className="px-3.5 py-2 rounded-xl text-[13.5px] font-semibold bg-[#92400e] hover:bg-[#78350f] text-white shrink-0 transition-colors"
+            >
+              {statusFilter === "reopened" ? "Show all alerts" : "Show reopened alerts"}
+            </button>
+          </div>
+        )}
 
         {/* 3 Calm Summary Callouts (replaces 8 competing boxes) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
@@ -438,6 +495,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
               className="text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2.5 text-[var(--ink-primary)]"
             >
               <option value="all">All review statuses</option>
+              <option value="reopened">Reopened by Watchdog ({stats.reopened})</option>
               <option value="pending">Not yet reviewed</option>
               <option value="escalated">Flagged for investigation</option>
               <option value="hold">Waiting for more evidence</option>
@@ -486,6 +544,19 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
             >
               <Shield className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Inside protected areas only</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlyMonitored((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium border transition-colors ${
+                onlyMonitored
+                  ? "bg-[var(--brand-forest)] text-white border-[var(--brand-forest)]"
+                  : "bg-[var(--bg-page)] text-[var(--ink-secondary)] border-[var(--border-soft)] hover:border-[var(--border-strong)]"
+              }`}
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Watchdog monitored ({stats.monitored})</span>
             </button>
 
             <button
@@ -589,7 +660,9 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
                   key={c.id}
                   onClick={() => setSelectedId(c.id)}
                   className={`bg-[var(--bg-surface)] rounded-2xl p-4 sm:p-5 border transition-all cursor-pointer ${
-                    isSelected
+                    c.workflow.status === "reopened"
+                      ? "border-[#f59e0b] bg-[#fffdf5] ring-1 ring-[#f59e0b]/30 shadow-xs"
+                      : isSelected
                       ? "border-[var(--brand-forest)] ring-1 ring-[var(--brand-forest)]/25 shadow-sm"
                       : "border-[var(--border-soft)] hover:border-[var(--border-strong)]"
                   }`}
@@ -642,6 +715,29 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
                       <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
                         {plainReason}
                       </p>
+
+                      {/* Reopened explanation or active Watchdog monitoring note */}
+                      {c.workflow.status === "reopened" && c.workflow.reopen_event?.watchdog_payload && (
+                        <div className="bg-[#fef3c7]/70 border border-[#f59e0b]/60 rounded-xl px-3.5 py-2 text-[13px] text-[#78350f]">
+                          <strong>Why it returned:</strong>{" "}
+                          {c.workflow.reopen_event.watchdog_payload.plain_summary}
+                        </div>
+                      )}
+                      {(c.workflow.status === "dismissed" || c.workflow.status === "hold") &&
+                        c.workflow.latest_decision && (
+                          <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3.5 py-2 text-[12.5px] text-[var(--ink-secondary)] flex flex-wrap items-center justify-between gap-2">
+                            <span>
+                              <strong>Watchdog expectation:</strong>{" "}
+                              {c.workflow.latest_decision.expected_outcome ??
+                                c.workflow.latest_decision.reason_label}
+                            </span>
+                            {c.workflow.next_review_date && (
+                              <span className="text-[var(--ink-muted)] shrink-0">
+                                Next check: {formatHumanDate(c.workflow.next_review_date, "short")}
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                       {/* Three clearly separated status pills: Priority · Evidence · Human Decision */}
                       <div className="flex flex-wrap items-center gap-2 pt-0.5">

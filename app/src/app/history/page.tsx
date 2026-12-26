@@ -7,10 +7,12 @@ import {
   Download,
   History,
   MapPin,
+  RefreshCw,
 } from "lucide-react";
 import { loadCasesManifest } from "@/lib/data-loader";
-import { getAllCaseStates, listAllAnnotations, listAllEvents } from "@/lib/db";
+import { getAllCaseStates, listAllEvents } from "@/lib/db";
 import { ReviewStatusBadge } from "@/components/ui/Badges";
+import { AuditVerifyTool } from "@/components/audit/AuditVerifyTool";
 import {
   buildAlertHeadline,
   formatHumanDate,
@@ -22,11 +24,11 @@ export const dynamic = "force-dynamic";
 export default function ReviewHistoryPage() {
   const manifest = loadCasesManifest();
   const events = listAllEvents();
-  const annotations = listAllAnnotations();
   const states = getAllCaseStates();
   const caseById = new Map(manifest.cases.map((c) => [c.id, c]));
 
   const reviewedCount = Object.values(states).filter((s) => s.status !== "pending").length;
+  const reopenedCount = Object.values(states).filter((s) => s.status === "reopened").length;
   const flaggedCount = Object.values(states).filter((s) => s.status === "escalated").length;
   const holdCount = Object.values(states).filter((s) => s.status === "hold").length;
   const dismissedCount = Object.values(states).filter((s) => s.status === "dismissed").length;
@@ -78,13 +80,19 @@ export default function ReviewHistoryPage() {
             <div className="text-[22px] font-semibold text-[var(--status-warning)]">{holdCount}</div>
           </div>
           <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-3.5">
-            <div className="text-[12.5px] text-[var(--ink-muted)]">Dismissed / Map notes</div>
+            <div className="text-[12.5px] text-[var(--ink-muted)]">Dismissed / Reopened</div>
             <div className="text-[22px] font-semibold text-[var(--ink-primary)]">
-              {dismissedCount} / {annotations.length}
+              {dismissedCount} /{" "}
+              <span className={reopenedCount > 0 ? "text-[#b45309]" : ""}>{reopenedCount}</span>
             </div>
           </div>
         </div>
       </header>
+
+      {/* Standalone Export & Audit-Chain Verifier */}
+      <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5">
+        <AuditVerifyTool />
+      </section>
 
       {events.length === 0 ? (
         <section className="bg-[var(--bg-surface)] border border-dashed border-[var(--border-strong)] rounded-2xl p-10 text-center space-y-3">
@@ -114,7 +122,13 @@ export default function ReviewHistoryPage() {
                 ? "dismissed"
                 : ev.decision_action === "hold"
                 ? "hold"
+                : ev.event_type === "case_reopened"
+                ? "reopened"
                 : null;
+            const isWatchdogCheck =
+              ev.event_type === "watchdog_checked" ||
+              ev.event_type === "watchdog_no_usable_evidence" ||
+              ev.event_type === "watchdog_evidence_updated";
             const headline = c
               ? buildAlertHeadline(c.reading, c.protected, null, c.river_status)
               : `Alert ${ev.case_id}`;
@@ -122,13 +136,22 @@ export default function ReviewHistoryPage() {
             return (
               <article
                 key={ev.event_uuid}
-                className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 space-y-3"
+                className={`border rounded-2xl p-5 space-y-3 ${
+                  ev.event_type === "case_reopened"
+                    ? "bg-[#fffbeb] border-[#f59e0b]"
+                    : "bg-[var(--bg-surface)] border-[var(--border-soft)]"
+                }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       {status ? (
                         <ReviewStatusBadge status={status} compact />
+                      ) : isWatchdogCheck ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--bg-sage)] text-[var(--brand-forest)] border border-[#b8d8c8] text-[12px] font-semibold">
+                          <RefreshCw className="w-3 h-3" />
+                          <span>Watchdog check</span>
+                        </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--status-info-bg)] text-[var(--status-info)] border border-[var(--status-info-border)] text-[12px] font-semibold">
                           <MapPin className="w-3.5 h-3.5" />

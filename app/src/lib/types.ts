@@ -6,7 +6,7 @@ export type EngineReading =
   | "not_forest_before"
   | "not_enough_evidence";
 
-export type WorkflowStatus = "pending" | "escalated" | "dismissed" | "hold";
+export type WorkflowStatus = "pending" | "escalated" | "dismissed" | "hold" | "reopened";
 export type DecisionAction = "escalate" | "dismiss" | "hold";
 
 export type AnnotationCategory =
@@ -331,6 +331,83 @@ export interface WatchdogRule {
   baseline_reading: EngineReading;
   baseline_as_of: string;
   reopen_trigger_hint: string;
+  rule_version?: string;
+}
+
+export type WatchdogOutcome =
+  | "no_new_observations"
+  | "no_new_usable_evidence"
+  | "expectation_consistent"
+  | "more_evidence_required"
+  | "limited_evidence_manual_review"
+  | "new_evidence_for_review"
+  | "expectation_contradicted"
+  | "case_reopened";
+
+export type WatchdogMonitoringState =
+  | "not_monitored"
+  | "awaiting_imagery"
+  | "monitoring"
+  | "check_due"
+  | "expectation_supported"
+  | "more_evidence_required"
+  | "ready_for_review"
+  | "reopened";
+
+export interface WatchdogEvidenceItem {
+  kind: "optical" | "radar";
+  date: string;
+  known_date: string;
+  usable: boolean;
+  excluded_reason?: string;
+  clear?: number;
+  twins?: number;
+  gap?: number | null;
+  z?: number | null;
+  lost_ha?: number | null;
+  nearby_lost_ha?: number | null;
+  track?: string;
+  gap_db?: number | null;
+  radar_status?: "supports_loss" | "no_change" | "not_enough";
+}
+
+export interface WatchdogEvaluationPayload {
+  rule_version: string;
+  evaluated_decision_uuid: string;
+  evaluated_decision_action: "dismiss" | "hold";
+  evaluated_reason_code: string;
+  evaluated_reason_label: string;
+  original_reviewer_id: string;
+  original_note: string;
+  original_expected_outcome: string;
+  baseline_as_of: string;
+  baseline_reading: EngineReading;
+  check_after_date: string | null;
+  evaluation_as_of: string;
+  outcome: WatchdogOutcome;
+  monitoring_state: WatchdogMonitoringState;
+  should_reopen: boolean;
+  needs_another_check: boolean;
+  early_reconsideration: boolean;
+  scheduled_check_due: boolean;
+  evidence_fingerprint: string;
+  new_usable_optical_dates: string[];
+  new_cloudy_optical_dates: string[];
+  new_radar_dates: string[];
+  excluded_observations: Array<{ date: string; kind: "optical" | "radar"; reason: string }>;
+  triggering_evidence: WatchdogEvidenceItem[];
+  triggering_date: string | null;
+  current_reading: EngineReading;
+  current_lost_ha: number | null;
+  current_nearby_lost_ha: number | null;
+  current_twins_used: number;
+  plain_headline: string;
+  plain_summary: string;
+  what_expected: string;
+  what_changed: string;
+  why_outcome: string;
+  scientific_explanation: string;
+  limitations_note: string | null;
 }
 
 export interface ReviewEvent {
@@ -342,6 +419,9 @@ export interface ReviewEvent {
     | "decision_dismiss"
     | "decision_hold"
     | "annotation_created"
+    | "watchdog_checked"
+    | "watchdog_no_usable_evidence"
+    | "watchdog_evidence_updated"
     | "case_reopened";
   reviewer_id: string;
   created_at: string;
@@ -354,6 +434,7 @@ export interface ReviewEvent {
   annotation_ids: string[];
   expected_outcome: string | null;
   watchdog_rule: WatchdogRule | null;
+  watchdog_payload?: WatchdogEvaluationPayload | null;
   next_review_date: string | null;
   prev_event_hash: string | null;
   event_hash: string | null;
@@ -363,6 +444,9 @@ export interface CaseWorkflowState {
   case_id: string;
   status: WorkflowStatus;
   latest_decision: ReviewEvent | null;
+  latest_watchdog_event: ReviewEvent | null;
+  reopen_event: ReviewEvent | null;
+  monitoring_state: WatchdogMonitoringState;
   next_review_date: string | null;
   updated_at: string | null;
   event_count: number;

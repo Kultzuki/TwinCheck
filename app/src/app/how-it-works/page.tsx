@@ -6,6 +6,8 @@ import {
   Columns2,
   Compass,
   Flag,
+  RotateCcw,
+  ShieldCheck,
   Trees,
 } from "lucide-react";
 
@@ -142,6 +144,47 @@ export default function HowItWorksPage() {
             </div>
           );
         })}
+      </section>
+
+      {/* Watchdog & Tamper-Evident History */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-6 space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--brand-forest)] uppercase tracking-wide">
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+            <span>Watchdog monitoring</span>
+          </div>
+          <h2 className="text-[19px] font-semibold text-[var(--ink-primary)]">
+            Every dismissal is a prediction that new satellite evidence can prove wrong
+          </h2>
+          <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
+            When you dismiss an alert, TwinCheck remembers why. If later satellite images show
+            something different, it can bring the alert back for another review.
+          </p>
+          <p className="text-[13.5px] text-[var(--ink-muted)] leading-relaxed">
+            Cloudy images or elapsed time alone never reopen an alert. In this prototype, Watchdog
+            runs as an interactive <strong>historical replay</strong> over archived Aug–Oct 2025
+            satellite observations rather than a live satellite feed.
+          </p>
+        </div>
+
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-6 space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--brand-forest)] uppercase tracking-wide">
+            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+            <span>Tamper-evident review history</span>
+          </div>
+          <h2 className="text-[19px] font-semibold text-[var(--ink-primary)]">
+            Verifiable record of every decision and reopening
+          </h2>
+          <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
+            Every decision, map note, Watchdog check, and reopening is stored append-only and
+            linked with SHA-256 integrity hashes. Export any alert as JSON and verify it in the
+            Review History tool to detect edited, reordered, or deleted entries.
+          </p>
+          <p className="text-[13.5px] text-[var(--ink-muted)] leading-relaxed">
+            Honest limit: a local hash chain is tamper-evident, not unbreakable—save the final
+            chain reference separately if you need to detect wholesale rewriting of a local file.
+          </p>
+        </div>
       </section>
 
       {/* Try Real Archived Examples */}

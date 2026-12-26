@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { loadCaseDetail } from "@/lib/data-loader";
+import { runAndRecordWatchdogCheck } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const { id } = await context.params;
+  const detail = loadCaseDetail(id);
+  if (!detail) {
+    return NextResponse.json({ error: `Case ${id} not found.` }, { status: 404 });
+  }
+
+  let body: Record<string, unknown> = {};
+  try {
+    const text = await req.text();
+    if (text.trim()) {
+      body = JSON.parse(text) as Record<string, unknown>;
+    }
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const rawDate = body.evaluation_as_of ?? detail.defaults.as_of;
+  const evaluationAsOf = String(rawDate).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(evaluationAsOf)) {
+    return NextResponse.json(
+      { error: "evaluation_as_of must be a valid YYYY-MM-DD date." },
+      { status: 400 }
+    );
+  }
+
+  // Clamp evaluation date to archived timeline bounds so no out-of-range dates are fabricated
+  const minDate = detail.timeline[0]?.as_of ?? detail.first_date;
+  const maxDate = detail.defaults.as_of;
+  if (evaluationAsOf < minDate || evaluationAsOf > maxDate) {
+    return NextResponse.json(
+      {
+        error: `evaluation_as_of must fall within the archived evidence window (${minDate} to ${maxDate}).`,
+      },
+      { status: 400 }
+    );
+  }
+
+  const triggeredBy =
+    typeof body.triggered_by === "string" ? body.triggered_by.trim().slice(0, 60) : undefined;
+
+  // Authoritative server-side evaluation using stored DB decision + local case artifacts
+  const result = runAndRecordWatchdogCheck({
+    caseData: detail,
+    evaluationAsOf,
+    triggeredBy,
+  });
+
+  return NextResponse.json(result, { status: result.eligible ? 200 : 409 });
+}

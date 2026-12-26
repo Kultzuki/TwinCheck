@@ -220,7 +220,46 @@ const GLOSSARY = [
   },
 ];
 
-export function ValidationClient({ data }: { data: ValidationData }) {
+export interface WatchdogEvalSummary {
+  total_hypothetical_dismissals: number;
+  total_reopened: number;
+  potentially_incorrect_dismissals_recovered: number;
+  total_loss_supported_cases: number;
+  unchanged_or_nonloss_unnecessarily_reopened: number;
+  cases_remaining_inconclusive: number;
+  missed_questionable_dismissals: number;
+  cloudy_only_reopens: number;
+  duplicate_reopen_rate: number;
+  median_days_decision_to_reopen: number | null;
+  median_days_contradictory_evidence_to_reopen: number | null;
+}
+
+export interface WatchdogEvalData {
+  rule_version: string;
+  methodology: {
+    type: string;
+    baseline_selection: string;
+    limitations: string[];
+  };
+  dismissal_summary_all_29: WatchdogEvalSummary;
+  dismissal_summary_demo_10: WatchdogEvalSummary;
+  dismissal_summary_backup_19: WatchdogEvalSummary;
+  hold_summary_all: {
+    total_hypothetical_holds: number;
+    holds_returned_for_new_evidence: number;
+    holds_remaining_inconclusive: number;
+    cloudy_only_reopens: number;
+    median_days_hold_to_wakeup: number | null;
+  };
+}
+
+export function ValidationClient({
+  data,
+  watchdogEval,
+}: {
+  data: ValidationData;
+  watchdogEval?: WatchdogEvalData | null;
+}) {
   const [evalSet, setEvalSet] = useState<"blind" | "expanded">("blind");
   const [showGlossary, setShowGlossary] = useState(false);
   const [showResearchSection, setShowResearchSection] = useState(false);
@@ -802,6 +841,92 @@ export function ValidationClient({ data }: { data: ValidationData }) {
           </div>
         )}
       </section>
+
+      {/* Phase 5 Watchdog Offline Replay Evaluation (kept strictly separate from Phase 3 blind benchmark) */}
+      {watchdogEval && (
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="space-y-1">
+            <div className="text-[12px] font-semibold uppercase tracking-wide text-[var(--brand-forest)]">
+              Phase 5 · Watchdog Workflow Replay Simulation
+            </div>
+            <h2 className="text-[20px] font-semibold text-[var(--ink-primary)]">
+              How Watchdog behaves across archived alert timelines
+            </h2>
+            <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed">
+              Separate from the Phase 3 blind benchmark above, we replayed hypothetical prospective
+              early dismissals and holds (made using only each alert&apos;s first-day imagery)
+              through all 29 Madre de Dios operational timelines. Curated demo cases (10) and
+              backup operational cases (19) are shown separately.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-4">
+              <div className="text-[12.5px] text-[var(--ink-muted)]">
+                Loss cases recovered after early dismissal
+              </div>
+              <div className="text-[24px] font-semibold text-[var(--brand-forest)] mt-1">
+                {watchdogEval.dismissal_summary_all_29.potentially_incorrect_dismissals_recovered} of{" "}
+                {watchdogEval.dismissal_summary_all_29.total_loss_supported_cases}
+              </div>
+              <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                Demo: {watchdogEval.dismissal_summary_demo_10.potentially_incorrect_dismissals_recovered}/
+                {watchdogEval.dismissal_summary_demo_10.total_loss_supported_cases} · Backup:{" "}
+                {watchdogEval.dismissal_summary_backup_19.potentially_incorrect_dismissals_recovered}/
+                {watchdogEval.dismissal_summary_backup_19.total_loss_supported_cases}
+              </div>
+            </div>
+
+            <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-4">
+              <div className="text-[12.5px] text-[var(--ink-muted)]">
+                Unchanged / seasonal cases falsely reopened
+              </div>
+              <div className="text-[24px] font-semibold text-[var(--ink-primary)] mt-1">
+                {watchdogEval.dismissal_summary_all_29.unchanged_or_nonloss_unnecessarily_reopened}
+              </div>
+              <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                Cloud-only false reopenings:{" "}
+                {watchdogEval.dismissal_summary_all_29.cloudy_only_reopens}
+              </div>
+            </div>
+
+            <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-4">
+              <div className="text-[12.5px] text-[var(--ink-muted)]">
+                Holds woken up by informative imagery
+              </div>
+              <div className="text-[24px] font-semibold text-[var(--ink-primary)] mt-1">
+                {watchdogEval.hold_summary_all.holds_returned_for_new_evidence} of{" "}
+                {watchdogEval.hold_summary_all.total_hypothetical_holds}
+              </div>
+              <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                {watchdogEval.hold_summary_all.holds_remaining_inconclusive} stayed inconclusive
+                (insufficient forest area)
+              </div>
+            </div>
+
+            <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl p-4">
+              <div className="text-[12.5px] text-[var(--ink-muted)]">
+                Median wait to reopen dismissal
+              </div>
+              <div className="text-[24px] font-semibold text-[var(--ink-primary)] mt-1">
+                {watchdogEval.dismissal_summary_all_29.median_days_decision_to_reopen ?? "—"} days
+              </div>
+              <div className="text-[12px] text-[var(--ink-muted)] mt-0.5">
+                {watchdogEval.dismissal_summary_all_29.median_days_contradictory_evidence_to_reopen ??
+                  0}{" "}
+                days after contradictory evidence arrives
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-xl p-3.5 text-[13px] text-[#7c3b07]">
+            <strong>Disclosure:</strong> These results measure deterministic Watchdog workflow
+            replay using <em>hypothetical</em> prospective baseline decisions—not genuine historical
+            human decisions and not an independent statistical accuracy benchmark. Full case-by-case
+            tables and rule limitations are documented in <code>docs/PHASE5_RESULTS.md</code>.
+          </div>
+        </section>
+      )}
 
       <div className="flex justify-center pt-2">
         <Link

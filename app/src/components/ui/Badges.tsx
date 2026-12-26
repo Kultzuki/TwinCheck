@@ -7,6 +7,7 @@ import {
   Flag,
   HelpCircle,
   PauseCircle,
+  RotateCcw,
   Trees,
   XCircle,
 } from "lucide-react";
@@ -78,6 +79,10 @@ export function ReviewStatusBadge({
     dismissed: {
       cls: "bg-[#e5e9e6] text-[#283630] border-[#b8c2bc]",
       icon: XCircle,
+    },
+    reopened: {
+      cls: "bg-[#fef3c7] text-[#92400e] border-[#f59e0b]",
+      icon: RotateCcw,
     },
   };
   const Icon = cfg[status].icon;
