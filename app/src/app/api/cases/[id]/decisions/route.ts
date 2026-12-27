@@ -3,6 +3,7 @@ import { loadCaseDetail } from "@/lib/data-loader";
 import { getCaseState, listEventsForCase, recordDecision } from "@/lib/db";
 import { getReasonsForAction } from "@/lib/review-schema";
 import { WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 import type { DecisionAction, WatchdogRule } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,10 @@ export async function POST(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
@@ -96,23 +101,26 @@ export async function POST(
         }
       : null;
 
-  const event = recordDecision({
-    case_id: id,
-    action,
-    reason_code: matchedReason.code,
-    reason_label: matchedReason.label,
-    note,
-    reviewer_id: reviewerId,
-    evidence_as_of: evidenceAsOf,
-    evidence_refs: evidenceRefs,
-    annotation_ids: annotationIds,
-    expected_outcome: expectedOutcome,
-    watchdog_rule: watchdogRule,
-    next_review_date: nextReviewDate,
-  });
+  const event = recordDecision(
+    {
+      case_id: id,
+      action,
+      reason_code: matchedReason.code,
+      reason_label: matchedReason.label,
+      note,
+      reviewer_id: reviewerId,
+      evidence_as_of: evidenceAsOf,
+      evidence_refs: evidenceRefs,
+      annotation_ids: annotationIds,
+      expected_outcome: expectedOutcome,
+      watchdog_rule: watchdogRule,
+      next_review_date: nextReviewDate,
+    },
+    workspace
+  );
 
-  const events = listEventsForCase(id);
-  const workflow = getCaseState(id);
+  const events = listEventsForCase(id, workspace);
+  const workflow = getCaseState(id, workspace);
 
-  return NextResponse.json({ event, events, workflow }, { status: 201 });
+  return NextResponse.json({ workspace, event, events, workflow }, { status: 201 });
 }

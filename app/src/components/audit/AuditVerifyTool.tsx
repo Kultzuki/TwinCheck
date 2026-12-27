@@ -13,14 +13,24 @@ import {
   Upload,
 } from "lucide-react";
 import type { AuditVerificationResult } from "@/lib/audit-chain";
+import { WORKSPACE_HEADER, type WorkspaceMode } from "@/lib/workspace";
+
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB client-side guard
 
 interface AuditVerifyToolProps {
   /** Optional case ID to enable one-click verification of stored DB history + isolated tamper demo */
   caseId?: string;
+  workspace?: WorkspaceMode;
+  headingLevel?: "h2" | "h3";
   compact?: boolean;
 }
 
-export function AuditVerifyTool({ caseId, compact = false }: AuditVerifyToolProps) {
+export function AuditVerifyTool({
+  caseId,
+  workspace = "normal",
+  headingLevel = "h3",
+  compact = false,
+}: AuditVerifyToolProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [result, setResult] = useState<AuditVerificationResult | null>(null);
   const [sourceLabel, setSourceLabel] = useState<string | null>(null);
@@ -44,12 +54,19 @@ export function AuditVerifyTool({ caseId, compact = false }: AuditVerifyToolProp
       if (expectedHash.trim()) qs.set("expected_final_hash", expectedHash.trim());
       if (expectedCount.trim()) qs.set("expected_event_count", expectedCount.trim());
       const res = await fetch(
-        `/api/cases/${cid}/audit/verify${qs.toString() ? `?${qs.toString()}` : ""}`
+        `/api/cases/${cid}/audit/verify${qs.toString() ? `?${qs.toString()}` : ""}`,
+        {
+          headers: { [WORKSPACE_HEADER]: workspace },
+        }
       );
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Verification request failed.");
       setResult(data as AuditVerificationResult);
-      setSourceLabel(`Stored history for ${cid}`);
+      setSourceLabel(
+        workspace === "demo"
+          ? `Stored demonstration history for ${cid}`
+          : `Stored history for ${cid}`
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not verify stored history.");
     } finally {
@@ -94,6 +111,14 @@ export function AuditVerifyTool({ caseId, compact = false }: AuditVerifyToolProp
     const file = e.target.files?.[0];
     if (!file) return;
     setError(null);
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError(
+        `The selected file (${(file.size / (1024 * 1024)).toFixed(1)} MB) exceeds the 5 MB verification limit. Please upload a TwinCheck JSON case report.`
+      );
+      setResult(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
@@ -116,7 +141,9 @@ export function AuditVerifyTool({ caseId, compact = false }: AuditVerifyToolProp
     setLoading(true);
     setError(null);
     try {
-      const expRes = await fetch(`/api/cases/${caseId}/export`);
+      const expRes = await fetch(`/api/cases/${caseId}/export`, {
+        headers: { [WORKSPACE_HEADER]: workspace },
+      });
       if (!expRes.ok) throw new Error("Could not fetch case export for demonstration.");
       const originalExport = (await expRes.json()) as Record<string, unknown>;
       const history = originalExport.review_history as Array<Record<string, unknown>> | undefined;
@@ -164,13 +191,20 @@ export function AuditVerifyTool({ caseId, compact = false }: AuditVerifyToolProp
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-[15.5px] font-semibold text-[var(--ink-primary)] flex items-center gap-2">
-            <ShieldCheck className="w-4.5 h-4.5 text-[var(--brand-forest)]" aria-hidden="true" />
-            <span>Verify tamper-evident audit trail</span>
-          </h3>
+          {headingLevel === "h2" ? (
+            <h2 className="text-[16px] font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <ShieldCheck className="w-4.5 h-4.5 text-[var(--brand-forest)]" aria-hidden="true" />
+              <span>Verify tamper-evident audit trail</span>
+            </h2>
+          ) : (
+            <h3 className="text-[15.5px] font-semibold text-[var(--ink-primary)] flex items-center gap-2">
+              <ShieldCheck className="w-4.5 h-4.5 text-[var(--brand-forest)]" aria-hidden="true" />
+              <span>Verify tamper-evident audit trail</span>
+            </h3>
+          )}
           <p className="text-[13px] text-[var(--ink-secondary)] mt-0.5">
-            Independently recomputes SHA-256 integrity links across recorded events without
-            modifying your saved history.
+            Independently checks that the recorded history passes its integrity check without
+            modifying your saved records.
           </p>
         </div>
 

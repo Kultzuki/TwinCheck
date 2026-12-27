@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { runAndRecordWatchdogCheck } from "@/lib/db";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -8,6 +9,10 @@ export async function POST(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
@@ -49,11 +54,14 @@ export async function POST(
     typeof body.triggered_by === "string" ? body.triggered_by.trim().slice(0, 60) : undefined;
 
   // Authoritative server-side evaluation using stored DB decision + local case artifacts
-  const result = runAndRecordWatchdogCheck({
-    caseData: detail,
-    evaluationAsOf,
-    triggeredBy,
-  });
+  const result = runAndRecordWatchdogCheck(
+    {
+      caseData: detail,
+      evaluationAsOf,
+      triggeredBy,
+    },
+    workspace
+  );
 
-  return NextResponse.json(result, { status: result.eligible ? 200 : 409 });
+  return NextResponse.json({ workspace, ...result }, { status: result.eligible ? 200 : 409 });
 }

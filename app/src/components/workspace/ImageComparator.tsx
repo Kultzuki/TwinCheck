@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
   Cloud,
   Columns2,
   Eye,
@@ -86,6 +87,8 @@ export function ImageComparator({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [showOutline, setShowOutline] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [retrySeed, setRetrySeed] = useState(0);
 
   const draggingPanRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const draggingSplitRef = useRef(false);
@@ -96,6 +99,30 @@ export function ImageComparator({
   const afterObs =
     availableObservations.find((o) => o.date === afterDate) ??
     availableObservations[availableObservations.length - 1];
+
+  // Escape exits expanded fullscreen comparison view
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [expanded]);
+
+  // Preload the next likely usable observation image in the background for snappy date stepping
+  useEffect(() => {
+    if (!afterObs) return;
+    const idx = availableObservations.findIndex((o) => o.date === afterObs.date);
+    const nextObs = idx >= 0 ? availableObservations[idx + 1] : undefined;
+    const prevObs = idx > 0 ? availableObservations[idx - 1] : undefined;
+    [nextObs, prevObs].forEach((candidate) => {
+      if (candidate?.image) {
+        const img = new window.Image();
+        img.src = candidate.image;
+      }
+    });
+  }, [afterObs, availableObservations]);
 
   const activeOutline = useMemo(() => {
     return (
@@ -161,7 +188,52 @@ export function ImageComparator({
   };
 
   const renderCanvasLayer = (obs: ObservationAsset | undefined, withOverlay: boolean) => {
-    if (!obs) return null;
+    if (!obs) {
+      return (
+        <div className="relative w-full h-full flex flex-col items-center justify-center bg-[#0c1411] text-slate-200 p-6 text-center space-y-2">
+          <AlertTriangle className="w-7 h-7 text-amber-300" aria-hidden="true" />
+          <p className="text-[14px] font-medium">No satellite image available for this date.</p>
+          <p className="text-[12.5px] text-slate-400 max-w-sm">
+            Missing imagery is never interpreted as unchanged forest. Select another available date
+            above or inspect the evidence checks below.
+          </p>
+        </div>
+      );
+    }
+    const imgKey = `${obs.image}#${retrySeed}`;
+    const isBroken = Boolean(failedImages[imgKey]);
+
+    if (isBroken) {
+      return (
+        <div
+          role="alert"
+          className="relative w-full h-full flex flex-col items-center justify-center bg-[#0c1411] text-slate-200 p-6 text-center space-y-3"
+        >
+          <AlertTriangle className="w-7 h-7 text-amber-300" aria-hidden="true" />
+          <div className="space-y-1 max-w-sm">
+            <p className="text-[14px] font-semibold text-white">
+              Satellite image could not be loaded ({formatHumanDate(obs.date, "short")})
+            </p>
+            <p className="text-[12.5px] text-slate-300">
+              Missing imagery is never treated as unchanged forest. Try reloading the image or
+              switching to another available date.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setRetrySeed((s) => s + 1);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1f6349] hover:bg-[#164433] text-white text-[12.5px] font-semibold"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Retry image</span>
+          </button>
+        </div>
+      );
+    }
+
     return (
       <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#0c1411]">
         <div
@@ -169,15 +241,23 @@ export function ImageComparator({
           style={transformStyle}
         >
           <img
+            key={imgKey}
+            ref={(el) => {
+              if (el && el.complete && el.naturalWidth === 0 && !failedImages[imgKey]) {
+                setFailedImages((prev) => ({ ...prev, [imgKey]: true }));
+              }
+            }}
             src={obs.image}
-            alt={`Satellite image of ${caseData.id} on ${formatHumanDate(obs.date)}`}
+            alt={`Satellite image of ${caseData.id} on ${formatHumanDate(obs.date)} (${describeVisibility(obs.clear).shortLabel})`}
+            onError={() => setFailedImages((prev) => ({ ...prev, [imgKey]: true }))}
             className="w-full h-full object-contain pointer-events-none select-none"
             draggable={false}
           />
-          {withOverlay && showChangeOverlay && obs.overlay && (
+          {withOverlay && showChangeOverlay && obs.overlay && !failedImages[obs.overlay] && (
             <img
               src={obs.overlay}
               alt="Highlighted vegetation change"
+              onError={() => setFailedImages((prev) => ({ ...prev, [obs.overlay!]: true }))}
               className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-80"
               draggable={false}
             />
@@ -223,22 +303,23 @@ export function ImageComparator({
 
   return (
     <div className={wrapperClass}>
-      {/* Calm, Readable Controls Bar */}
-      <div className="px-3.5 py-2.5 bg-[#12221b] text-slate-100 border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5 text-[13px]">
+      {/* Calm, Single-Row Friendly Controls Bar (fits cleanly on 1366x768) */}
+      <div className="px-3 py-2 bg-[#12221b] text-slate-100 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
         {/* Mode Switch */}
-        <div className="flex items-center gap-1 bg-[#0b1511] p-1 rounded-lg border border-white/10">
+        <div className="flex items-center gap-0.5 bg-[#0b1511] p-0.5 rounded-lg border border-white/10">
           {[
             { id: "swipe", label: "Slider", icon: MoveHorizontal },
             { id: "side_by_side", label: "Side by side", icon: Columns2 },
-            { id: "single", label: "Single image", icon: ImageIcon },
+            { id: "single", label: "Single", icon: ImageIcon },
           ].map((m) => {
             const Icon = m.icon;
             return (
               <button
                 key={m.id}
                 type="button"
+                aria-pressed={mode === m.id}
                 onClick={() => setMode(m.id as CompareMode)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-colors min-h-[32px] ${
                   mode === m.id
                     ? "bg-[#1f6349] text-white"
                     : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -252,40 +333,40 @@ export function ImageComparator({
         </div>
 
         {/* Human-Readable Date Selectors */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {mode !== "single" && (
-            <label className="inline-flex items-center gap-2">
+            <label className="inline-flex items-center gap-1.5">
               <span className="text-[12px] font-semibold text-emerald-300">Before</span>
               <select
                 value={beforeObs?.date ?? ""}
                 onChange={(e) => onChangeBefore(e.target.value)}
                 aria-label="Before comparison date"
-                className="bg-[#0b1511] border border-white/20 rounded-lg px-2.5 py-1.5 text-[12.5px] text-white"
+                className="bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white max-w-[175px] xl:max-w-[215px]"
               >
                 {availableObservations.map((o) => (
                   <option key={o.date} value={o.date}>
-                    {formatHumanDate(o.date, "short")}, 2025 · {describeVisibility(o.clear).shortLabel}
-                    {o.phase === "pre_alert" ? " (before alert)" : ""}
+                    {formatHumanDate(o.date, "short")} · {describeVisibility(o.clear).shortLabel}
+                    {o.phase === "pre_alert" ? " (before)" : ""}
                   </option>
                 ))}
               </select>
             </label>
           )}
 
-          <label className="inline-flex items-center gap-2">
+          <label className="inline-flex items-center gap-1.5">
             <span className="text-[12px] font-semibold text-rose-300">
-              {mode === "single" ? "Image date" : "After"}
+              {mode === "single" ? "Date" : "After"}
             </span>
             <select
               value={afterObs?.date ?? ""}
               onChange={(e) => onChangeAfter(e.target.value)}
               aria-label="After comparison date"
-              className="bg-[#0b1511] border border-white/20 rounded-lg px-2.5 py-1.5 text-[12.5px] text-white"
+              className="bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white max-w-[175px] xl:max-w-[215px]"
             >
               {availableObservations.map((o) => (
                 <option key={o.date} value={o.date}>
-                  {formatHumanDate(o.date, "short")}, 2025 · {describeVisibility(o.clear).shortLabel}
-                  {o.phase === "pre_alert" ? " (before alert)" : ""}
+                  {formatHumanDate(o.date, "short")} · {describeVisibility(o.clear).shortLabel}
+                  {o.phase === "pre_alert" ? " (before)" : ""}
                 </option>
               ))}
             </select>
@@ -296,8 +377,9 @@ export function ImageComparator({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
+            aria-pressed={showOutline}
             onClick={() => setShowOutline((v) => !v)}
-            className={`px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium border transition-colors ${
+            className={`px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors min-h-[32px] ${
               showOutline
                 ? "border-rose-400/60 bg-rose-950/60 text-rose-100"
                 : "border-white/15 text-slate-300 hover:text-white"
@@ -308,6 +390,7 @@ export function ImageComparator({
 
           <button
             type="button"
+            aria-pressed={showChangeOverlay && Boolean(afterObs?.overlay)}
             onClick={() => onToggleChangeOverlay(!showChangeOverlay)}
             disabled={!afterObs?.overlay}
             title={
@@ -315,7 +398,7 @@ export function ImageComparator({
                 ? "Highlight pixels where satellite data detected vegetation loss"
                 : "Change highlighting is only available on post-alert dates"
             }
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] font-medium border transition-colors disabled:opacity-40 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors disabled:opacity-40 min-h-[32px] ${
               showChangeOverlay && afterObs?.overlay
                 ? "border-amber-400/70 bg-amber-950/60 text-amber-100"
                 : "border-white/15 text-slate-300 hover:text-white"
@@ -329,7 +412,7 @@ export function ImageComparator({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(5, Number((z + 0.5).toFixed(2))))}
-              className="p-1.5 hover:bg-white/10"
+              className="p-1.5 hover:bg-white/10 min-h-[32px] min-w-[32px] flex items-center justify-center"
               aria-label="Zoom in"
               title="Zoom in"
             >
@@ -338,7 +421,7 @@ export function ImageComparator({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
-              className="p-1.5 hover:bg-white/10 border-l border-white/15"
+              className="p-1.5 hover:bg-white/10 border-l border-white/15 min-h-[32px] min-w-[32px] flex items-center justify-center"
               aria-label="Zoom out"
               title="Zoom out"
             >
@@ -347,16 +430,17 @@ export function ImageComparator({
             <button
               type="button"
               onClick={zoomToOutline}
-              className="px-2 py-1.5 hover:bg-white/10 border-l border-white/15 text-[12px] inline-flex items-center gap-1"
+              className="px-2 py-1.5 hover:bg-white/10 border-l border-white/15 text-[12px] inline-flex items-center gap-1 min-h-[32px]"
+              aria-label="Focus on alert outline"
               title="Center and zoom into the outlined area"
             >
               <Focus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Focus</span>
+              <span className="hidden xl:inline">Focus</span>
             </button>
             <button
               type="button"
               onClick={resetView}
-              className="p-1.5 hover:bg-white/10 border-l border-white/15"
+              className="p-1.5 hover:bg-white/10 border-l border-white/15 min-h-[32px] min-w-[32px] flex items-center justify-center"
               aria-label="Reset zoom and position"
               title="Reset view"
             >
@@ -367,9 +451,9 @@ export function ImageComparator({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="p-1.5 rounded-lg border border-white/15 hover:bg-white/10"
+            className="p-1.5 rounded-lg border border-white/15 hover:bg-white/10 min-h-[32px] min-w-[32px] flex items-center justify-center"
             aria-label={expanded ? "Exit expanded view" : "Expand satellite comparison"}
-            title={expanded ? "Exit expanded view" : "Expand view"}
+            title={expanded ? "Exit expanded view (Esc)" : "Expand view"}
           >
             {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -380,7 +464,7 @@ export function ImageComparator({
       <div
         ref={stageRef}
         className={`relative overflow-hidden cursor-grab active:cursor-grabbing ${
-          expanded ? "flex-1" : "h-[380px] sm:h-[470px] lg:h-[520px]"
+          expanded ? "flex-1" : "h-[340px] sm:h-[430px] lg:h-[470px]"
         }`}
         onPointerDown={handlePointerDownStage}
         onPointerMove={handlePointerMoveStage}
@@ -406,10 +490,28 @@ export function ImageComparator({
               aria-valuemin={5}
               aria-valuemax={95}
               aria-valuenow={Math.round(splitPct)}
+              aria-valuetext={`${Math.round(splitPct)}% before image shown`}
               data-role="swipe-handle"
               onKeyDown={(e) => {
-                if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(5, p - 4));
-                if (e.key === "ArrowRight") setSplitPct((p) => Math.min(95, p + 4));
+                if (e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  setSplitPct((p) => Math.max(5, p - 4));
+                } else if (e.key === "ArrowRight") {
+                  e.preventDefault();
+                  setSplitPct((p) => Math.min(95, p + 4));
+                } else if (e.key === "PageDown") {
+                  e.preventDefault();
+                  setSplitPct((p) => Math.max(5, p - 15));
+                } else if (e.key === "PageUp") {
+                  e.preventDefault();
+                  setSplitPct((p) => Math.min(95, p + 15));
+                } else if (e.key === "Home") {
+                  e.preventDefault();
+                  setSplitPct(5);
+                } else if (e.key === "End") {
+                  e.preventDefault();
+                  setSplitPct(95);
+                }
               }}
               onPointerDown={(e) => {
                 e.stopPropagation();

@@ -11,6 +11,7 @@ import {
   HelpCircle,
   List,
   Map as MapIcon,
+  Play,
   RotateCcw,
   Search,
   Shield,
@@ -18,6 +19,9 @@ import {
   X,
 } from "lucide-react";
 import type { CasesManifest } from "@/lib/types";
+import { withWorkspaceQuery, WORKSPACE_QUERY_PARAM, type WorkspaceMode } from "@/lib/workspace";
+import { useWorkspace } from "@/components/WorkspaceProvider";
+import { FirstVisitIntro } from "@/components/tour/FirstVisitIntro";
 import { OverviewMap, type QueueCase } from "./OverviewMap";
 import {
   EvidenceSummaryBadge,
@@ -34,14 +38,17 @@ import {
 type SortKey = "priority" | "lost_ha" | "first_date" | "id";
 
 interface QueueClientProps {
+  workspace?: WorkspaceMode;
   initialManifest: Omit<CasesManifest, "cases"> & { cases: QueueCase[] };
 }
 
-const INTRO_DISMISSED_KEY = "twincheck_intro_dismissed";
+const INTRO_DISMISSED_KEY = "twincheck_welcome_seen_v6";
 
-export function QueueClient({ initialManifest }: QueueClientProps) {
+export function QueueClient({ workspace = "normal", initialManifest }: QueueClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { startTour } = useWorkspace();
+  const wsHref = (href: string) => withWorkspaceQuery(href, workspace);
   const cases = initialManifest.cases;
 
   // Preserve search, filter, and sort state in URL parameters
@@ -57,13 +64,22 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
   const [selectedId, setSelectedId] = useState<string | null>(cases[0]?.id ?? null);
   const [expandedPriorityId, setExpandedPriorityId] = useState<string | null>(null);
   const [showBreakdown, setShowBreakdown] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(false);
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
+  const [isDesktop, setIsDesktop] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(INTRO_DISMISSED_KEY) === "1") {
-        setShowWelcome(false);
+      if (window.localStorage.getItem(INTRO_DISMISSED_KEY) !== "1") {
+        setShowWelcome(true);
       }
     } catch {
       // ignore
@@ -79,9 +95,10 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
     }
   };
 
-  // Sync URL query params cleanly without scroll jumps
+  // Sync URL query params cleanly while preserving workspace=demo
   useEffect(() => {
     const params = new URLSearchParams();
+    if (workspace === "demo") params.set(WORKSPACE_QUERY_PARAM, "demo");
     if (search.trim()) params.set("q", search.trim());
     if (statusFilter !== "all") params.set("status", statusFilter);
     if (readingFilter !== "all") params.set("evidence", readingFilter);
@@ -92,7 +109,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
     const qs = params.toString();
     const target = qs ? `/?${qs}` : "/";
     window.history.replaceState(null, "", target);
-  }, [search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
+  }, [workspace, search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
 
   const stats = useMemo(() => {
     const pending = cases.filter((c) => c.workflow.status === "pending").length;
@@ -200,35 +217,35 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
   };
 
   return (
-    <div className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      {/* Clear Opening Header: What TwinCheck does, what needs attention, primary CTA */}
-      <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-7 space-y-5 shadow-2xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--brand-forest)]">
+    <div className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+      {/* Clear, Compact Opening Header so alerts & regional map appear above the fold at 1366x768 */}
+      <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] font-medium text-[var(--brand-forest)]">
               <span>Madre de Dios, Peru</span>
               <span aria-hidden="true">·</span>
               <span className="text-[var(--ink-muted)] font-normal">
                 Archived satellite dataset (Aug–Oct 2025, not a live feed)
               </span>
             </div>
-            <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
+            <h1 className="text-[23px] sm:text-[27px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
               {stats.pending > 0
                 ? `${stats.pending} forest alert${stats.pending === 1 ? "" : "s"} need your review`
                 : `All ${cases.length} forest alerts have been reviewed`}
             </h1>
-            <p className="text-[15.5px] text-[var(--ink-secondary)] leading-relaxed">
-              Satellite images have identified areas where trees may have been removed. Compare
-              before-and-after imagery with similar nearby forests, check alternative explanations
-              like clouds or seasonal drying, and record a clear decision.
+            <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed">
+              Compare dated satellite images with nearby undisturbed forests, check clouds or
+              seasonal drying, and record decisions that Watchdog can revisit when new imagery
+              arrives.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {mostUrgentNext && (
               <Link
-                href={`/cases/${mostUrgentNext.id}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-[15px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white shadow-xs transition-colors"
+                href={wsHref(`/cases/${mostUrgentNext.id}`)}
+                className="inline-flex items-center justify-center gap-2 px-4.5 py-2.5 rounded-xl text-[14.5px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white shadow-xs transition-colors"
               >
                 <span>
                   {stats.reviewed > 0 ? "Continue reviewing" : "Review the most urgent alert"}
@@ -236,9 +253,17 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             )}
+            <button
+              type="button"
+              onClick={startTour}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-[var(--brand-forest)] bg-[var(--bg-sage)] hover:bg-[#d8ebe1] border border-[#c6ded1] transition-colors"
+            >
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Guided tour</span>
+            </button>
             <Link
-              href="/how-it-works"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-[14.5px] font-medium text-[var(--ink-primary)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)] border border-[var(--border-soft)] transition-colors"
+              href={wsHref("/how-it-works")}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-[var(--ink-primary)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)] border border-[var(--border-soft)] transition-colors"
             >
               <BookOpen className="w-4 h-4 text-[var(--brand-forest)]" aria-hidden="true" />
               <span>How it works</span>
@@ -250,7 +275,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
         {stats.reopened > 0 && (
           <div
             role="status"
-            className="bg-[#fffbeb] border-2 border-[#f59e0b] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="bg-[#fffbeb] border-2 border-[#f59e0b] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-start gap-2.5 text-[#78350f]">
               <RotateCcw className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden="true" />
@@ -274,28 +299,28 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
           </div>
         )}
 
-        {/* 3 Calm Summary Callouts (replaces 8 competing boxes) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        {/* 3 Calm Summary Callouts (compact so alert cards + map stay visible above fold) */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
             type="button"
             onClick={() => setStatusFilter(statusFilter === "pending" ? "all" : "pending")}
-            className={`text-left rounded-xl p-4 border transition-colors ${
+            className={`text-left rounded-xl px-3.5 py-2.5 border transition-colors ${
               statusFilter === "pending"
                 ? "bg-[var(--bg-sage)] border-[var(--brand-forest)]"
                 : "bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)]"
             }`}
           >
-            <div className="text-[13px] font-medium text-[var(--ink-secondary)]">
-              Needs review
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                Needs review
+              </span>
+              <span className="text-[12px] text-[var(--ink-muted)]">Waiting for decision</span>
             </div>
-            <div className="text-[28px] font-semibold text-[var(--ink-primary)] leading-tight mt-1">
+            <div className="text-[22px] font-semibold text-[var(--ink-primary)] leading-tight mt-0.5">
               {stats.pending}
-              <span className="text-[14px] font-normal text-[var(--ink-muted)] ml-1.5">
+              <span className="text-[13px] font-normal text-[var(--ink-muted)] ml-1.5">
                 of {cases.length} alerts
               </span>
-            </div>
-            <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-              Waiting for a human decision
             </div>
           </button>
 
@@ -305,52 +330,54 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
               setSortBy("priority");
               setReadingFilter(readingFilter === "loss_supported" ? "all" : "loss_supported");
             }}
-            className={`text-left rounded-xl p-4 border transition-colors ${
+            className={`text-left rounded-xl px-3.5 py-2.5 border transition-colors ${
               readingFilter === "loss_supported"
                 ? "bg-[var(--status-danger-bg)] border-[var(--status-danger)]"
                 : "bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)]"
             }`}
           >
-            <div className="text-[13px] font-medium text-[var(--ink-secondary)]">
-              Urgent priority
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                Urgent priority
+              </span>
+              <span className="text-[12px] text-[var(--ink-muted)]">Strong loss or reserves</span>
             </div>
-            <div className="text-[28px] font-semibold text-[var(--status-danger)] leading-tight mt-1">
+            <div className="text-[22px] font-semibold text-[var(--status-danger)] leading-tight mt-0.5">
               {stats.urgent}
-              <span className="text-[14px] font-normal text-[var(--ink-muted)] ml-1.5">
+              <span className="text-[13px] font-normal text-[var(--ink-muted)] ml-1.5">
                 alerts
               </span>
-            </div>
-            <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-              Strong loss signals or inside reserves
             </div>
           </button>
 
           <Link
-            href="/history"
-            className="text-left rounded-xl p-4 border bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)] transition-colors block"
+            href={wsHref("/history")}
+            className="text-left rounded-xl px-3.5 py-2.5 border bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)] transition-colors block"
           >
-            <div className="text-[13px] font-medium text-[var(--ink-secondary)]">
-              Reviewed so far
-            </div>
-            <div className="text-[28px] font-semibold text-[var(--brand-forest)] leading-tight mt-1">
-              {stats.reviewed}
-              <span className="text-[14px] font-normal text-[var(--ink-muted)] ml-1.5">
-                saved
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="text-[12.5px] font-medium text-[var(--ink-secondary)]">
+                Reviewed so far
+              </span>
+              <span className="text-[12px] text-[var(--ink-muted)]">
+                {stats.escalated} flagged · {stats.hold} hold · {stats.dismissed} dismissed
               </span>
             </div>
-            <div className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-              {stats.escalated} flagged · {stats.hold} waiting · {stats.dismissed} dismissed
+            <div className="text-[22px] font-semibold text-[var(--brand-forest)] leading-tight mt-0.5">
+              {stats.reviewed}
+              <span className="text-[13px] font-normal text-[var(--ink-muted)] ml-1.5">
+                saved
+              </span>
             </div>
           </Link>
         </div>
 
         {/* Progressive disclosure for secondary statistics & priority explanation */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[13.5px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
           <button
             type="button"
             onClick={() => setShowBreakdown((v) => !v)}
             aria-expanded={showBreakdown}
-            className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-forest)] hover:underline"
+            className="inline-flex items-center gap-1.5 font-medium text-[var(--brand-forest)] hover:underline py-0.5"
           >
             {showBreakdown ? (
               <ChevronUp className="w-4 h-4" />
@@ -367,10 +394,10 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
             <button
               type="button"
               onClick={() => setShowWelcome(true)}
-              className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              className="inline-flex items-center gap-1.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] py-0.5"
             >
               <HelpCircle className="w-4 h-4" />
-              <span>Show quick guide</span>
+              <span>Show welcome introduction</span>
             </button>
           )}
         </div>
@@ -420,53 +447,21 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
         )}
       </section>
 
-      {/* Optional Dismissible First-Time Guide */}
-      {showWelcome && (
-        <section
-          aria-label="Quick start guide"
-          className="bg-[var(--bg-sage)] border border-[#c7dfd2] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
-            <div className="space-y-0.5">
-              <div className="text-[13px] font-semibold text-[var(--brand-forest)]">
-                1. Open an alert
-              </div>
-              <p className="text-[13.5px] text-[var(--ink-secondary)]">
-                Start with urgent alerts at the top, or click any dot on the Madre de Dios map.
-              </p>
-            </div>
-            <div className="space-y-0.5">
-              <div className="text-[13px] font-semibold text-[var(--brand-forest)]">
-                2. Compare before &amp; after
-              </div>
-              <p className="text-[13.5px] text-[var(--ink-secondary)]">
-                Slide between dated satellite images and check whether nearby forests changed the
-                same way.
-              </p>
-            </div>
-            <div className="space-y-0.5">
-              <div className="text-[13px] font-semibold text-[var(--brand-forest)]">
-                3. Record your decision
-              </div>
-              <p className="text-[13.5px] text-[var(--ink-secondary)]">
-                Flag for investigation, wait for clearer images, or dismiss with a checkable reason.
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={dismissWelcome}
-            className="self-start sm:self-center p-1.5 rounded-lg text-[var(--ink-secondary)] hover:bg-white/70"
-            aria-label="Dismiss quick start guide"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </section>
-      )}
+      {/* Optional Non-Blocking First-Time Introduction */}
+      <FirstVisitIntro
+        open={showWelcome}
+        variant="inline"
+        onStartGuided={() => {
+          dismissWelcome();
+          startTour();
+        }}
+        onExploreAlerts={dismissWelcome}
+        onSkip={dismissWelcome}
+      />
 
       {/* Search, Filters & Mobile View Switch */}
-      <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-4 space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center gap-3">
+      <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-3.5 space-y-2.5">
+        <div className="flex flex-col md:flex-row md:items-center gap-2.5">
           <div className="relative flex-1">
             <Search
               className="w-4 h-4 text-[var(--ink-muted)] absolute left-3.5 top-1/2 -translate-y-1/2"
@@ -474,15 +469,16 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
             />
             <input
               type="search"
+              data-shortcut-search="true"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by reserve, location, or alert ID (e.g. Tambopata or MDD-1245)..."
+              placeholder="Search by reserve, location, or alert ID (press / to focus)..."
               aria-label="Search alerts"
-              className="w-full pl-10 pr-4 py-2.5 text-[14.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl focus:bg-white focus:border-[var(--brand-forest)] focus:outline-none"
+              className="w-full pl-10 pr-4 py-2 text-[14px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl focus:bg-white focus:border-[var(--brand-forest)] focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 max-w-full">
             <div className="inline-flex items-center gap-1.5 text-[13px] text-[var(--ink-muted)] mr-1">
               <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">Filter:</span>
@@ -492,7 +488,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by review status"
-              className="text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2.5 text-[var(--ink-primary)]"
+              className="w-full sm:w-auto text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2 text-[var(--ink-primary)] max-w-full"
             >
               <option value="all">All review statuses</option>
               <option value="reopened">Reopened by Watchdog ({stats.reopened})</option>
@@ -506,7 +502,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
               value={readingFilter}
               onChange={(e) => setReadingFilter(e.target.value)}
               aria-label="Filter by what the evidence suggests"
-              className="text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2.5 text-[var(--ink-primary)]"
+              className="w-full sm:w-auto text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2 text-[var(--ink-primary)] max-w-full"
             >
               <option value="all">All evidence types</option>
               <option value="loss_supported">Likely forest loss</option>
@@ -520,7 +516,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort alerts"
-              className="text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2.5 text-[var(--ink-primary)]"
+              className="w-full sm:w-auto text-[13.5px] bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2 text-[var(--ink-primary)] max-w-full"
             >
               <option value="priority">Sort: Most urgent first</option>
               <option value="lost_ha">Sort: Largest forest loss</option>
@@ -624,6 +620,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Alert Cards List */}
         <section
+          data-tour="alert-queue"
           aria-label="Prioritized forest alerts"
           className={`lg:col-span-7 space-y-3 ${mobileView === "map" ? "hidden lg:block" : "block"}`}
         >
@@ -702,7 +699,7 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
                         </div>
 
                         <Link
-                          href={`/cases/${c.id}`}
+                          href={wsHref(`/cases/${c.id}`)}
                           onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13.5px] font-semibold bg-[var(--bg-sage)] text-[var(--brand-forest)] hover:bg-[var(--brand-forest)] hover:text-white transition-colors shrink-0"
                         >
@@ -842,12 +839,14 @@ export function QueueClient({ initialManifest }: QueueClientProps) {
             </span>
           </div>
           <div className="h-[520px] lg:h-[calc(100vh-140px)] max-h-[760px]">
-            <OverviewMap
-              cases={filtered}
-              selectedId={selectedId}
-              onSelect={(id) => setSelectedId(id)}
-              onOpenCase={(id) => router.push(`/cases/${id}`)}
-            />
+            {(isDesktop || mobileView === "map") && (
+              <OverviewMap
+                cases={filtered}
+                selectedId={selectedId}
+                onSelect={(id) => setSelectedId(id)}
+                onOpenCase={(id) => router.push(wsHref(`/cases/${id}`))}
+              />
+            )}
           </div>
         </aside>
       </div>

@@ -185,9 +185,9 @@ export function formatPlaceName(protectedAreas: string[], waterM: number | null 
     return first;
   }
   if (riverStatus === "not_forest_before" || (waterM !== null && waterM !== undefined && waterM < 80)) {
-    return "Riverside area, Madre de Dios";
+    return "riverside Madre de Dios";
   }
-  return "Forest area, Madre de Dios";
+  return "Madre de Dios";
 }
 
 /** Dynamically builds a plain-English headline for any alert based strictly on its actual evidence. */

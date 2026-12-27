@@ -8,24 +8,29 @@ import {
 } from "@/lib/db";
 import { AUDIT_CHAIN_VERSION, verifyEventChain } from "@/lib/audit-chain";
 import { WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
     return NextResponse.json({ error: `Case ${id} not found.` }, { status: 404 });
   }
 
-  const events = listEventsForCase(id);
-  const annotations = listAnnotationsForCase(id);
-  const workflow = getCaseState(id);
+  const events = listEventsForCase(id, workspace);
+  const annotations = listAnnotationsForCase(id, workspace);
+  const workflow = getCaseState(id, workspace);
   const verification = verifyEventChain(events, { expectedCaseId: id });
-  const legacyMigration = getLegacyMigrationInfo();
+  const legacyMigration = getLegacyMigrationInfo(workspace);
 
   const watchdogEvents = events.filter(
     (e) =>
@@ -37,6 +42,8 @@ export async function GET(
 
   const payload = {
     schema: "twincheck.case_report/2",
+    workspace,
+    demonstration_workspace: workspace === "demo",
     exported_at: new Date().toISOString(),
     audit_integrity: {
       storage_mode: "append_only_sqlite_sha256_chain",
@@ -112,11 +119,16 @@ export async function GET(
     })),
   };
 
+  const filename =
+    workspace === "demo"
+      ? `TwinCheck_DEMO_${id}_report.json`
+      : `TwinCheck_${id}_report.json`;
+
   return new NextResponse(JSON.stringify(payload, null, 2), {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="TwinCheck_${id}_report.json"`,
+      "Content-Disposition": `attachment; filename="${filename}"`,
     },
   });
 }

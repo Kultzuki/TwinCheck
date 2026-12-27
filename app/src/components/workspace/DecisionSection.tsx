@@ -24,12 +24,15 @@ import {
   checkDecisionDiscrepancy,
   formatHumanDate,
 } from "@/lib/plain-language";
+import { withWorkspaceQuery, type WorkspaceMode } from "@/lib/workspace";
 
 interface DecisionSectionProps {
+  workspace?: WorkspaceMode;
   caseData: CaseDetail;
   activeStep: TimelineStep;
   annotations: ReviewAnnotation[];
   nextPendingCase: CaseSummary | null;
+  onDraftDirtyChange?: (dirty: boolean) => void;
   onSubmit: (payload: {
     action: DecisionAction;
     reason_code: string;
@@ -88,16 +91,20 @@ const DECISION_OPTIONS: Array<{
 ];
 
 export function DecisionSection({
+  workspace = "normal",
   caseData,
   activeStep,
   annotations,
   nextPendingCase,
+  onDraftDirtyChange,
   onSubmit,
 }: DecisionSectionProps) {
   const [selectedAction, setSelectedAction] = useState<DecisionAction | null>(null);
   const [reasonCode, setReasonCode] = useState("");
   const [note, setNote] = useState("");
-  const [reviewerId, setReviewerId] = useState("Reviewer-1");
+  const [reviewerId, setReviewerId] = useState(
+    workspace === "demo" ? "Demo Reviewer (Simulated)" : "Reviewer-1"
+  );
   const [expectedOutcome, setExpectedOutcome] = useState("");
   const [nextReviewDate, setNextReviewDate] = useState("");
   const [selectedRefs, setSelectedRefs] = useState<string[]>([]);
@@ -125,13 +132,21 @@ export function DecisionSection({
   );
 
   useEffect(() => {
+    if (workspace === "demo") {
+      setReviewerId("Demo Reviewer (Simulated)");
+      return;
+    }
     try {
       const saved = window.localStorage.getItem("twincheck_reviewer_id");
       if (saved) setReviewerId(saved);
     } catch {
       // ignore
     }
-  }, []);
+  }, [workspace]);
+
+  useEffect(() => {
+    onDraftDirtyChange?.(Boolean(selectedAction && note.trim().length > 0));
+  }, [selectedAction, note, onDraftDirtyChange]);
 
   const chooseAction = (action: DecisionAction) => {
     setSelectedAction(action);
@@ -184,10 +199,12 @@ export function DecisionSection({
 
     setSubmitting(true);
     try {
-      try {
-        window.localStorage.setItem("twincheck_reviewer_id", reviewerId.trim() || "Reviewer-1");
-      } catch {
-        // ignore
+      if (workspace !== "demo") {
+        try {
+          window.localStorage.setItem("twincheck_reviewer_id", reviewerId.trim() || "Reviewer-1");
+        } catch {
+          // ignore
+        }
       }
       const ev = await onSubmit({
         action: selectedAction,
@@ -213,6 +230,7 @@ export function DecisionSection({
   return (
     <section
       id="decision-section"
+      data-tour="decision-section"
       aria-labelledby="decision-heading"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24"
     >
@@ -258,7 +276,7 @@ export function DecisionSection({
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {nextPendingCase && nextPendingCase.id !== caseData.id && (
               <Link
-                href={`/cases/${nextPendingCase.id}`}
+                href={withWorkspaceQuery(`/cases/${nextPendingCase.id}`, workspace)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[14px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white transition-colors"
               >
                 <span>Review next alert ({nextPendingCase.id})</span>
@@ -266,7 +284,7 @@ export function DecisionSection({
               </Link>
             )}
             <Link
-              href="/"
+              href={withWorkspaceQuery("/", workspace)}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-medium bg-white border border-[var(--border-soft)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
             >
               Return to all alerts

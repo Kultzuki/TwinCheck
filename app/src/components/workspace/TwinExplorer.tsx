@@ -12,9 +12,19 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ChevronDown, ChevronUp, HelpCircle, MapPin, Trees } from "lucide-react";
-import type { CaseDetail, TimelineStep } from "@/lib/types";
+import { ChevronDown, ChevronUp, HelpCircle, MapPin, Table2, Trees } from "lucide-react";
+import type { CaseDetail, TimelineStep, TwinItem } from "@/lib/types";
 import { buildCaseNarrative, formatHumanDate } from "@/lib/plain-language";
+
+function computeTwinChangeAsOf(twin: TwinItem, asOfDate: string): number | null {
+  const validDates = Object.keys(twin.series)
+    .filter((d) => d <= asOfDate && twin.series[d] !== null && twin.series[d] !== undefined)
+    .sort();
+  if (validDates.length === 0) return null;
+  const latestVal = twin.series[validDates[validDates.length - 1]!];
+  if (latestVal === null || latestVal === undefined) return null;
+  return Number((latestVal - twin.ndvi).toFixed(3));
+}
 
 interface TwinExplorerProps {
   caseData: CaseDetail;
@@ -36,10 +46,13 @@ export function TwinExplorer({
   scientificMode = false,
 }: TwinExplorerProps) {
   const [showNdviExplainer, setShowNdviExplainer] = useState(scientificMode);
+  const [showChartTable, setShowChartTable] = useState(false);
   const [showAllTwins, setShowAllTwins] = useState(false);
+  const [failedCrops, setFailedCrops] = useState<Record<string, boolean>>({});
 
   const twins = caseData.twins;
   const selectedTwin = twins.find((t) => t.id === selectedTwinId) ?? twins[0] ?? null;
+  const isPostCropAvailable = activeStep.as_of >= caseData.bounds.wide_post_date;
   const { comparisonTakeaway } = useMemo(
     () => buildCaseNarrative(caseData, activeStep),
     [caseData, activeStep]
@@ -63,6 +76,7 @@ export function TwinExplorer({
 
   return (
     <section
+      data-tour="nearby-forests"
       aria-labelledby="nearby-forests-heading"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5"
     >
@@ -218,29 +232,74 @@ export function TwinExplorer({
                 </ResponsiveContainer>
               </div>
 
-              {/* Plain-English NDVI Explanation Disclosure */}
-              <div className="pt-1 border-t border-[var(--border-soft)]">
-                <button
-                  type="button"
-                  onClick={() => setShowNdviExplainer((v) => !v)}
-                  aria-expanded={showNdviExplainer}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--brand-forest)] hover:underline"
-                >
-                  {showNdviExplainer ? (
-                    <ChevronUp className="w-4 h-4" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4" />
-                  )}
-                  <span>How is forest greenness measured? (About NDVI)</span>
-                </button>
+              {/* Plain-English NDVI Explanation & Accessible Data Table Disclosures */}
+              <div className="pt-2 border-t border-[var(--border-soft)] space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowNdviExplainer((v) => !v)}
+                    aria-expanded={showNdviExplainer}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--brand-forest)] hover:underline py-1"
+                  >
+                    {showNdviExplainer ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                    <span>How is forest greenness measured? (About NDVI)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowChartTable((v) => !v)}
+                    aria-expanded={showChartTable}
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] py-1"
+                  >
+                    <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{showChartTable ? "Hide data table" : "View data as table"}</span>
+                  </button>
+                </div>
+
                 {showNdviExplainer && (
-                  <p className="text-[13px] text-[var(--ink-secondary)] mt-2 leading-relaxed">
+                  <p className="text-[13px] text-[var(--ink-secondary)] leading-relaxed">
                     Satellite images measure how green vegetation is using a standard index called{" "}
                     <strong>NDVI</strong> (ranging from 0 for bare soil or water to about 0.85–0.90
                     for dense rainforest canopy). A sudden drop in only the marked area may
                     indicate that trees have been removed, whereas a shared dip across both lines
                     usually points to seasonal weather.
                   </p>
+                )}
+
+                {showChartTable && (
+                  <div className="overflow-x-auto bg-white border border-[var(--border-soft)] rounded-lg p-2.5">
+                    <table className="w-full text-[12.5px] border-collapse font-mono-tabular">
+                      <caption className="sr-only">
+                        Dated vegetation greenness (NDVI) for alert {caseData.id} compared with similar nearby forests through {formatHumanDate(activeStep.as_of)}
+                      </caption>
+                      <thead>
+                        <tr className="border-b border-[var(--border-strong)] text-left text-[var(--ink-muted)] font-sans">
+                          <th className="py-1.5 pr-3">Date</th>
+                          <th className="py-1.5 px-2 text-right">This alert area</th>
+                          <th className="py-1.5 pl-2 text-right">Nearby forests (median)</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-soft)]">
+                        {chartData.map((row) => (
+                          <tr key={row.fullDate}>
+                            <td className="py-1.5 pr-3 font-sans text-[var(--ink-primary)]">
+                              {row.fullDate}
+                            </td>
+                            <td className="py-1.5 px-2 text-right">
+                              {row.alert !== null ? row.alert.toFixed(2) : "—"}
+                            </td>
+                            <td className="py-1.5 pl-2 text-right">
+                              {row.twins !== null ? row.twins.toFixed(2) : "—"}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
             </div>
@@ -271,29 +330,61 @@ export function TwinExplorer({
                   </button>
                 </div>
 
-                {/* Before / After Image Pairs */}
+                {/* Before / After Image Pairs (strictly guarded against historical-replay leakage) */}
                 <div className="grid grid-cols-2 gap-3 text-[12px]">
                   <div className="space-y-1.5">
                     <div className="font-semibold text-[var(--ink-primary)]">This alert area</div>
                     <div className="grid grid-cols-2 gap-1.5">
                       <figure>
-                        <img
-                          src={caseData.alert_crops.pre}
-                          alt="Alert area before the alert"
-                          className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
-                        />
+                        {failedCrops[caseData.alert_crops.pre] ? (
+                          <div className="w-full aspect-square rounded-lg border border-[var(--border-soft)] bg-[#101c18] text-slate-300 text-[10.5px] p-2 flex items-center justify-center text-center">
+                            Image unavailable
+                          </div>
+                        ) : (
+                          <img
+                            src={caseData.alert_crops.pre}
+                            alt="Alert area before the alert"
+                            loading="lazy"
+                            onError={() =>
+                              setFailedCrops((prev) => ({
+                                ...prev,
+                                [caseData.alert_crops!.pre]: true,
+                              }))
+                            }
+                            className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
+                          />
+                        )}
                         <figcaption className="text-[11px] text-[var(--ink-muted)] text-center mt-1">
                           Before
                         </figcaption>
                       </figure>
                       <figure>
-                        <img
-                          src={caseData.alert_crops.post}
-                          alt="Alert area after the alert"
-                          className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
-                        />
+                        {!isPostCropAvailable ? (
+                          <div className="w-full aspect-square rounded-lg border border-dashed border-[var(--border-strong)] bg-white text-[var(--ink-muted)] text-[10.5px] p-2 flex items-center justify-center text-center leading-snug">
+                            Not yet captured on {formatHumanDate(activeStep.as_of, "short")}
+                          </div>
+                        ) : failedCrops[caseData.alert_crops.post] ? (
+                          <div className="w-full aspect-square rounded-lg border border-[var(--border-soft)] bg-[#101c18] text-slate-300 text-[10.5px] p-2 flex items-center justify-center text-center">
+                            Image unavailable
+                          </div>
+                        ) : (
+                          <img
+                            src={caseData.alert_crops.post}
+                            alt="Alert area after the alert"
+                            loading="lazy"
+                            onError={() =>
+                              setFailedCrops((prev) => ({
+                                ...prev,
+                                [caseData.alert_crops!.post]: true,
+                              }))
+                            }
+                            className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
+                          />
+                        )}
                         <figcaption className="text-[11px] text-[var(--ink-muted)] text-center mt-1">
-                          {formatHumanDate(caseData.bounds.wide_post_date, "short")}
+                          {isPostCropAvailable
+                            ? formatHumanDate(caseData.bounds.wide_post_date, "short")
+                            : "Future view hidden"}
                         </figcaption>
                       </figure>
                     </div>
@@ -305,23 +396,55 @@ export function TwinExplorer({
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
                       <figure>
-                        <img
-                          src={selectedTwin.pre_image}
-                          alt={`Comparison forest ${selectedTwin.index} before`}
-                          className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
-                        />
+                        {failedCrops[selectedTwin.pre_image] ? (
+                          <div className="w-full aspect-square rounded-lg border border-[var(--border-soft)] bg-[#101c18] text-slate-300 text-[10.5px] p-2 flex items-center justify-center text-center">
+                            Image unavailable
+                          </div>
+                        ) : (
+                          <img
+                            src={selectedTwin.pre_image}
+                            alt={`Comparison forest ${selectedTwin.index} before`}
+                            loading="lazy"
+                            onError={() =>
+                              setFailedCrops((prev) => ({
+                                ...prev,
+                                [selectedTwin.pre_image]: true,
+                              }))
+                            }
+                            className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
+                          />
+                        )}
                         <figcaption className="text-[11px] text-[var(--ink-muted)] text-center mt-1">
                           Before
                         </figcaption>
                       </figure>
                       <figure>
-                        <img
-                          src={selectedTwin.post_image}
-                          alt={`Comparison forest ${selectedTwin.index} after`}
-                          className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
-                        />
+                        {!isPostCropAvailable ? (
+                          <div className="w-full aspect-square rounded-lg border border-dashed border-[var(--border-strong)] bg-white text-[var(--ink-muted)] text-[10.5px] p-2 flex items-center justify-center text-center leading-snug">
+                            Not yet captured on {formatHumanDate(activeStep.as_of, "short")}
+                          </div>
+                        ) : failedCrops[selectedTwin.post_image] ? (
+                          <div className="w-full aspect-square rounded-lg border border-[var(--border-soft)] bg-[#101c18] text-slate-300 text-[10.5px] p-2 flex items-center justify-center text-center">
+                            Image unavailable
+                          </div>
+                        ) : (
+                          <img
+                            src={selectedTwin.post_image}
+                            alt={`Comparison forest ${selectedTwin.index} after`}
+                            loading="lazy"
+                            onError={() =>
+                              setFailedCrops((prev) => ({
+                                ...prev,
+                                [selectedTwin.post_image]: true,
+                              }))
+                            }
+                            className="w-full aspect-square object-cover rounded-lg border border-[var(--border-soft)]"
+                          />
+                        )}
                         <figcaption className="text-[11px] text-[var(--ink-muted)] text-center mt-1">
-                          {formatHumanDate(caseData.bounds.wide_post_date, "short")}
+                          {isPostCropAvailable
+                            ? formatHumanDate(caseData.bounds.wide_post_date, "short")
+                            : "Future view hidden"}
                         </figcaption>
                       </figure>
                     </div>
@@ -414,37 +537,40 @@ export function TwinExplorer({
                     </td>
                     <td className="py-2 pl-2 text-right font-sans">—</td>
                   </tr>
-                  {twins.map((t) => (
-                    <tr
-                      key={t.id}
-                      className={selectedTwin?.id === t.id ? "bg-[var(--bg-sage)]" : ""}
-                    >
-                      <td className="py-2 pr-3 font-sans font-medium">
-                        Comparison #{t.index} ({t.id})
-                      </td>
-                      <td className="py-2 px-2 font-sans">
-                        {(t.distance_m / 1000).toFixed(2)} km {t.direction}
-                      </td>
-                      <td className="py-2 px-2 text-right">{t.elev.toFixed(0)} m</td>
-                      <td className="py-2 px-2 text-right">{t.slope.toFixed(1)}°</td>
-                      <td className="py-2 px-2 text-right">{t.ndvi.toFixed(3)}</td>
-                      <td className="py-2 px-2 text-right">{t.season.toFixed(3)}</td>
-                      <td className="py-2 px-2 text-right">
-                        {t.latest_change !== null
-                          ? `${t.latest_change >= 0 ? "+" : ""}${t.latest_change.toFixed(3)}`
-                          : "—"}
-                      </td>
-                      <td className="py-2 pl-2 text-right font-sans">
-                        <button
-                          type="button"
-                          onClick={() => onLocateTwin(t.lon, t.lat, t.id)}
-                          className="text-[var(--brand-forest)] font-semibold hover:underline"
-                        >
-                          Locate
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {twins.map((t) => {
+                    const changeVal = computeTwinChangeAsOf(t, activeStep.as_of);
+                    return (
+                      <tr
+                        key={t.id}
+                        className={selectedTwin?.id === t.id ? "bg-[var(--bg-sage)]" : ""}
+                      >
+                        <td className="py-2 pr-3 font-sans font-medium">
+                          Comparison #{t.index} ({t.id})
+                        </td>
+                        <td className="py-2 px-2 font-sans">
+                          {(t.distance_m / 1000).toFixed(2)} km {t.direction}
+                        </td>
+                        <td className="py-2 px-2 text-right">{t.elev.toFixed(0)} m</td>
+                        <td className="py-2 px-2 text-right">{t.slope.toFixed(1)}°</td>
+                        <td className="py-2 px-2 text-right">{t.ndvi.toFixed(3)}</td>
+                        <td className="py-2 px-2 text-right">{t.season.toFixed(3)}</td>
+                        <td className="py-2 px-2 text-right">
+                          {changeVal !== null
+                            ? `${changeVal >= 0 ? "+" : ""}${changeVal.toFixed(3)}`
+                            : "—"}
+                        </td>
+                        <td className="py-2 pl-2 text-right font-sans">
+                          <button
+                            type="button"
+                            onClick={() => onLocateTwin(t.lon, t.lat, t.id)}
+                            className="text-[var(--brand-forest)] font-semibold hover:underline"
+                          >
+                            Locate
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

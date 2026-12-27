@@ -20,27 +20,38 @@ import {
   GENESIS_PREV_HASH,
 } from "./audit-chain";
 import { evaluateWatchdog } from "./watchdog";
+import type { WorkspaceMode } from "./workspace";
 
 const DB_DIR = path.join(process.cwd(), "data");
 
-let cachedDb: DatabaseSync | null = null;
-let cachedDbPath: string | null = null;
+const cachedDbs = new Map<WorkspaceMode, { db: DatabaseSync; dbPath: string }>();
 
-function resolveDbPath(): string {
-  return process.env.TWINCHECK_DB_PATH || path.join(DB_DIR, "twincheck.db");
+export function resolveDbPath(workspace: WorkspaceMode = "normal"): string {
+  const normalPath = path.resolve(
+    process.env.TWINCHECK_DB_PATH || path.join(DB_DIR, "twincheck.db")
+  );
+  if (workspace === "normal") return normalPath;
+
+  const rawDemoPath = path.resolve(
+    process.env.TWINCHECK_DEMO_DB_PATH || path.join(DB_DIR, "twincheck.demo.db")
+  );
+  // Hard isolation guarantee: demonstration database can NEVER point to the normal database file
+  if (rawDemoPath === normalPath) {
+    return `${normalPath}.demo.db`;
+  }
+  return rawDemoPath;
 }
 
-/** Allows isolated automated tests to close and swap the SQLite database safely. */
+/** Allows isolated automated tests to close and swap the SQLite databases safely. */
 export function resetDbCacheForTests(): void {
-  if (cachedDb) {
+  for (const entry of cachedDbs.values()) {
     try {
-      cachedDb.close();
+      entry.db.close();
     } catch {
       // ignore close errors
     }
   }
-  cachedDb = null;
-  cachedDbPath = null;
+  cachedDbs.clear();
 }
 
 function initSchema(db: DatabaseSync) {
@@ -196,11 +207,11 @@ export function migrateLegacyUnhashedEvents(db: DatabaseSync): { migratedCount: 
   return { migratedCount };
 }
 
-export function getLegacyMigrationInfo(): {
+export function getLegacyMigrationInfo(workspace: WorkspaceMode = "normal"): {
   migrated_at: string | null;
   migrated_count: number;
 } {
-  const db = getDb();
+  const db = getDb(workspace);
   const atRow = db
     .prepare("SELECT value FROM schema_meta WHERE key = 'legacy_chain_migrated_at'")
     .get() as { value: string } | undefined;
@@ -213,12 +224,13 @@ export function getLegacyMigrationInfo(): {
   };
 }
 
-export function getDb(): DatabaseSync {
-  const dbPath = resolveDbPath();
-  if (cachedDb && cachedDbPath === dbPath) return cachedDb;
-  if (cachedDb) {
+export function getDb(workspace: WorkspaceMode = "normal"): DatabaseSync {
+  const dbPath = resolveDbPath(workspace);
+  const existing = cachedDbs.get(workspace);
+  if (existing && existing.dbPath === dbPath) return existing.db;
+  if (existing) {
     try {
-      cachedDb.close();
+      existing.db.close();
     } catch {
       // ignore
     }
@@ -226,8 +238,7 @@ export function getDb(): DatabaseSync {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   initSchema(db);
-  cachedDb = db;
-  cachedDbPath = dbPath;
+  cachedDbs.set(workspace, { db, dbPath });
   return db;
 }
 
@@ -365,32 +376,38 @@ function insertChainedEventInTx(db: DatabaseSync, input: AppendEventInput): Revi
   return rowToEvent(row);
 }
 
-export function listEventsForCase(caseId: string): ReviewEvent[] {
-  const db = getDb();
+export function listEventsForCase(
+  caseId: string,
+  workspace: WorkspaceMode = "normal"
+): ReviewEvent[] {
+  const db = getDb(workspace);
   const rows = db
     .prepare("SELECT * FROM review_events WHERE case_id = ? ORDER BY id ASC")
     .all(caseId) as Record<string, unknown>[];
   return rows.map(rowToEvent);
 }
 
-export function listAllEvents(): ReviewEvent[] {
-  const db = getDb();
+export function listAllEvents(workspace: WorkspaceMode = "normal"): ReviewEvent[] {
+  const db = getDb(workspace);
   const rows = db
     .prepare("SELECT * FROM review_events ORDER BY id DESC")
     .all() as Record<string, unknown>[];
   return rows.map(rowToEvent);
 }
 
-export function listAnnotationsForCase(caseId: string): ReviewAnnotation[] {
-  const db = getDb();
+export function listAnnotationsForCase(
+  caseId: string,
+  workspace: WorkspaceMode = "normal"
+): ReviewAnnotation[] {
+  const db = getDb(workspace);
   const rows = db
     .prepare("SELECT * FROM annotations WHERE case_id = ? ORDER BY created_at ASC")
     .all(caseId) as Record<string, unknown>[];
   return rows.map(rowToAnnotation);
 }
 
-export function listAllAnnotations(): ReviewAnnotation[] {
-  const db = getDb();
+export function listAllAnnotations(workspace: WorkspaceMode = "normal"): ReviewAnnotation[] {
+  const db = getDb(workspace);
   const rows = db
     .prepare("SELECT * FROM annotations WHERE archived = 0 ORDER BY created_at DESC")
     .all() as Record<string, unknown>[];
@@ -467,8 +484,10 @@ export function projectCaseState(
   return state;
 }
 
-export function getAllCaseStates(): Record<string, CaseWorkflowState> {
-  const db = getDb();
+export function getAllCaseStates(
+  workspace: WorkspaceMode = "normal"
+): Record<string, CaseWorkflowState> {
+  const db = getDb(workspace);
   const rows = db
     .prepare("SELECT * FROM review_events ORDER BY id ASC")
     .all() as Record<string, unknown>[];
@@ -499,27 +518,33 @@ export function getAllCaseStates(): Record<string, CaseWorkflowState> {
   return states;
 }
 
-export function getCaseState(caseId: string): CaseWorkflowState {
-  const events = listEventsForCase(caseId);
-  const anns = listAnnotationsForCase(caseId).filter((a) => !a.archived);
+export function getCaseState(
+  caseId: string,
+  workspace: WorkspaceMode = "normal"
+): CaseWorkflowState {
+  const events = listEventsForCase(caseId, workspace);
+  const anns = listAnnotationsForCase(caseId, workspace).filter((a) => !a.archived);
   return projectCaseState(caseId, events, anns.length);
 }
 
-export function recordDecision(input: {
-  case_id: string;
-  action: DecisionAction;
-  reason_code: string;
-  reason_label: string;
-  note: string;
-  reviewer_id: string;
-  evidence_as_of: string;
-  evidence_refs: string[];
-  annotation_ids: string[];
-  expected_outcome: string | null;
-  watchdog_rule: WatchdogRule | null;
-  next_review_date: string | null;
-}): ReviewEvent {
-  const db = getDb();
+export function recordDecision(
+  input: {
+    case_id: string;
+    action: DecisionAction;
+    reason_code: string;
+    reason_label: string;
+    note: string;
+    reviewer_id: string;
+    evidence_as_of: string;
+    evidence_refs: string[];
+    annotation_ids: string[];
+    expected_outcome: string | null;
+    watchdog_rule: WatchdogRule | null;
+    next_review_date: string | null;
+  },
+  workspace: WorkspaceMode = "normal"
+): ReviewEvent {
+  const db = getDb(workspace);
   const eventType =
     input.action === "escalate"
       ? "decision_escalate"
@@ -553,18 +578,21 @@ export function recordDecision(input: {
   }
 }
 
-export function createAnnotation(input: {
-  case_id: string;
-  image_date: string;
-  evidence_as_of: string;
-  geometry_type: "Polygon" | "Point";
-  geometry: GeoJSONGeometry;
-  category: AnnotationCategory;
-  label: string;
-  note: string;
-  reviewer_id: string;
-}): { annotation: ReviewAnnotation; event: ReviewEvent } {
-  const db = getDb();
+export function createAnnotation(
+  input: {
+    case_id: string;
+    image_date: string;
+    evidence_as_of: string;
+    geometry_type: "Polygon" | "Point";
+    geometry: GeoJSONGeometry;
+    category: AnnotationCategory;
+    label: string;
+    note: string;
+    reviewer_id: string;
+  },
+  workspace: WorkspaceMode = "normal"
+): { annotation: ReviewAnnotation; event: ReviewEvent } {
+  const db = getDb(workspace);
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
 
@@ -655,12 +683,15 @@ export interface WatchdogCheckResult {
  * Runs inside BEGIN IMMEDIATE so concurrent identical requests cannot create
  * duplicate reopening events or fork the SHA-256 audit chain.
  */
-export function runAndRecordWatchdogCheck(input: {
-  caseData: CaseDetail;
-  evaluationAsOf: string;
-  triggeredBy?: string;
-}): WatchdogCheckResult {
-  const db = getDb();
+export function runAndRecordWatchdogCheck(
+  input: {
+    caseData: CaseDetail;
+    evaluationAsOf: string;
+    triggeredBy?: string;
+  },
+  workspace: WorkspaceMode = "normal"
+): WatchdogCheckResult {
+  const db = getDb(workspace);
   const caseId = input.caseData.id;
 
   db.exec("BEGIN IMMEDIATE");
@@ -809,6 +840,81 @@ export function runAndRecordWatchdogCheck(input: {
     db.exec("ROLLBACK");
     throw err;
   }
+}
+
+export interface DemoWorkspaceStats {
+  workspace: "demo";
+  event_count: number;
+  decision_count: number;
+  annotation_count: number;
+  cases_touched: number;
+  last_reset_at: string | null;
+}
+
+export function getDemoWorkspaceStats(): DemoWorkspaceStats {
+  const db = getDb("demo");
+  const evRow = db.prepare("SELECT COUNT(*) as c FROM review_events").get() as { c: number };
+  const decRow = db
+    .prepare("SELECT COUNT(*) as c FROM review_events WHERE decision_action IS NOT NULL")
+    .get() as { c: number };
+  const annRow = db.prepare("SELECT COUNT(*) as c FROM annotations").get() as { c: number };
+  const caseRow = db
+    .prepare(
+      "SELECT COUNT(DISTINCT case_id) as c FROM (SELECT case_id FROM review_events UNION SELECT case_id FROM annotations)"
+    )
+    .get() as { c: number };
+  const resetRow = db
+    .prepare("SELECT value FROM schema_meta WHERE key = 'demo_last_reset_at'")
+    .get() as { value: string } | undefined;
+
+  return {
+    workspace: "demo",
+    event_count: Number(evRow?.c ?? 0),
+    decision_count: Number(decRow?.c ?? 0),
+    annotation_count: Number(annRow?.c ?? 0),
+    cases_touched: Number(caseRow?.c ?? 0),
+    last_reset_at: resetRow?.value ?? null,
+  };
+}
+
+/**
+ * Safely resets ONLY the isolated demonstration database inside an atomic transaction.
+ * Normal workspace records are strictly untouched. If any step fails, ROLLBACK preserves
+ * existing demonstration records.
+ */
+export function resetDemoWorkspace(): {
+  cleared_events: number;
+  cleared_annotations: number;
+  reset_at: string;
+} {
+  const normalPath = resolveDbPath("normal");
+  const demoPath = resolveDbPath("demo");
+  if (normalPath === demoPath) {
+    throw new Error("Refusing to reset: demonstration database path matches normal database path.");
+  }
+
+  const db = getDb("demo");
+  const before = getDemoWorkspaceStats();
+  const resetAt = new Date().toISOString();
+
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    db.exec("DELETE FROM review_events;");
+    db.exec("DELETE FROM annotations;");
+    db.prepare(
+      "INSERT OR REPLACE INTO schema_meta (key, value) VALUES ('demo_last_reset_at', ?)"
+    ).run(resetAt);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+
+  return {
+    cleared_events: before.event_count,
+    cleared_annotations: before.annotation_count,
+    reset_at: resetAt,
+  };
 }
 
 export const DB_AUDIT_CHAIN_VERSION = AUDIT_CHAIN_VERSION;

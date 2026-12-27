@@ -24,6 +24,7 @@ import {
   HelpCircle,
   Info,
   ShieldCheck,
+  Table2,
 } from "lucide-react";
 
 interface MethodScore {
@@ -261,6 +262,7 @@ export function ValidationClient({
   watchdogEval?: WatchdogEvalData | null;
 }) {
   const [evalSet, setEvalSet] = useState<"blind" | "expanded">("blind");
+  const [showChartTable, setShowChartTable] = useState(false);
   const [showGlossary, setShowGlossary] = useState(false);
   const [showResearchSection, setShowResearchSection] = useState(false);
   const [ledgerFilter, setLedgerFilter] = useState<string>("all");
@@ -465,6 +467,48 @@ export function ValidationClient({
               ). An F1 score of {pct(activeEnd.full.f1)} is not {pct(activeEnd.full.f1)} overall
               accuracy.
             </p>
+            <div className="pt-1 border-t border-[var(--border-soft)]">
+              <button
+                type="button"
+                onClick={() => setShowChartTable((v) => !v)}
+                aria-expanded={showChartTable}
+                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--brand-forest)] hover:underline py-1"
+              >
+                <Table2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{showChartTable ? "Hide chart values table" : "View chart values as table"}</span>
+              </button>
+              {showChartTable && (
+                <div className="mt-2 overflow-x-auto bg-white border border-[var(--border-soft)] rounded-lg p-2.5">
+                  <table className="w-full text-[12.5px] border-collapse font-mono-tabular">
+                    <caption className="sr-only">
+                      Benchmark comparison metrics for Simple greenness, Nearby comparison, and Full TwinCheck
+                    </caption>
+                    <thead>
+                      <tr className="border-b border-[var(--border-strong)] text-left text-[var(--ink-muted)] font-sans">
+                        <th className="py-1.5 pr-3">Metric</th>
+                        <th className="py-1.5 px-2 text-right">Simple greenness</th>
+                        <th className="py-1.5 px-2 text-right">Nearby comparison</th>
+                        <th className="py-1.5 pl-2 text-right">Full TwinCheck</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-soft)]">
+                      {metricChartData.map((row) => (
+                        <tr key={row.metric}>
+                          <td className="py-1.5 pr-3 font-sans text-[var(--ink-primary)]">
+                            {row.metric}
+                          </td>
+                          <td className="py-1.5 px-2 text-right">{row["Simple greenness"]}%</td>
+                          <td className="py-1.5 px-2 text-right">{row["Nearby comparison"]}%</td>
+                          <td className="py-1.5 pl-2 text-right font-semibold text-[var(--brand-forest)]">
+                            {row["Full TwinCheck"]}%
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Speed & Reversals + Key Numbers */}

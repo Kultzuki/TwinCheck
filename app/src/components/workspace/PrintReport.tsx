@@ -16,7 +16,10 @@ import {
   PLAIN_WORKFLOW_STATUS,
 } from "@/lib/plain-language";
 
+import type { WorkspaceMode } from "@/lib/workspace";
+
 interface PrintReportProps {
+  workspace?: WorkspaceMode;
   caseData: CaseDetail;
   activeStep: TimelineStep;
   workflow: CaseWorkflowState;
@@ -27,6 +30,7 @@ interface PrintReportProps {
 }
 
 export function PrintReport({
+  workspace = "normal",
   caseData,
   activeStep,
   workflow,
@@ -50,10 +54,11 @@ export function PrintReport({
         <div>
           <div className="text-[10px] uppercase tracking-widest text-gray-600">
             TwinCheck · Forest Alert Review Report
+            {workspace === "demo" ? " (DEMONSTRATION WORKSPACE — SIMULATED REVIEW)" : ""}
           </div>
-          <h1 className="text-[20px] font-bold mt-0.5">
+          <div className="text-[20px] font-bold mt-0.5">
             {headline} ({caseData.id})
-          </h1>
+          </div>
           <p className="text-[11px] text-gray-700 mt-1">
             Location: {formatPlaceName(caseData.protected, caseData.water_m, activeStep.checks.river.status)} ·{" "}
             Coordinates: {caseData.lat.toFixed(5)}, {caseData.lon.toFixed(5)}

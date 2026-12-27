@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import {
+  AlertTriangle,
+  Columns2,
   Crosshair,
   Eye,
+  Keyboard,
   Layers,
   MapPin,
   Pentagon,
@@ -49,7 +52,23 @@ interface CaseMapProps {
     note: string;
     image_date: string;
   }) => Promise<void>;
+  onSwitchToCompare?: () => void;
+  onDraftDirtyChange?: (dirty: boolean) => void;
   flyTarget: { lon: number; lat: number; zoom?: number; nonce: number } | null;
+}
+
+function twinChangeUpTo(
+  series: Record<string, number | null>,
+  baselineNdvi: number,
+  asOfDate: string
+): number | null {
+  const dates = Object.keys(series)
+    .filter((d) => d <= asOfDate && series[d] !== null && series[d] !== undefined)
+    .sort();
+  if (dates.length === 0) return null;
+  const val = series[dates[dates.length - 1]!];
+  if (val === null || val === undefined) return null;
+  return val - baselineNdvi;
 }
 
 function outlineBbox(geom: GeoJSONGeometry | null): [[number, number], [number, number]] | null {
@@ -88,11 +107,15 @@ export function CaseMap({
   drawTool,
   onDrawToolChange,
   onSaveAnnotation,
+  onSwitchToCompare,
+  onDraftDirtyChange,
   flyTarget,
 }: CaseMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapError, setMapError] = useState<string | null>(null);
+  const [mapRetryNonce, setMapRetryNonce] = useState(0);
 
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [showDrawMenu, setShowDrawMenu] = useState(false);
@@ -142,16 +165,18 @@ export function CaseMap({
     let map: maplibregl.Map | null = null;
 
     async function init() {
-      const basemapMeta = (await fetch("/data/context/mdd_basemap.json").then((r) =>
-        r.json()
-      )) as {
+      setMapError(null);
+      const res = await fetch("/data/context/mdd_basemap.json");
+      if (!res.ok) throw new Error("Regional basemap metadata could not be loaded.");
+      const basemapMeta = (await res.json()) as {
         image: string;
         coordinates: [[number, number], [number, number], [number, number], [number, number]];
       };
       if (cancelled || !containerRef.current) return;
 
       const chipBbox = caseData.bounds.chip_bbox;
-      map = new maplibregl.Map({
+      try {
+        map = new maplibregl.Map({
         container: containerRef.current,
         style: {
           version: 8,
@@ -389,6 +414,13 @@ export function CaseMap({
         }
       });
 
+      map.on("error", () => {
+        // Keep existing map usable if a non-critical tile/overlay fails; only show error if never loaded
+        if (!cancelled && !mapRef.current) {
+          setMapError("Interactive map graphics could not be initialized on this device.");
+        }
+      });
+
       map.on("click", (e) => {
         const tool = drawToolRef.current;
         if (tool === "none") {
@@ -431,9 +463,20 @@ export function CaseMap({
           setRedoStack([]);
         }
       });
+      } catch {
+        if (!cancelled) {
+          setMapError(
+            "WebGL or interactive map rendering is unavailable in this browser session."
+          );
+        }
+      }
     }
 
-    init().catch(console.error);
+    init().catch(() => {
+      if (!cancelled) {
+        setMapError("Could not initialize the interactive satellite map.");
+      }
+    });
 
     return () => {
       cancelled = true;
@@ -446,18 +489,42 @@ export function CaseMap({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [caseData.id]);
+  }, [caseData.id, mapRetryNonce]);
 
+  // Escape cancels active drawing or open popovers
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (showLayerMenu) setShowLayerMenu(false);
+      if (showDrawMenu) setShowDrawMenu(false);
+      if (drawTool !== "none" && !completedGeometry) {
+        onDrawToolChange("none");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showLayerMenu, showDrawMenu, drawTool, completedGeometry, onDrawToolChange]);
+
+  // Report unsaved annotation draft state to parent for navigation-away protection
+  useEffect(() => {
+    onDraftDirtyChange?.(
+      Boolean(completedGeometry || draftPoints.length > 0 || annLabel.trim() || annNote.trim())
+    );
+  }, [completedGeometry, draftPoints.length, annLabel, annNote, onDraftDirtyChange]);
+
+  const prevDrawToolRef = useRef<DrawTool>(drawTool);
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady) return;
-    map.getCanvas().style.cursor = drawTool !== "none" ? "crosshair" : "";
-    if (drawTool === "none") {
+    if (map && mapReady) {
+      map.getCanvas().style.cursor = drawTool !== "none" ? "crosshair" : "";
+    }
+    if (prevDrawToolRef.current !== "none" && drawTool === "none") {
       setDraftPoints([]);
       setRedoStack([]);
       setCompletedGeometry(null);
       setAnnError(null);
     }
+    prevDrawToolRef.current = drawTool;
   }, [drawTool, mapReady]);
 
   useEffect(() => {
@@ -500,22 +567,28 @@ export function CaseMap({
 
     twinsSrc.setData({
       type: "FeatureCollection",
-      features: caseData.twins.map((t) => ({
-        type: "Feature",
-        properties: { id: t.id, selected: t.id === selectedTwinId, color: twinColor(t.latest_change) },
-        geometry: t.geometry as GeoJSON.Geometry,
-      })),
+      features: caseData.twins.map((t) => {
+        const ch = twinChangeUpTo(t.series, t.ndvi, activeStep.as_of);
+        return {
+          type: "Feature",
+          properties: { id: t.id, selected: t.id === selectedTwinId, color: twinColor(ch) },
+          geometry: t.geometry as GeoJSON.Geometry,
+        };
+      }),
     });
 
     linesSrc.setData({
       type: "FeatureCollection",
-      features: caseData.twins.map((t) => ({
-        type: "Feature",
-        properties: { id: t.id, selected: t.id === selectedTwinId, color: twinColor(t.latest_change) },
-        geometry: { type: "LineString", coordinates: [[caseData.lon, caseData.lat], [t.lon, t.lat]] },
-      })),
+      features: caseData.twins.map((t) => {
+        const ch = twinChangeUpTo(t.series, t.ndvi, activeStep.as_of);
+        return {
+          type: "Feature",
+          properties: { id: t.id, selected: t.id === selectedTwinId, color: twinColor(ch) },
+          geometry: { type: "LineString", coordinates: [[caseData.lon, caseData.lat], [t.lon, t.lat]] },
+        };
+      }),
     });
-  }, [caseData.twins, caseData.lon, caseData.lat, selectedTwinId, mapReady]);
+  }, [caseData.twins, caseData.lon, caseData.lat, activeStep.as_of, selectedTwinId, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -699,6 +772,18 @@ export function CaseMap({
     }
   };
 
+  const startKeyboardPointNote = () => {
+    const pt: [number, number] = [
+      Number(caseData.lon.toFixed(6)),
+      Number(caseData.lat.toFixed(6)),
+    ];
+    setShowDrawMenu(false);
+    onDrawToolChange("point");
+    setDraftPoints([pt]);
+    setRedoStack([]);
+    setCompletedGeometry({ type: "Point", coordinates: pt });
+  };
+
   const vis = describeVisibility(activeObs.clear);
 
   return (
@@ -711,6 +796,53 @@ export function CaseMap({
         className="w-full h-full"
         aria-label={`Interactive satellite map for alert ${caseData.id}`}
       />
+
+      {/* Graceful WebGL / Map Initialization Failure Recovery */}
+      {mapError && (
+        <div
+          role="alert"
+          className="absolute inset-0 z-40 bg-[#101c18] text-slate-100 p-6 flex flex-col items-center justify-center text-center space-y-4"
+        >
+          <AlertTriangle className="w-9 h-9 text-amber-300" aria-hidden="true" />
+          <div className="space-y-1 max-w-md">
+            <h3 className="text-[17px] font-semibold text-white">
+              Interactive map could not be displayed
+            </h3>
+            <p className="text-[13.5px] text-slate-300 leading-relaxed">
+              {mapError} You still have full access to dated Before &amp; After satellite imagery,
+              evidence checks, map notes, and review decisions.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {onSwitchToCompare && (
+              <button
+                type="button"
+                onClick={onSwitchToCompare}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1f6349] hover:bg-[#164433] text-white text-[13.5px] font-semibold"
+              >
+                <Columns2 className="w-4 h-4" aria-hidden="true" />
+                <span>Continue with Before &amp; After comparison</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={startKeyboardPointNote}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[13.5px] font-medium border border-white/20"
+            >
+              <Keyboard className="w-4 h-4" aria-hidden="true" />
+              <span>Add observation at alert center</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMapRetryNonce((n) => n + 1)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-[13px] font-medium"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Retry map</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Clean, Uncluttered Map Controls */}
       <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2 z-20 max-w-[calc(100%-70px)]">
@@ -829,6 +961,14 @@ export function CaseMap({
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={startKeyboardPointNote}
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left font-medium bg-[var(--bg-sage)] hover:bg-[#d7ebe1] text-[var(--brand-forest)] border border-[#c6ded1] transition-colors"
+            >
+              <Keyboard className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Place note at alert center (no mouse needed)</span>
+            </button>
           </div>
         </div>
       )}

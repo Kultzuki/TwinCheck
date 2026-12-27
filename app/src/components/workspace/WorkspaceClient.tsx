@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -36,6 +36,11 @@ import {
   formatHumanDate,
   formatPlaceName,
 } from "@/lib/plain-language";
+import {
+  withWorkspaceQuery,
+  WORKSPACE_HEADER,
+  type WorkspaceMode,
+} from "@/lib/workspace";
 import { CaseMap, type DrawTool } from "./CaseMap";
 import { ImageComparator } from "./ImageComparator";
 import { EvidenceTimeline } from "./EvidenceTimeline";
@@ -48,6 +53,8 @@ import { ReopenedAlertBanner } from "./ReopenedAlertBanner";
 import { WatchdogPanel } from "./WatchdogPanel";
 
 interface WorkspaceClientProps {
+  workspace?: WorkspaceMode;
+  initialAsOf?: string;
   caseData: CaseDetail;
   initialWorkflow: CaseWorkflowState;
   initialEvents: ReviewEvent[];
@@ -78,6 +85,8 @@ function geometryCenter(geom: GeoJSONGeometry): { lon: number; lat: number } | n
 }
 
 export function WorkspaceClient({
+  workspace = "normal",
+  initialAsOf,
   caseData,
   initialWorkflow,
   initialEvents,
@@ -85,9 +94,34 @@ export function WorkspaceClient({
   allCases,
 }: WorkspaceClientProps) {
   const router = useRouter();
+  const wsHref = useCallback(
+    (href: string) => withWorkspaceQuery(href, workspace),
+    [workspace]
+  );
+
   const [workflow, setWorkflow] = useState<CaseWorkflowState>(initialWorkflow);
   const [events, setEvents] = useState<ReviewEvent[]>(initialEvents);
   const [annotations, setAnnotations] = useState<ReviewAnnotation[]>(initialAnnotations);
+
+  // Sync props when route refreshes (e.g., after demo reset)
+  useEffect(() => {
+    setWorkflow(initialWorkflow);
+    setEvents(initialEvents);
+    setAnnotations(initialAnnotations);
+  }, [initialWorkflow, initialEvents, initialAnnotations]);
+
+  // Warn before unloading browser tab when an unsaved map note or decision note is in progress
+  const [mapDraftDirty, setMapDraftDirty] = useState(false);
+  const [decisionDraftDirty, setDecisionDraftDirty] = useState(false);
+  useEffect(() => {
+    if (!mapDraftDirty && !decisionDraftDirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [mapDraftDirty, decisionDraftDirty]);
 
   // Default to Before & After satellite comparison for immediate visual clarity!
   const [stageMode, setStageMode] = useState<StageMode>("compare");
@@ -113,10 +147,41 @@ export function WorkspaceClient({
     return earliestClearPreRgb?.date ?? caseData.defaults.before_date;
   }, [caseData.observations, caseData.defaults.before_date]);
 
-  const [asOfDate, setAsOfDate] = useState<string>(caseData.defaults.as_of);
-  const [activeImageDate, setActiveImageDate] = useState<string>(caseData.defaults.after_date);
+  const resolvedInitialAsOf = useMemo(() => {
+    if (!initialAsOf) return caseData.defaults.as_of;
+    const minDate = caseData.timeline[0]?.as_of ?? caseData.first_date;
+    const maxDate = caseData.defaults.as_of;
+    if (initialAsOf < minDate) return minDate;
+    if (initialAsOf > maxDate) return maxDate;
+    return initialAsOf;
+  }, [initialAsOf, caseData.timeline, caseData.first_date, caseData.defaults.as_of]);
+
+  const resolvedInitialAfterDate = useMemo(() => {
+    if (resolvedInitialAsOf >= caseData.defaults.as_of) return caseData.defaults.after_date;
+    const avail = caseData.observations.filter(
+      (o) => o.date <= resolvedInitialAsOf && o.known_date <= resolvedInitialAsOf
+    );
+    const latestUsablePost = [...avail]
+      .reverse()
+      .find((o) => o.date >= caseData.first_date && o.usable);
+    return (
+      latestUsablePost?.date ??
+      avail[avail.length - 1]?.date ??
+      caseData.defaults.before_date
+    );
+  }, [
+    resolvedInitialAsOf,
+    caseData.defaults.as_of,
+    caseData.defaults.after_date,
+    caseData.defaults.before_date,
+    caseData.observations,
+    caseData.first_date,
+  ]);
+
+  const [asOfDate, setAsOfDate] = useState<string>(resolvedInitialAsOf);
+  const [activeImageDate, setActiveImageDate] = useState<string>(resolvedInitialAfterDate);
   const [beforeDate, setBeforeDate] = useState<string>(initialBeforeDate);
-  const [afterDate, setAfterDate] = useState<string>(caseData.defaults.after_date);
+  const [afterDate, setAfterDate] = useState<string>(resolvedInitialAfterDate);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -201,15 +266,20 @@ export function WorkspaceClient({
     note: string;
     image_date: string;
   }) => {
-    let reviewerId = "Reviewer-1";
-    try {
-      reviewerId = window.localStorage.getItem("twincheck_reviewer_id") || "Reviewer-1";
-    } catch {
-      // ignore
+    let reviewerId = workspace === "demo" ? "Demo Reviewer (Simulated)" : "Reviewer-1";
+    if (workspace !== "demo") {
+      try {
+        reviewerId = window.localStorage.getItem("twincheck_reviewer_id") || "Reviewer-1";
+      } catch {
+        // ignore
+      }
     }
     const res = await fetch(`/api/cases/${caseData.id}/annotations`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        [WORKSPACE_HEADER]: workspace,
+      },
       body: JSON.stringify({
         ...payload,
         evidence_as_of: activeStep.as_of,
@@ -238,7 +308,10 @@ export function WorkspaceClient({
   }): Promise<ReviewEvent> => {
     const res = await fetch(`/api/cases/${caseData.id}/decisions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        [WORKSPACE_HEADER]: workspace,
+      },
       body: JSON.stringify(payload),
     });
     const data = await res.json();
@@ -250,15 +323,20 @@ export function WorkspaceClient({
   };
 
   const handleRunWatchdogCheck = async (targetAsOf: string) => {
-    let reviewerId = "Reviewer-1";
-    try {
-      reviewerId = window.localStorage.getItem("twincheck_reviewer_id") || "Reviewer-1";
-    } catch {
-      // ignore
+    let reviewerId = workspace === "demo" ? "Demo Reviewer (Simulated)" : "Reviewer-1";
+    if (workspace !== "demo") {
+      try {
+        reviewerId = window.localStorage.getItem("twincheck_reviewer_id") || "Reviewer-1";
+      } catch {
+        // ignore
+      }
     }
     const res = await fetch(`/api/cases/${caseData.id}/watchdog/check`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        [WORKSPACE_HEADER]: workspace,
+      },
       body: JSON.stringify({
         evaluation_as_of: targetAsOf,
         triggered_by: reviewerId,
@@ -314,12 +392,12 @@ export function WorkspaceClient({
     <>
       <div className="no-print flex-1 flex flex-col">
         {/* Clean Contextual Sub-Bar (sticky on desktop only so mobile keeps maximum reading space) */}
-        <div className="bg-[var(--bg-surface)] border-b border-[var(--border-soft)] lg:sticky lg:top-16 z-30">
-          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+        <div className="bg-[var(--bg-surface)] border-b border-[var(--border-soft)] lg:sticky lg:top-15 z-30">
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] border border-[var(--border-soft)]"
+                href={wsHref("/")}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] border border-[var(--border-soft)] min-h-[36px]"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>All alerts</span>
@@ -329,8 +407,8 @@ export function WorkspaceClient({
                 <button
                   type="button"
                   disabled={!prevCase}
-                  onClick={() => prevCase && router.push(`/cases/${prevCase.id}`)}
-                  className="p-2 hover:bg-white disabled:opacity-35 border-r border-[var(--border-soft)]"
+                  onClick={() => prevCase && router.push(wsHref(`/cases/${prevCase.id}`))}
+                  className="p-2 hover:bg-white disabled:opacity-35 border-r border-[var(--border-soft)] min-h-[36px] min-w-[36px] flex items-center justify-center"
                   aria-label="Previous alert"
                   title={prevCase ? `Previous alert (${prevCase.id})` : "First alert"}
                 >
@@ -338,9 +416,9 @@ export function WorkspaceClient({
                 </button>
                 <select
                   value={caseData.id}
-                  onChange={(e) => router.push(`/cases/${e.target.value}`)}
+                  onChange={(e) => router.push(wsHref(`/cases/${e.target.value}`))}
                   aria-label="Switch to another alert"
-                  className="px-2.5 py-1.5 text-[13.5px] font-medium bg-transparent focus:outline-none max-w-[210px] sm:max-w-[260px]"
+                  className="px-2.5 py-1.5 text-[13.5px] font-medium bg-transparent focus:outline-none max-w-[195px] sm:max-w-[250px] min-h-[36px]"
                 >
                   {allCases.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -351,16 +429,14 @@ export function WorkspaceClient({
                 <button
                   type="button"
                   disabled={!nextCase}
-                  onClick={() => nextCase && router.push(`/cases/${nextCase.id}`)}
-                  className="p-2 hover:bg-white disabled:opacity-35 border-l border-[var(--border-soft)]"
+                  onClick={() => nextCase && router.push(wsHref(`/cases/${nextCase.id}`))}
+                  className="p-2 hover:bg-white disabled:opacity-35 border-l border-[var(--border-soft)] min-h-[36px] min-w-[36px] flex items-center justify-center"
                   aria-label="Next alert"
                   title={nextCase ? `Next alert (${nextCase.id})` : "Last alert"}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-
-              <ReviewStatusBadge status={workflow.status} compact />
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -368,8 +444,9 @@ export function WorkspaceClient({
                 type="button"
                 onClick={() => setScientificMode((v) => !v)}
                 aria-pressed={scientificMode}
+                aria-label="Toggle scientific details"
                 title="Expand scientific measurements, NDVI values, and data sources across this page"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border transition-colors min-h-[36px] ${
                   scientificMode
                     ? "bg-[var(--brand-forest)] text-white border-[var(--brand-forest)]"
                     : "bg-[var(--bg-page)] text-[var(--ink-secondary)] border-[var(--border-soft)] hover:border-[var(--border-strong)]"
@@ -380,28 +457,34 @@ export function WorkspaceClient({
               </button>
 
               <a
-                href={`/api/cases/${caseData.id}/export`}
-                download={`TwinCheck_${caseData.id}_report.json`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium bg-[var(--bg-page)] text-[var(--ink-secondary)] border border-[var(--border-soft)] hover:border-[var(--border-strong)]"
+                href={wsHref(`/api/cases/${caseData.id}/export`)}
+                download={
+                  workspace === "demo"
+                    ? `TwinCheck_DEMO_${caseData.id}_report.json`
+                    : `TwinCheck_${caseData.id}_report.json`
+                }
+                aria-label="Export JSON case report"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium bg-[var(--bg-page)] text-[var(--ink-secondary)] border border-[var(--border-soft)] hover:border-[var(--border-strong)] min-h-[36px]"
                 title="Download full case report as JSON"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Export</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium bg-[var(--bg-page)] text-[var(--ink-secondary)] border border-[var(--border-soft)] hover:border-[var(--border-strong)]"
+                aria-label="Print or save PDF case report"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium bg-[var(--bg-page)] text-[var(--ink-secondary)] border border-[var(--border-soft)] hover:border-[var(--border-strong)] min-h-[36px]"
                 title="Print or save PDF case report"
               >
-                <FileText className="w-3.5 h-3.5" />
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Print</span>
               </button>
 
               <a
                 href="#decision-section"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13.5px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13.5px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white transition-colors min-h-[36px]"
               >
                 <span>Make a decision</span>
                 <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -430,11 +513,14 @@ export function WorkspaceClient({
         )}
 
         {/* Calm, Guided Single-Column Editorial Investigation Flow */}
-        <div className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-5">
+        <div className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 py-3.5 sm:py-4 space-y-4">
           {/* 1. CASE BRIEF: What happened here? Where? How much forest? */}
-          <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-4 sm:p-5 space-y-3.5">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-muted)]">
+          <section
+            data-tour="case-brief"
+            className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-4 sm:p-4.5 space-y-3"
+          >
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--ink-muted)]">
                 <span className="font-mono-tabular font-semibold text-[var(--ink-secondary)]">
                   Alert {caseData.id}
                 </span>
@@ -452,53 +538,56 @@ export function WorkspaceClient({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
+                <h1 className="text-[20px] sm:text-[24px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
                   {narrative.headline}
                 </h1>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <EvidenceSummaryBadge reading={activeStep.reading} />
                   <PriorityPill tier={caseData.priority.tier} />
                   <ReviewStatusBadge status={workflow.status} />
                 </div>
               </div>
 
-              <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-4xl">
-                {narrative.summary}
+              <p className="text-[14.5px] text-[var(--ink-secondary)] leading-relaxed max-w-4xl">
+                {narrative.summary}{" "}
+                <span className="text-[12.5px] text-[var(--ink-muted)]">
+                  (Suspected vegetation change only — authorisation unknown.)
+                </span>
               </p>
             </div>
 
             {/* Clearly Separated Area Measurements (never double-counted) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3.5 py-2.5">
-                <div className="text-[12px] text-[var(--ink-muted)]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2">
+                <div className="text-[11.5px] text-[var(--ink-muted)]">
                   Marked outline area
                 </div>
-                <div className="text-[18px] font-semibold text-[var(--ink-primary)]">
+                <div className="text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
                   {currentOutlineHa.toFixed(2)} ha
                 </div>
-                <div className="text-[11.5px] text-[var(--ink-muted)]">
-                  Original alert cluster: {caseData.area_ha.toFixed(2)} ha
+                <div className="text-[11px] text-[var(--ink-muted)]">
+                  Original cluster: {caseData.area_ha.toFixed(2)} ha
                 </div>
               </div>
 
-              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3.5 py-2.5">
-                <div className="text-[12px] text-[var(--ink-muted)]">
+              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2">
+                <div className="text-[11.5px] text-[var(--ink-muted)]">
                   Forested before alert
                 </div>
-                <div className="text-[18px] font-semibold text-[var(--ink-primary)]">
+                <div className="text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
                   {activeStep.forest_ha.toFixed(2)} ha
                 </div>
-                <div className="text-[11.5px] text-[var(--ink-muted)]">
+                <div className="text-[11px] text-[var(--ink-muted)]">
                   Established canopy beforehand
                 </div>
               </div>
 
-              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3.5 py-2.5">
-                <div className="text-[12px] text-[var(--ink-muted)]">
+              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2">
+                <div className="text-[11.5px] text-[var(--ink-muted)]">
                   Forest loss inside outline
                 </div>
                 <div
-                  className={`text-[18px] font-semibold ${
+                  className={`text-[17px] font-semibold leading-snug ${
                     activeStep.lost_ha && activeStep.lost_ha > 0
                       ? "text-[var(--status-danger)]"
                       : "text-[var(--ink-primary)]"
@@ -508,17 +597,17 @@ export function WorkspaceClient({
                     ? `${activeStep.lost_ha.toFixed(2)} ha`
                     : "Not measured"}
                 </div>
-                <div className="text-[11.5px] text-[var(--ink-muted)]">
+                <div className="text-[11px] text-[var(--ink-muted)]">
                   Inside the red marked boundary
                 </div>
               </div>
 
-              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3.5 py-2.5">
-                <div className="text-[12px] text-[var(--ink-muted)]">
+              <div className="bg-[var(--bg-page)] border border-[var(--border-soft)] rounded-xl px-3 py-2">
+                <div className="text-[11.5px] text-[var(--ink-muted)]">
                   Nearby change (within 100 m)
                 </div>
                 <div
-                  className={`text-[18px] font-semibold ${
+                  className={`text-[17px] font-semibold leading-snug ${
                     (activeStep.checks.nearby.lost_ha ?? 0) >= 0.2
                       ? "text-[var(--status-warning)]"
                       : "text-[var(--ink-primary)]"
@@ -528,32 +617,25 @@ export function WorkspaceClient({
                     ? `${activeStep.checks.nearby.lost_ha.toFixed(2)} ha`
                     : "Not measured"}
                 </div>
-                <div className="text-[11.5px] text-[var(--ink-muted)]">
+                <div className="text-[11px] text-[var(--ink-muted)]">
                   Outside outline · kept separate
                 </div>
               </div>
             </div>
 
-            {/* Honest caveats & retrospective provider update (strictly hidden during historical replay) */}
-            <div className="flex flex-col gap-2 text-[13px] text-[var(--ink-muted)]">
-              <p>
-                Satellite imagery shows suspected vegetation change only and cannot determine
-                whether clearing was legally authorised.
-              </p>
-
-              {!isReplaying && caseData.retrospective.withdrawn_frac >= 0.25 && (
-                <div className="bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-xl px-4 py-2.5 text-[#7c3b07] flex items-start gap-2.5">
-                  <Archive className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>
-                    <strong>Later provider update (archived comparison):</strong> The upstream alert
-                    provider later withdrew{" "}
-                    <strong>{Math.round(caseData.retrospective.withdrawn_frac * 100)}%</strong> of
-                    this alert&apos;s pixels in a subsequent archive release. A withdrawn alert is
-                    not proof of a false alarm—always check the satellite imagery directly.
-                  </span>
-                </div>
-              )}
-            </div>
+            {/* Retrospective provider update (strictly hidden during historical replay) */}
+            {!isReplaying && caseData.retrospective.withdrawn_frac >= 0.25 && (
+              <div className="bg-[var(--status-warning-bg)] border border-[var(--status-warning-border)] rounded-xl px-3.5 py-2 text-[12.5px] text-[#7c3b07] flex items-start gap-2">
+                <Archive className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  <strong>Later provider update (archived comparison):</strong> The upstream alert
+                  provider later withdrew{" "}
+                  <strong>{Math.round(caseData.retrospective.withdrawn_frac * 100)}%</strong> of
+                  this alert&apos;s pixels in a subsequent archive release. A withdrawn alert is
+                  not proof of a false alarm—always check the satellite imagery directly.
+                </span>
+              </div>
+            )}
           </section>
 
           {/* SIGNATURE REOPENED-ALERT EXPERIENCE (shown whenever Watchdog reopened this alert) */}
@@ -567,7 +649,7 @@ export function WorkspaceClient({
           )}
 
           {/* 2. SATELLITE IMAGERY CENTERPIECE + CHANGE OVER TIME */}
-          <section id="visual-stage" className="space-y-4 scroll-mt-24">
+          <section id="visual-stage" data-tour="visual-stage" className="space-y-4 scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[20px] font-semibold text-[var(--ink-primary)]">
@@ -647,6 +729,11 @@ export function WorkspaceClient({
                 drawTool={drawTool}
                 onDrawToolChange={setDrawTool}
                 onSaveAnnotation={handleSaveAnnotation}
+                onSwitchToCompare={() => {
+                  setDrawTool("none");
+                  setStageMode("compare");
+                }}
+                onDraftDirtyChange={setMapDraftDirty}
                 flyTarget={flyTarget}
               />
             )}
@@ -697,15 +784,18 @@ export function WorkspaceClient({
 
           {/* 5. SELF-EXPLANATORY DECISION AREA */}
           <DecisionSection
+            workspace={workspace}
             caseData={caseData}
             activeStep={activeStep}
             annotations={annotations}
             nextPendingCase={nextCase ?? null}
+            onDraftDirtyChange={setDecisionDraftDirty}
             onSubmit={handleSubmitDecision}
           />
 
           {/* 6. SAVED MAP NOTES & REVIEW HISTORY */}
           <HistoryPanel
+            workspace={workspace}
             caseData={caseData}
             events={events}
             annotations={annotations}
@@ -716,6 +806,7 @@ export function WorkspaceClient({
       </div>
 
       <PrintReport
+        workspace={workspace}
         caseData={caseData}
         activeStep={activeStep}
         workflow={workflow}

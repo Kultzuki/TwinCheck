@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Trees,
 } from "lucide-react";
+import { HowItWorksActions } from "@/components/tour/HowItWorksActions";
 
 const EXAMPLES = [
   {
@@ -95,6 +96,7 @@ export default function HowItWorksPage() {
           many false alarms—while real clearings are sometimes dismissed or withdrawn too early.
           TwinCheck brings dated imagery and clear evidence checks into one review workspace.
         </p>
+        <HowItWorksActions />
       </header>
 
       {/* 4-Step Review Journey */}

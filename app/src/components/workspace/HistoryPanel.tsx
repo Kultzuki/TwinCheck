@@ -14,9 +14,11 @@ import {
 import type { CaseDetail, ReviewAnnotation, ReviewEvent } from "@/lib/types";
 import { ReviewStatusBadge } from "@/components/ui/Badges";
 import { formatHumanDate, formatStoredEvidenceRef } from "@/lib/plain-language";
+import { withWorkspaceQuery, type WorkspaceMode } from "@/lib/workspace";
 import { AuditVerifyTool } from "@/components/audit/AuditVerifyTool";
 
 interface HistoryPanelProps {
+  workspace?: WorkspaceMode;
   caseData: CaseDetail;
   events: ReviewEvent[];
   annotations: ReviewAnnotation[];
@@ -27,6 +29,7 @@ interface HistoryPanelProps {
 type EventFilter = "all" | "decisions" | "watchdog" | "notes";
 
 export function HistoryPanel({
+  workspace = "normal",
   caseData,
   events,
   annotations,
@@ -53,6 +56,7 @@ export function HistoryPanel({
   return (
     <section
       id="history-section"
+      data-tour="history-section"
       aria-labelledby="history-heading"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24"
     >
@@ -73,8 +77,12 @@ export function HistoryPanel({
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href={`/api/cases/${caseData.id}/export`}
-            download={`TwinCheck_${caseData.id}_report.json`}
+            href={withWorkspaceQuery(`/api/cases/${caseData.id}/export`, workspace)}
+            download={
+              workspace === "demo"
+                ? `TwinCheck_DEMO_${caseData.id}_report.json`
+                : `TwinCheck_${caseData.id}_report.json`
+            }
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13.5px] font-medium bg-[var(--bg-page)] border border-[var(--border-soft)] hover:border-[var(--border-strong)]"
           >
             <Download className="w-4 h-4 text-[var(--brand-forest)]" />
@@ -92,7 +100,7 @@ export function HistoryPanel({
       </div>
 
       {/* Inline Audit Verification & Isolated Tamper Demo */}
-      <AuditVerifyTool caseId={caseData.id} compact />
+      <AuditVerifyTool caseId={caseData.id} workspace={workspace} compact />
 
       {/* Saved Map Notes */}
       {annotations.length > 0 && (

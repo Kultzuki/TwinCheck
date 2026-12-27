@@ -120,6 +120,7 @@ export function EvidenceTimeline({
 
   return (
     <section
+      data-tour="evidence-timeline"
       aria-label="See how this area changed over time"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-4 sm:p-5 space-y-4"
     >
@@ -225,11 +226,22 @@ export function EvidenceTimeline({
         })}
       </div>
 
-      {/* Larger, Readable Dated Satellite Filmstrip */}
+      {/* Larger, Readable Dated Satellite Filmstrip (supports ← / → keyboard stepping) */}
       <div
         className="flex items-stretch gap-2.5 overflow-x-auto pb-1.5"
         role="listbox"
         aria-label="Satellite images available by selected date"
+        onKeyDown={(e) => {
+          const idx = visibleObservations.findIndex((o) => o.date === activeImageDate);
+          if (idx < 0) return;
+          if (e.key === "ArrowRight" && idx < visibleObservations.length - 1) {
+            e.preventDefault();
+            onSelectImageDate(visibleObservations[idx + 1]!.date);
+          } else if (e.key === "ArrowLeft" && idx > 0) {
+            e.preventDefault();
+            onSelectImageDate(visibleObservations[idx - 1]!.date);
+          }
+        }}
       >
         {visibleObservations.map((obs: ObservationAsset) => {
           const isSelected = obs.date === activeImageDate;

@@ -119,10 +119,11 @@ On the **54 real alerts with definite reviewer agreement** (6 unresolved cases r
 - [x] **Blind benchmark pipeline (`pipeline/80_label_select.py`–`95_score.py`):** Frozen evaluation protocol and scoring scripts.
 - [x] **Phase 4 & 4.5 — Offline-Capable Review Web Application & UX Overhaul (`scripts/prepare_app_data.py`, `app/`):** Next.js App Router, React, TypeScript, MapLibre GL JS, and local SQLite workspace redesigned around plain-English conservation workflows and progressive disclosure: prioritized Alerts home with regional map and URL-preserved filters, Before-and-After satellite comparison centerpiece, interactive map with drawing notes, anti-leakage historical replay timeline, elevated Nearby Forest Comparison (Spatial Twins), question-driven Evidence review with expandable scientific measurements, self-explanatory decision workflow with discrepancy notices, dedicated Review History (`/history`), How It Works guide (`/how-it-works`), and dual-audience Research & Results (`/validation`).
 - [x] **Phase 5 — Watchdog & Tamper-Evident Audit Trail (`app/src/lib/watchdog.ts`, `audit-chain.ts`, `docs/PHASE5.md`, `docs/WATCHDOG_RULES.md`, `docs/PHASE5_RESULTS.md`):** Reason-specific Watchdog evaluation across all 8 dismissal and 5 hold reasons, strict anti-leakage evidence eligibility, Historical Watchdog Replay UI, signature reopened-alert before/after experience, atomic SHA-256 hash-linked SQLite audit chain with safe legacy migration, stored & exported JSON verification with isolated tamper demonstration, and reproducible offline Watchdog replay evaluation (`scripts/evaluate_watchdog.ts`).
-- [x] **Automated test suites (`tests/`, `app/tests/`, `app/e2e/`):** 38 pytest checks, 9 Phase 5 Node unit/DB/audit-chain tests, and 9 Playwright browser end-to-end suites covering `MDD-0235`, `MDD-1245`, `MDD-0093`, `MDD-1197`, `MDD-2990`, `MDD-0535`, and `MDD-3412`, offline operation, Watchdog reopening, audit verification, and desktop/laptop/tablet/mobile layouts.
+- [x] **Phase 6 — Product Polish, Accessibility, Reliability & Demo Readiness (`docs/PHASE6.md`, `docs/PHASE6_RESULTS.md`, `docs/DEMO_GUIDE.md`, `docs/USABILITY_TEST_GUIDE.md`):** Isolated Normal vs. Demonstration SQLite workspaces with safe demo-only reset and Curated Paths A–F, optional first-visit introduction and 9-step interactive guided tour, historical-replay anti-leakage fixes in Nearby Forests and Map, keyboard workflow (`/` search, `?` help, non-mouse map notes, tabular chart alternatives), `1366×768` & mobile layout polish, WebGL/missing-asset error recovery, executable offline preflight check (`npm run preflight`), and complete usability testing kit. *(Engineering complete; 3-person real-user usability testing pending.)*
+- [x] **Automated test suites (`tests/`, `app/tests/`, `app/e2e/`):** 38 pytest checks, 12 Node unit/DB/audit/workspace-isolation tests, and 15 Playwright browser end-to-end suites covering `MDD-0235`, `MDD-1245`, `MDD-3087`, `MDD-0093`, `MDD-1197`, `MDD-2990`, `MDD-0535`, and `MDD-3412`, offline production operation, guided tour, demo isolation/reset, keyboard accessibility, failure recovery, and desktop/laptop/tablet/mobile viewports.
 
-**Planned (Not Yet Built):**
-- [ ] **Phase 6 — Polish & Usability:** Guided tour, reset sandbox, keyboard shortcuts, and external usability testing.
+**Planned / Pending:**
+- [ ] **Phase 6 Human Usability Testing:** Complete unassisted sessions with 3 real participants unfamiliar with TwinCheck using `docs/USABILITY_TEST_GUIDE.md` and record results in `docs/USABILITY_RESULTS.md`.
 - [ ] **Phase 7 — Final Packaging:** Final demo video, presentation deck, and submission checks.
 
 ---
@@ -159,22 +160,27 @@ Store your NASA Earthdata token outside this repository at `~/.config/twincheck/
 .venv/bin/python pipeline/75_report.py           # validates samples & generates report
 ```
 
-### Review web application (Phase 4, runs 100% offline once prepared)
+### Review web application (runs 100% offline once prepared)
 
 ```bash
 # 1. Regenerate offline web assets from existing local satellite caches (only needed if pipeline outputs change)
 .venv/bin/python scripts/prepare_app_data.py
 
-# 2. Install web dependencies & start the local application
+# 2. Install web dependencies, build, verify offline preflight & start production server
 cd app
 npm install
 npm run build
+npm run preflight
 npm run start
-# Open http://localhost:3000
 
-# Run application typecheck, lint, and Playwright end-to-end tests
-npm run typecheck && npm run lint && npm run test:e2e
+# Open normal workspace:        http://localhost:3000
+# Open isolated demo workspace: http://localhost:3000/?workspace=demo
+
+# Run all automated web checks (typecheck, lint, unit/DB isolation tests, Playwright E2E)
+npm run typecheck && npm run lint && npm run test:unit && npm run test:e2e
 ```
+
+For live judging preparation, see [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) and [docs/DEMO_CHECKLIST.md](docs/DEMO_CHECKLIST.md). For real-user usability testing materials, see [docs/USABILITY_TEST_GUIDE.md](docs/USABILITY_TEST_GUIDE.md).
 
 Example case output: [data/engine/cases/MDD-1245.json](data/engine/cases/MDD-1245.json).
 

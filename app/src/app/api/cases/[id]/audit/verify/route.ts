@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { getLegacyMigrationInfo, listEventsForCase } from "@/lib/db";
 import { verifyEventChain } from "@/lib/audit-chain";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,10 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
@@ -23,15 +28,16 @@ export async function GET(
       ? Number(expectedCountRaw.trim())
       : null;
 
-  const events = listEventsForCase(id);
+  const events = listEventsForCase(id, workspace);
   const result = verifyEventChain(events, {
     expectedCaseId: id,
     expectedFinalHash,
     expectedEventCount,
   });
-  const legacyMigration = getLegacyMigrationInfo();
+  const legacyMigration = getLegacyMigrationInfo(workspace);
 
   return NextResponse.json({
+    workspace,
     ...result,
     legacy_migration: legacyMigration,
   });

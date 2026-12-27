@@ -112,6 +112,7 @@ export function EvidencePanel({
 
   return (
     <section
+      data-tour="evidence-review"
       aria-labelledby="evidence-review-heading"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-6"
     >

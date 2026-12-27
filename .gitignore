@@ -41,4 +41,7 @@ app/data/
 app/test-results/
 app/playwright-report/
 
+# Raw human usability feedback (kept private and local)
+docs/usability_raw/
+
 

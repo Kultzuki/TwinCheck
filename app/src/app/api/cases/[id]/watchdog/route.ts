@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { getCaseState, listEventsForCase } from "@/lib/db";
 import { evaluateWatchdog, getNextReplayTargets, WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 import type { WatchdogRule } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,10 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
@@ -23,8 +28,8 @@ export async function GET(
       ? asOfParam
       : detail.defaults.as_of;
 
-  const events = listEventsForCase(id);
-  const workflow = getCaseState(id);
+  const events = listEventsForCase(id, workspace);
+  const workflow = getCaseState(id, workspace);
   const latestDecision = workflow.latest_decision;
 
   let preview = null;

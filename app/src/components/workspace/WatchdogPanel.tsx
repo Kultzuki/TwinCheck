@@ -157,6 +157,7 @@ export function WatchdogPanel({
   return (
     <section
       id="watchdog-section"
+      data-tour="watchdog-section"
       aria-labelledby="watchdog-heading"
       className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-24"
     >

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { loadCasesManifest } from "@/lib/data-loader";
 import { getAllCaseStates, listAllEvents } from "@/lib/db";
+import { resolveWorkspaceFromSearchParams, withWorkspaceQuery } from "@/lib/workspace";
 import { ReviewStatusBadge } from "@/components/ui/Badges";
 import { AuditVerifyTool } from "@/components/audit/AuditVerifyTool";
 import {
@@ -21,11 +22,18 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default function ReviewHistoryPage() {
+export default async function ReviewHistoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const sp = await searchParams;
+  const workspace = resolveWorkspaceFromSearchParams(sp);
   const manifest = loadCasesManifest();
-  const events = listAllEvents();
-  const states = getAllCaseStates();
+  const events = listAllEvents(workspace);
+  const states = getAllCaseStates(workspace);
   const caseById = new Map(manifest.cases.map((c) => [c.id, c]));
+  const wsHref = (href: string) => withWorkspaceQuery(href, workspace);
 
   const reviewedCount = Object.values(states).filter((s) => s.status !== "pending").length;
   const reopenedCount = Object.values(states).filter((s) => s.status === "reopened").length;
@@ -37,7 +45,7 @@ export default function ReviewHistoryPage() {
     <div className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       <header className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-6 space-y-4">
         <Link
-          href="/"
+          href={wsHref("/")}
           className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--brand-forest)] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -48,15 +56,18 @@ export default function ReviewHistoryPage() {
           <div className="space-y-1">
             <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2.5">
               <History className="w-7 h-7 text-[var(--brand-forest)]" aria-hidden="true" />
-              <span>Review history</span>
+              <span>
+                {workspace === "demo" ? "Demonstration review history" : "Review history"}
+              </span>
             </h1>
             <p className="text-[15px] text-[var(--ink-secondary)]">
-              A complete chronological record of every decision and map note saved across all{" "}
-              {manifest.case_count} Madre de Dios forest alerts.
+              {workspace === "demo"
+                ? `Isolated demonstration records across ${manifest.case_count} Madre de Dios forest alerts. These records never mix with your normal review history.`
+                : `A complete chronological record of every decision and map note saved across all ${manifest.case_count} Madre de Dios forest alerts.`}
             </p>
           </div>
           <Link
-            href="/"
+            href={wsHref("/")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white text-[14px] font-semibold shrink-0 self-start"
           >
             <span>Open alerts queue</span>
@@ -91,20 +102,22 @@ export default function ReviewHistoryPage() {
 
       {/* Standalone Export & Audit-Chain Verifier */}
       <section className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5">
-        <AuditVerifyTool />
+        <AuditVerifyTool workspace={workspace} headingLevel="h2" />
       </section>
 
       {events.length === 0 ? (
         <section className="bg-[var(--bg-surface)] border border-dashed border-[var(--border-strong)] rounded-2xl p-10 text-center space-y-3">
           <h2 className="text-[18px] font-semibold text-[var(--ink-primary)]">
-            No review decisions recorded yet
+            {workspace === "demo"
+              ? "No demonstration decisions recorded yet"
+              : "No review decisions recorded yet"}
           </h2>
           <p className="text-[14.5px] text-[var(--ink-secondary)] max-w-lg mx-auto">
             Open any forest alert, compare the before-and-after satellite imagery, and save your
             first decision or map note. Every entry will appear here automatically.
           </p>
           <Link
-            href={`/cases/${manifest.cases[0]?.id ?? "MDD-0235"}`}
+            href={wsHref(`/cases/${manifest.cases[0]?.id ?? "MDD-0235"}`)}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white text-[14.5px] font-semibold mt-2"
           >
             <span>Review the most urgent alert</span>
@@ -173,15 +186,19 @@ export default function ReviewHistoryPage() {
 
                   <div className="flex items-center gap-2 shrink-0">
                     <a
-                      href={`/api/cases/${ev.case_id}/export`}
-                      download={`TwinCheck_${ev.case_id}_report.json`}
+                      href={wsHref(`/api/cases/${ev.case_id}/export`)}
+                      download={
+                        workspace === "demo"
+                          ? `TwinCheck_DEMO_${ev.case_id}_report.json`
+                          : `TwinCheck_${ev.case_id}_report.json`
+                      }
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-[var(--bg-page)] border border-[var(--border-soft)] hover:border-[var(--border-strong)]"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Export</span>
                     </a>
                     <Link
-                      href={`/cases/${ev.case_id}`}
+                      href={wsHref(`/cases/${ev.case_id}`)}
                       className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-[13px] font-semibold bg-[var(--bg-sage)] text-[var(--brand-forest)] hover:bg-[var(--brand-forest)] hover:text-white transition-colors"
                     >
                       <span>Open alert</span>

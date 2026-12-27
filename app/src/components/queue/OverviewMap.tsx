@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
-import { ArrowRight, Maximize2, Shield } from "lucide-react";
+import { AlertTriangle, ArrowRight, Maximize2, RotateCcw, Shield } from "lucide-react";
 import type { CaseSummary, CaseWorkflowState } from "@/lib/types";
 import {
   buildAlertHeadline,
@@ -50,6 +50,8 @@ export function OverviewMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [mapError, setMapError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
   const [showParks, setShowParks] = useState(true);
   const [showRivers, setShowRivers] = useState(true);
 
@@ -61,15 +63,17 @@ export function OverviewMap({
     let map: maplibregl.Map | null = null;
 
     async function init() {
-      const basemapMeta = (await fetch("/data/context/mdd_basemap.json").then((r) =>
-        r.json()
-      )) as {
+      setMapError(null);
+      const res = await fetch("/data/context/mdd_basemap.json");
+      if (!res.ok) throw new Error("Regional basemap metadata unavailable.");
+      const basemapMeta = (await res.json()) as {
         image: string;
         coordinates: [[number, number], [number, number], [number, number], [number, number]];
       };
       if (cancelled || !containerRef.current) return;
 
-      map = new maplibregl.Map({
+      try {
+        map = new maplibregl.Map({
         container: containerRef.current,
         style: {
           version: 8,
@@ -183,12 +187,24 @@ export function OverviewMap({
       map.on("mouseleave", "cases-dot", () => {
         if (map) map.getCanvas().style.cursor = "";
       });
+      } catch {
+        if (!cancelled) {
+          setMapError(
+            "WebGL or interactive map rendering is unavailable in this browser session."
+          );
+        }
+      }
     }
 
-    init().catch(console.error);
+    init().catch(() => {
+      if (!cancelled) {
+        setMapError("Could not load the regional overview map.");
+      }
+    });
 
     return () => {
       cancelled = true;
+      setMapReady(false);
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -197,7 +213,7 @@ export function OverviewMap({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [retryNonce]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -238,6 +254,32 @@ export function OverviewMap({
         className="w-full h-full"
         aria-label="Interactive regional map of forest alerts in Madre de Dios, Peru"
       />
+
+      {mapError && (
+        <div
+          role="alert"
+          className="absolute inset-0 z-30 bg-[#101c18] text-slate-100 p-6 flex flex-col items-center justify-center text-center space-y-3"
+        >
+          <AlertTriangle className="w-8 h-8 text-amber-300" aria-hidden="true" />
+          <div className="space-y-1 max-w-sm">
+            <h3 className="text-[16px] font-semibold text-white">
+              Regional map unavailable
+            </h3>
+            <p className="text-[13px] text-slate-300 leading-relaxed">
+              {mapError} You can still browse, filter, and open all {cases.length} forest alerts
+              from the list.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRetryNonce((n) => n + 1)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1f6349] hover:bg-[#164433] text-white text-[13px] font-semibold"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Retry map</span>
+          </button>
+        </div>
+      )}
 
       {/* Top-left simple map layer controls */}
       <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2 z-10">

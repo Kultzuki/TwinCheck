@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { createAnnotation, getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
 import { ANNOTATION_CATEGORIES } from "@/lib/review-schema";
+import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 import type { AnnotationCategory, GeoJSONGeometry } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,10 @@ export async function POST(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { workspace, error: wsError } = resolveWorkspaceFromRequest(req);
+  if (wsError) {
+    return NextResponse.json({ error: wsError }, { status: 400 });
+  }
   const { id } = await context.params;
   const detail = loadCaseDetail(id);
   if (!detail) {
@@ -47,25 +52,29 @@ export async function POST(
   const note = String(body.note ?? "").trim();
   const reviewerId = String(body.reviewer_id ?? "").trim() || "Reviewer-1";
 
-  const { annotation, event } = createAnnotation({
-    case_id: id,
-    image_date: imageDate,
-    evidence_as_of: evidenceAsOf,
-    geometry_type: geometry.type,
-    geometry,
-    category,
-    label,
-    note,
-    reviewer_id: reviewerId,
-  });
+  const { annotation, event } = createAnnotation(
+    {
+      case_id: id,
+      image_date: imageDate,
+      evidence_as_of: evidenceAsOf,
+      geometry_type: geometry.type,
+      geometry,
+      category,
+      label,
+      note,
+      reviewer_id: reviewerId,
+    },
+    workspace
+  );
 
   return NextResponse.json(
     {
+      workspace,
       annotation,
       event,
-      annotations: listAnnotationsForCase(id),
-      events: listEventsForCase(id),
-      workflow: getAllCaseStates()[id],
+      annotations: listAnnotationsForCase(id, workspace),
+      events: listEventsForCase(id, workspace),
+      workflow: getAllCaseStates(workspace)[id],
     },
     { status: 201 }
   );
