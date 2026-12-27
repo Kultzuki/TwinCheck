@@ -42,6 +42,8 @@ test.describe("TwinCheck Phase 4.5 Redesigned UX Verification", () => {
       page.getByRole("link", { name: /Start reviewing/i })
     ).toBeVisible();
 
+    // FirstVisitIntro appears after hydration, when client handlers are attached.
+    await expect(page.getByRole("button", { name: "Skip introduction" })).toBeVisible();
     const urgent = page.getByRole("button", { name: /Urgent alerts 10/i });
     await urgent.click();
     await expect(page.getByText("Showing 10 of 29 alerts")).toBeVisible();

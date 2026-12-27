@@ -172,6 +172,8 @@ test.describe("TwinCheck Phase 6.5 — Full Stabilization & Regression Verificat
     page,
   }) => {
     await page.goto("/?workspace=demo");
+    // FirstVisitIntro appears after hydration, when client handlers are attached.
+    await expect(page.getByRole("button", { name: "Skip introduction" })).toBeVisible();
     await page.keyboard.press("?");
     const modal = page.getByRole("dialog", { name: /Keyboard shortcuts & accessibility/i });
     await expect(modal).toBeVisible();

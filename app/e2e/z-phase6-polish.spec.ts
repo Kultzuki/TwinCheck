@@ -153,6 +153,8 @@ test.describe("TwinCheck Phase 6 — Polish, Guided Tour, Demo Isolation, Access
     // Home page: '/' focuses search, '?' opens shortcuts modal, Esc closes
     await page.goto("/");
     await expect(page.getByLabel("Search alerts")).toBeVisible();
+    // FirstVisitIntro appears after hydration, when client handlers are attached.
+    await expect(page.getByRole("button", { name: "Skip introduction" })).toBeVisible();
     await page.keyboard.press("/");
     const searchFocused = await page.evaluate(
       () => document.activeElement?.getAttribute("data-shortcut-search") === "true"
