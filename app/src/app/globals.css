@@ -40,6 +40,21 @@
   --status-neutral: #475467;
   --status-neutral-bg: #f2f4f7;
   --status-neutral-border: #d0d5dd;
+
+  /* Elevation & Radius Tokens (Field-Review Precision) */
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgba(16, 28, 24, 0.04);
+  --shadow-card-hover: 0 3px 10px rgba(16, 28, 24, 0.06);
+  --shadow-modal: 0 18px 48px rgba(13, 25, 20, 0.22);
+
+  /* Motion Tokens (Calm, Restrained, Consistent) */
+  --dur-fast: 140ms;
+  --dur-normal: 220ms;
+  --dur-slow: 420ms;
+  --dur-media: 260ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -74,7 +89,123 @@
   }
 }
 
+@keyframes twincheck-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    #e8ece4 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: twincheck-shimmer 1.6s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+@keyframes twincheck-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twincheck-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-enter {
+  animation: twincheck-hero-enter var(--dur-slow) var(--ease-out-calm) both;
+}
+
+.hero-enter-delay {
+  animation: twincheck-hero-enter var(--dur-slow) var(--ease-out-calm) 70ms both;
+}
+
+.tc-panel-enter {
+  animation: twincheck-hero-enter var(--dur-normal) var(--ease-out-calm) both;
+}
+
+.tc-media-fade {
+  animation: twincheck-fade-in var(--dur-media) var(--ease-standard) both;
+}
+
+.tc-btn-press {
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+.tc-btn-press:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.tc-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.tc-card-interactive {
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-normal) var(--ease-out-calm),
+    background-color var(--dur-fast) var(--ease-standard);
+}
+.tc-card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.tc-eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Subtle cartographic field-grid for header bands (does not compete with imagery) */
+.tc-surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 68, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 68, 51, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay,
+  .tc-panel-enter,
+  .tc-media-fade {
+    animation: none !important;
+  }
+  .tc-btn-press:active:not(:disabled) {
+    transform: none !important;
+  }
+  .skeleton {
+    animation: none !important;
+    background: var(--bg-subtle);
+  }
   *,
   *::before,
   *::after {

@@ -64,6 +64,37 @@ interface WorkspaceClientProps {
 
 type StageMode = "compare" | "map";
 
+const REVIEW_SECTIONS = [
+  { id: "visual-stage", step: "1", label: "Compare imagery", shortLabel: "1. Imagery" },
+  {
+    id: "nearby-forests-section",
+    step: "2",
+    label: "Check nearby forests",
+    shortLabel: "2. Nearby forests",
+  },
+  {
+    id: "evidence-review-section",
+    step: "3",
+    label: "Review supporting evidence",
+    shortLabel: "3. Evidence",
+  },
+  {
+    id: "decision-section",
+    step: "4",
+    label: "Record a decision",
+    shortLabel: "4. Decision",
+  },
+  { id: "history-section", step: null, label: "History", shortLabel: "History" },
+] as const;
+
+function scrollElementIntoView(el: HTMLElement | null) {
+  if (!el) return;
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+}
+
 function geometryCenter(geom: GeoJSONGeometry): { lon: number; lat: number } | null {
   const xs: number[] = [];
   const ys: number[] = [];
@@ -432,7 +463,7 @@ export function WorkspaceClient({
     setBeforeDate(baselineImgDate);
     setAfterDate(triggerImgDate);
     setActiveImageDate(triggerImgDate);
-    document.getElementById("visual-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollElementIntoView(document.getElementById("visual-stage"));
   };
 
   const handleLocateTwin = (lon: number, lat: number, id: string) => {
@@ -440,7 +471,7 @@ export function WorkspaceClient({
     setShowTwins(true);
     setSelectedTwinId(id);
     setFlyTarget({ lon, lat, zoom: 14.3, nonce: Date.now() });
-    document.getElementById("visual-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollElementIntoView(document.getElementById("visual-stage"));
   };
 
   const handleFocusAnnotation = (ann: ReviewAnnotation) => {
@@ -450,7 +481,7 @@ export function WorkspaceClient({
     if (center) {
       setFlyTarget({ lon: center.lon, lat: center.lat, zoom: 15.3, nonce: Date.now() });
     }
-    document.getElementById("visual-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollElementIntoView(document.getElementById("visual-stage"));
   };
 
   const currentOutlineHa =
@@ -475,6 +506,86 @@ export function WorkspaceClient({
     workflow.status === "reopened" &&
     Boolean(workflow.reopen_event) &&
     (!isReplaying || (workflow.reopen_event!.evidence_as_of <= activeStep.as_of));
+
+  // Track which review stage is currently in view for the section navigator
+  const [activeSectionId, setActiveSectionId] = useState<string>("visual-stage");
+
+  useEffect(() => {
+    const sectionIds = REVIEW_SECTIONS.map((s) => s.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const visibleRatios = new Map<string, number>();
+    let rafId: number | null = null;
+
+    const updateFromScroll = () => {
+      rafId = null;
+      const markerY = window.scrollY + 200;
+      let current: string = REVIEW_SECTIONS[0].id;
+      for (const el of elements) {
+        if (el.offsetTop <= markerY) {
+          current = el.id;
+        }
+      }
+      setActiveSectionId(current);
+    };
+
+    const scheduleScrollUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                visibleRatios.set(
+                  entry.target.id,
+                  entry.isIntersecting ? entry.intersectionRatio : 0
+                );
+              }
+              let bestId: string | null = null;
+              let bestRatio = 0;
+              for (const id of sectionIds) {
+                const ratio = visibleRatios.get(id) ?? 0;
+                if (ratio > bestRatio) {
+                  bestRatio = ratio;
+                  bestId = id;
+                }
+              }
+              if (bestId) {
+                setActiveSectionId(bestId);
+              } else {
+                scheduleScrollUpdate();
+              }
+            },
+            {
+              rootMargin: "-160px 0px -45% 0px",
+              threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+            }
+          )
+        : null;
+
+    if (observer) {
+      for (const el of elements) observer.observe(el);
+    }
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    updateFromScroll();
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener("scroll", scheduleScrollUpdate);
+    };
+  }, [caseData.id]);
+
+  const jumpToSection = useCallback((id: string) => {
+    setActiveSectionId(id);
+    scrollElementIntoView(document.getElementById(id));
+  }, []);
 
   return (
     <>
@@ -509,7 +620,7 @@ export function WorkspaceClient({
                   value={caseData.id}
                   onChange={(e) => navigateWithGuard(`/cases/${e.target.value}`)}
                   aria-label="Switch to another alert"
-                  className="px-2.5 py-1.5 text-[13.5px] font-medium bg-transparent focus:outline-none max-w-[195px] sm:max-w-[250px] min-h-[36px]"
+                  className="px-2.5 py-1.5 text-[13.5px] font-medium bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-forest-mid)] focus-visible:ring-inset max-w-[165px] sm:max-w-[250px] min-h-[36px]"
                 >
                   {allCases.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -575,11 +686,76 @@ export function WorkspaceClient({
 
               <a
                 href="#decision-section"
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpToSection("decision-section");
+                }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13.5px] font-semibold bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white transition-colors min-h-[36px]"
               >
                 <span>Make a decision</span>
                 <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
+            </div>
+          </div>
+
+          {/* Compact Review Stage Navigator (always accessible inside sticky sub-bar on desktop; non-blocking scrollable strip on mobile) */}
+          <div className="border-t border-[var(--border-soft)] bg-[var(--bg-page)]/95">
+            <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-3">
+              {/* Alert ID & live review status kept visible while scrolling */}
+              <div className="hidden xl:flex items-center gap-2 shrink-0">
+                <span className="font-mono-tabular text-[12.5px] font-semibold text-[var(--ink-primary)]">
+                  {caseData.id}
+                </span>
+                <ReviewStatusBadge status={workflow.status} compact />
+              </div>
+
+              <nav
+                aria-label="Review sections"
+                className="flex items-center gap-1 overflow-x-auto max-w-full py-0.5"
+              >
+                {REVIEW_SECTIONS.map((sec) => {
+                  const isActive = activeSectionId === sec.id;
+                  return (
+                    <a
+                      key={sec.id}
+                      href={`#${sec.id}`}
+                      aria-current={isActive ? "location" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        jumpToSection(sec.id);
+                      }}
+                      className={`tc-btn-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12.5px] whitespace-nowrap shrink-0 border ${
+                        isActive
+                          ? "bg-[var(--brand-forest)] text-white border-[var(--brand-forest)] font-semibold"
+                          : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-soft)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] font-medium"
+                      }`}
+                    >
+                      {sec.step && (
+                        <span
+                          className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[10.5px] font-mono-tabular font-semibold ${
+                            isActive
+                              ? "bg-white/20 text-white"
+                              : "bg-[var(--bg-subtle)] text-[var(--brand-forest)]"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {sec.step}
+                        </span>
+                      )}
+                      <span className="hidden sm:inline">{sec.label}</span>
+                      <span className="sm:hidden">{sec.shortLabel}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+
+              {/* Compact mobile/tablet status badge when XL left badge is hidden */}
+              <div className="hidden sm:flex xl:hidden items-center gap-1.5 shrink-0">
+                <span className="font-mono-tabular text-[12px] font-semibold text-[var(--ink-secondary)]">
+                  {caseData.id}
+                </span>
+                <ReviewStatusBadge status={workflow.status} compact />
+              </div>
             </div>
           </div>
         </div>
@@ -740,7 +916,7 @@ export function WorkspaceClient({
           )}
 
           {/* 2. SATELLITE IMAGERY CENTERPIECE + CHANGE OVER TIME */}
-          <section id="visual-stage" data-tour="visual-stage" className="space-y-4 scroll-mt-24">
+          <section id="visual-stage" data-tour="visual-stage" className="space-y-4 scroll-mt-40">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[20px] font-semibold text-[var(--ink-primary)]">
@@ -794,42 +970,46 @@ export function WorkspaceClient({
             </div>
 
             {stageMode === "compare" ? (
-              <ImageComparator
-                caseData={caseData}
-                activeStep={activeStep}
-                availableObservations={availableObservations}
-                beforeDate={effectiveBeforeDate}
-                afterDate={effectiveAfterDate}
-                onChangeBefore={setBeforeDate}
-                onChangeAfter={handleChangeAfter}
-                onModeChange={setCompareSubMode}
-                showChangeOverlay={showChangeOverlay}
-                onToggleChangeOverlay={setShowChangeOverlay}
-                scientificMode={scientificMode}
-              />
+              <div key="compare-stage" className="tc-media-fade">
+                <ImageComparator
+                  caseData={caseData}
+                  activeStep={activeStep}
+                  availableObservations={availableObservations}
+                  beforeDate={effectiveBeforeDate}
+                  afterDate={effectiveAfterDate}
+                  onChangeBefore={setBeforeDate}
+                  onChangeAfter={handleChangeAfter}
+                  onModeChange={setCompareSubMode}
+                  showChangeOverlay={showChangeOverlay}
+                  onToggleChangeOverlay={setShowChangeOverlay}
+                  scientificMode={scientificMode}
+                />
+              </div>
             ) : (
-              <CaseMap
-                caseData={caseData}
-                activeStep={activeStep}
-                activeObs={activeObs}
-                availableObservations={availableObservations}
-                onSelectMapImageDate={handleChangeAfter}
-                selectedTwinId={selectedTwinId}
-                onSelectTwin={setSelectedTwinId}
-                annotations={datedAnnotations}
-                focusedAnnotationId={focusedAnnotationId}
-                showChangeOverlay={showChangeOverlay}
-                onToggleChangeOverlay={setShowChangeOverlay}
-                showTwins={showTwins}
-                onToggleTwins={setShowTwins}
-                drawTool={drawTool}
-                onDrawToolChange={setDrawTool}
-                draft={mapDraft}
-                onDraftChange={setMapDraft}
-                onSaveAnnotation={handleSaveAnnotation}
-                onSwitchToCompare={() => setStageMode("compare")}
-                flyTarget={flyTarget}
-              />
+              <div key="map-stage" className="tc-media-fade">
+                <CaseMap
+                  caseData={caseData}
+                  activeStep={activeStep}
+                  activeObs={activeObs}
+                  availableObservations={availableObservations}
+                  onSelectMapImageDate={handleChangeAfter}
+                  selectedTwinId={selectedTwinId}
+                  onSelectTwin={setSelectedTwinId}
+                  annotations={datedAnnotations}
+                  focusedAnnotationId={focusedAnnotationId}
+                  showChangeOverlay={showChangeOverlay}
+                  onToggleChangeOverlay={setShowChangeOverlay}
+                  showTwins={showTwins}
+                  onToggleTwins={setShowTwins}
+                  drawTool={drawTool}
+                  onDrawToolChange={setDrawTool}
+                  draft={mapDraft}
+                  onDraftChange={setMapDraft}
+                  onSaveAnnotation={handleSaveAnnotation}
+                  onSwitchToCompare={() => setStageMode("compare")}
+                  flyTarget={flyTarget}
+                />
+              </div>
             )}
 
             <EvidenceTimeline
@@ -853,28 +1033,30 @@ export function WorkspaceClient({
           </section>
 
           {/* 3. SIGNATURE FEATURE: Compare with Nearby Forests (Spatial Twins) */}
-          <TwinExplorer
-            caseData={caseData}
-            activeStep={activeStep}
-            selectedTwinId={selectedTwinId}
-            onSelectTwin={setSelectedTwinId}
-            onLocateTwin={handleLocateTwin}
-            onShowTwinsOnMap={() => {
-              setStageMode("map");
-              setShowTwins(true);
-              document
-                .getElementById("visual-stage")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-            scientificMode={scientificMode}
-          />
+          <div id="nearby-forests-section" className="scroll-mt-40">
+            <TwinExplorer
+              caseData={caseData}
+              activeStep={activeStep}
+              selectedTwinId={selectedTwinId}
+              onSelectTwin={setSelectedTwinId}
+              onLocateTwin={handleLocateTwin}
+              onShowTwinsOnMap={() => {
+                setStageMode("map");
+                setShowTwins(true);
+                scrollElementIntoView(document.getElementById("visual-stage"));
+              }}
+              scientificMode={scientificMode}
+            />
+          </div>
 
           {/* 4. QUESTION-DRIVEN EVIDENCE REVIEW */}
-          <EvidencePanel
-            caseData={caseData}
-            activeStep={activeStep}
-            scientificMode={scientificMode}
-          />
+          <div id="evidence-review-section" className="scroll-mt-40">
+            <EvidencePanel
+              caseData={caseData}
+              activeStep={activeStep}
+              scientificMode={scientificMode}
+            />
+          </div>
 
           {/* 5. SELF-EXPLANATORY DECISION AREA */}
           <DecisionSection
