@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { AuditVerificationResult } from "@/lib/audit-chain";
 import { WORKSPACE_HEADER, type WorkspaceMode } from "@/lib/workspace";
+import { useWorkspace } from "@/components/WorkspaceProvider";
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB client-side guard
 
@@ -31,6 +32,7 @@ export function AuditVerifyTool({
   headingLevel = "h3",
   compact = false,
 }: AuditVerifyToolProps) {
+  const { resetGeneration } = useWorkspace();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [result, setResult] = useState<AuditVerificationResult | null>(null);
   const [sourceLabel, setSourceLabel] = useState<string | null>(null);
@@ -42,6 +44,14 @@ export function AuditVerifyTool({
   const [expectedCount, setExpectedCount] = useState("");
   const [copiedRef, setCopiedRef] = useState(false);
   const [tamperDemoNote, setTamperDemoNote] = useState<string | null>(null);
+
+  // Clear stale verification output after demo reset or workspace/case change
+  useEffect(() => {
+    setResult(null);
+    setSourceLabel(null);
+    setError(null);
+    setTamperDemoNote(null);
+  }, [resetGeneration, caseId, workspace]);
 
   const verifyStoredCase = async (overrideCaseId?: string) => {
     const cid = overrideCaseId ?? caseId;
@@ -387,6 +397,11 @@ export function AuditVerifyTool({
               {result.inconsistency_detail && (
                 <div>
                   <strong>Detected issue:</strong> {result.inconsistency_detail}
+                </div>
+              )}
+              {result.annotation_verification && (
+                <div>
+                  <strong>Map note payloads:</strong> {result.annotation_verification.note}
                 </div>
               )}
               <div>

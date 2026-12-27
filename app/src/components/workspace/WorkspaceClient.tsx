@@ -41,7 +41,7 @@ import {
   WORKSPACE_HEADER,
   type WorkspaceMode,
 } from "@/lib/workspace";
-import { CaseMap, type DrawTool } from "./CaseMap";
+import { CaseMap, EMPTY_MAP_DRAFT, type DrawTool, type MapNoteDraft } from "./CaseMap";
 import { ImageComparator } from "./ImageComparator";
 import { EvidenceTimeline } from "./EvidenceTimeline";
 import { EvidencePanel } from "./EvidencePanel";
@@ -110,21 +110,45 @@ export function WorkspaceClient({
     setAnnotations(initialAnnotations);
   }, [initialWorkflow, initialEvents, initialAnnotations]);
 
-  // Warn before unloading browser tab when an unsaved map note or decision note is in progress
-  const [mapDraftDirty, setMapDraftDirty] = useState(false);
+  // Lifted map note draft state survives tab switches between Before & After and Map without losing text
+  const [mapDraft, setMapDraft] = useState<MapNoteDraft>(EMPTY_MAP_DRAFT);
   const [decisionDraftDirty, setDecisionDraftDirty] = useState(false);
+  const mapDraftDirty = Boolean(
+    mapDraft.completedGeometry ||
+      mapDraft.draftPoints.length > 0 ||
+      mapDraft.label.trim() ||
+      mapDraft.note.trim()
+  );
+  const hasUnsavedDraft = mapDraftDirty || decisionDraftDirty;
+
   useEffect(() => {
-    if (!mapDraftDirty && !decisionDraftDirty) return;
+    if (!hasUnsavedDraft) return;
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = "";
     };
     window.addEventListener("beforeunload", onBeforeUnload);
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
-  }, [mapDraftDirty, decisionDraftDirty]);
+  }, [hasUnsavedDraft]);
+
+  const confirmLeaveIfDirty = useCallback((): boolean => {
+    if (!hasUnsavedDraft) return true;
+    return window.confirm(
+      "You have an unsaved map note or decision draft. Leave this alert and discard your draft?"
+    );
+  }, [hasUnsavedDraft]);
+
+  const navigateWithGuard = useCallback(
+    (href: string) => {
+      if (!confirmLeaveIfDirty()) return;
+      router.push(wsHref(href));
+    },
+    [confirmLeaveIfDirty, router, wsHref]
+  );
 
   // Default to Before & After satellite comparison for immediate visual clarity!
   const [stageMode, setStageMode] = useState<StageMode>("compare");
+  const [compareSubMode, setCompareSubMode] = useState<"swipe" | "side_by_side" | "single">("swipe");
   const [scientificMode, setScientificMode] = useState(false);
   const [showChangeOverlay, setShowChangeOverlay] = useState(false);
   const [showTwins, setShowTwins] = useState(false);
@@ -225,29 +249,70 @@ export function WorkspaceClient({
     return availableObservations[0]?.date ?? caseData.defaults.before_date;
   }, [availableObservations, beforeDate, caseData.defaults.before_date]);
 
-  const handleChangeAsOf = (nextAsOf: string) => {
-    setAsOfDate(nextAsOf);
-    const avail = caseData.observations.filter(
-      (o) => o.date <= nextAsOf && o.known_date <= nextAsOf
-    );
-    const latestUsablePost = [...avail]
-      .reverse()
-      .find((o) => o.date >= caseData.first_date && o.usable);
-    const chosen = latestUsablePost ?? avail[avail.length - 1];
-    if (chosen) {
-      setActiveImageDate(chosen.date);
-      setAfterDate(chosen.date);
-    }
-  };
+  const handleChangeAsOf = useCallback(
+    (nextAsOf: string, syncUrl = true) => {
+      setAsOfDate(nextAsOf);
+      const avail = caseData.observations.filter(
+        (o) => o.date <= nextAsOf && o.known_date <= nextAsOf
+      );
+      const latestUsablePost = [...avail]
+        .reverse()
+        .find((o) => o.date >= caseData.first_date && o.usable);
+      const chosen = latestUsablePost ?? avail[avail.length - 1];
+      if (chosen) {
+        setActiveImageDate(chosen.date);
+        setAfterDate(chosen.date);
+      }
+      if (syncUrl && typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        if (nextAsOf >= caseData.defaults.as_of) {
+          url.searchParams.delete("as_of");
+        } else {
+          url.searchParams.set("as_of", nextAsOf);
+        }
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    },
+    [caseData.observations, caseData.first_date, caseData.defaults.as_of]
+  );
 
-  const handleSelectImageDate = (d: string) => {
+  // Sync browser Back/Forward navigation with as_of query parameter
+  useEffect(() => {
+    const onPopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const paramAsOf = params.get("as_of");
+      const minDate = caseData.timeline[0]?.as_of ?? caseData.first_date;
+      const maxDate = caseData.defaults.as_of;
+      if (paramAsOf && /^\d{4}-\d{2}-\d{2}$/.test(paramAsOf)) {
+        const clamped = paramAsOf < minDate ? minDate : paramAsOf > maxDate ? maxDate : paramAsOf;
+        handleChangeAsOf(clamped, false);
+      } else {
+        handleChangeAsOf(maxDate, false);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [caseData.timeline, caseData.first_date, caseData.defaults.as_of, handleChangeAsOf]);
+
+  const handleChangeAfter = useCallback((d: string) => {
+    setAfterDate(d);
     setActiveImageDate(d);
-    if (d >= caseData.first_date) {
-      setAfterDate(d);
-    } else {
-      setBeforeDate(d);
-    }
-  };
+  }, []);
+
+  const handleSelectImageDate = useCallback(
+    (d: string) => {
+      setActiveImageDate(d);
+      if (stageMode === "compare" && compareSubMode === "single") {
+        // In Single mode only afterDate is rendered, so always update it
+        setAfterDate(d);
+      } else if (d >= caseData.first_date) {
+        setAfterDate(d);
+      } else {
+        setBeforeDate(d);
+      }
+    },
+    [stageMode, compareSubMode, caseData.first_date]
+  );
 
   const currentIdx = allCases.findIndex((c) => c.id === caseData.id);
   const prevCase = currentIdx > 0 ? allCases[currentIdx - 1] : null;
@@ -322,7 +387,7 @@ export function WorkspaceClient({
     return data.event as ReviewEvent;
   };
 
-  const handleRunWatchdogCheck = async (targetAsOf: string) => {
+  const handleRunWatchdogCheck = async (targetAsOf: string, expectedDecisionUuid?: string) => {
     let reviewerId = workspace === "demo" ? "Demo Reviewer (Simulated)" : "Reviewer-1";
     if (workspace !== "demo") {
       try {
@@ -339,6 +404,7 @@ export function WorkspaceClient({
       },
       body: JSON.stringify({
         evaluation_as_of: targetAsOf,
+        expected_decision_uuid: expectedDecisionUuid ?? workflow.latest_decision?.event_uuid ?? null,
         triggered_by: reviewerId,
       }),
     });
@@ -348,7 +414,9 @@ export function WorkspaceClient({
     }
     if (Array.isArray(data.events)) setEvents(data.events);
     if (data.workflow) setWorkflow(data.workflow);
-    if (data.reopened) {
+    if (data.conflict) {
+      showToast("Another decision was saved after this page loaded — refreshed view.");
+    } else if (data.reopened) {
       showToast(`Watchdog reopened ${caseData.id} for another review.`);
     } else if (data.eligible && data.evaluation) {
       showToast(data.evaluation.plain_headline);
@@ -360,7 +428,7 @@ export function WorkspaceClient({
     setStageMode("compare");
     const targetAsOf =
       workflow.reopen_event?.watchdog_payload?.evaluation_as_of ?? caseData.defaults.as_of;
-    setAsOfDate(targetAsOf);
+    handleChangeAsOf(targetAsOf);
     setBeforeDate(baselineImgDate);
     setAfterDate(triggerImgDate);
     setActiveImageDate(triggerImgDate);
@@ -386,7 +454,27 @@ export function WorkspaceClient({
   };
 
   const currentOutlineHa =
-    caseData.outlines[activeStep.outline_date]?.area_ha ?? caseData.area_ha;
+    activeStep.outline_ha ??
+    caseData.outlines[activeStep.outline_date]?.area_ha ??
+    caseData.area_ha;
+
+  // Replay-safe views: filter annotations, reopening banner, and priority by activeStep.as_of
+  const datedAnnotations = useMemo(
+    () =>
+      annotations.filter(
+        (a) =>
+          !a.archived &&
+          a.image_date <= activeStep.as_of &&
+          a.evidence_as_of <= activeStep.as_of
+      ),
+    [annotations, activeStep.as_of]
+  );
+
+  const activePriority = isReplaying && activeStep.priority ? activeStep.priority : caseData.priority;
+  const showReopenBanner =
+    workflow.status === "reopened" &&
+    Boolean(workflow.reopen_event) &&
+    (!isReplaying || (workflow.reopen_event!.evidence_as_of <= activeStep.as_of));
 
   return (
     <>
@@ -397,6 +485,9 @@ export function WorkspaceClient({
             <div className="flex flex-wrap items-center gap-2 min-w-0">
               <Link
                 href={wsHref("/")}
+                onClick={(e) => {
+                  if (!confirmLeaveIfDirty()) e.preventDefault();
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] border border-[var(--border-soft)] min-h-[36px]"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -407,7 +498,7 @@ export function WorkspaceClient({
                 <button
                   type="button"
                   disabled={!prevCase}
-                  onClick={() => prevCase && router.push(wsHref(`/cases/${prevCase.id}`))}
+                  onClick={() => prevCase && navigateWithGuard(`/cases/${prevCase.id}`)}
                   className="p-2 hover:bg-white disabled:opacity-35 border-r border-[var(--border-soft)] min-h-[36px] min-w-[36px] flex items-center justify-center"
                   aria-label="Previous alert"
                   title={prevCase ? `Previous alert (${prevCase.id})` : "First alert"}
@@ -416,7 +507,7 @@ export function WorkspaceClient({
                 </button>
                 <select
                   value={caseData.id}
-                  onChange={(e) => router.push(wsHref(`/cases/${e.target.value}`))}
+                  onChange={(e) => navigateWithGuard(`/cases/${e.target.value}`)}
                   aria-label="Switch to another alert"
                   className="px-2.5 py-1.5 text-[13.5px] font-medium bg-transparent focus:outline-none max-w-[195px] sm:max-w-[250px] min-h-[36px]"
                 >
@@ -429,7 +520,7 @@ export function WorkspaceClient({
                 <button
                   type="button"
                   disabled={!nextCase}
-                  onClick={() => nextCase && router.push(wsHref(`/cases/${nextCase.id}`))}
+                  onClick={() => nextCase && navigateWithGuard(`/cases/${nextCase.id}`)}
                   className="p-2 hover:bg-white disabled:opacity-35 border-l border-[var(--border-soft)] min-h-[36px] min-w-[36px] flex items-center justify-center"
                   aria-label="Next alert"
                   title={nextCase ? `Next alert (${nextCase.id})` : "Last alert"}
@@ -543,7 +634,7 @@ export function WorkspaceClient({
                 </h1>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <EvidenceSummaryBadge reading={activeStep.reading} />
-                  <PriorityPill tier={caseData.priority.tier} />
+                  <PriorityPill tier={activePriority.tier} />
                   <ReviewStatusBadge status={workflow.status} />
                 </div>
               </div>
@@ -638,8 +729,8 @@ export function WorkspaceClient({
             )}
           </section>
 
-          {/* SIGNATURE REOPENED-ALERT EXPERIENCE (shown whenever Watchdog reopened this alert) */}
-          {workflow.status === "reopened" && workflow.reopen_event && (
+          {/* SIGNATURE REOPENED-ALERT EXPERIENCE (strictly hidden when rewound before the reopening date) */}
+          {showReopenBanner && workflow.reopen_event && (
             <ReopenedAlertBanner
               caseData={caseData}
               reopenEvent={workflow.reopen_event}
@@ -670,10 +761,7 @@ export function WorkspaceClient({
                   type="button"
                   role="tab"
                   aria-selected={stageMode === "compare"}
-                  onClick={() => {
-                    setDrawTool("none");
-                    setStageMode("compare");
-                  }}
+                  onClick={() => setStageMode("compare")}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[13.5px] font-semibold transition-colors ${
                     stageMode === "compare"
                       ? "bg-[var(--brand-forest)] text-white"
@@ -696,6 +784,11 @@ export function WorkspaceClient({
                 >
                   <MapIcon className="w-4 h-4" aria-hidden="true" />
                   <span>Explore on Map &amp; Draw Notes</span>
+                  {mapDraftDirty && (
+                    <span className="ml-1 px-1.5 py-0.5 text-[10.5px] rounded-full bg-amber-400 text-[#12221b] font-bold">
+                      Draft
+                    </span>
+                  )}
                 </button>
               </div>
             </div>
@@ -708,7 +801,8 @@ export function WorkspaceClient({
                 beforeDate={effectiveBeforeDate}
                 afterDate={effectiveAfterDate}
                 onChangeBefore={setBeforeDate}
-                onChangeAfter={setAfterDate}
+                onChangeAfter={handleChangeAfter}
+                onModeChange={setCompareSubMode}
                 showChangeOverlay={showChangeOverlay}
                 onToggleChangeOverlay={setShowChangeOverlay}
                 scientificMode={scientificMode}
@@ -718,9 +812,11 @@ export function WorkspaceClient({
                 caseData={caseData}
                 activeStep={activeStep}
                 activeObs={activeObs}
+                availableObservations={availableObservations}
+                onSelectMapImageDate={handleChangeAfter}
                 selectedTwinId={selectedTwinId}
                 onSelectTwin={setSelectedTwinId}
-                annotations={annotations}
+                annotations={datedAnnotations}
                 focusedAnnotationId={focusedAnnotationId}
                 showChangeOverlay={showChangeOverlay}
                 onToggleChangeOverlay={setShowChangeOverlay}
@@ -728,12 +824,10 @@ export function WorkspaceClient({
                 onToggleTwins={setShowTwins}
                 drawTool={drawTool}
                 onDrawToolChange={setDrawTool}
+                draft={mapDraft}
+                onDraftChange={setMapDraft}
                 onSaveAnnotation={handleSaveAnnotation}
-                onSwitchToCompare={() => {
-                  setDrawTool("none");
-                  setStageMode("compare");
-                }}
-                onDraftDirtyChange={setMapDraftDirty}
+                onSwitchToCompare={() => setStageMode("compare")}
                 flyTarget={flyTarget}
               />
             )}
@@ -787,13 +881,20 @@ export function WorkspaceClient({
             workspace={workspace}
             caseData={caseData}
             activeStep={activeStep}
-            annotations={annotations}
+            annotations={datedAnnotations}
             nextPendingCase={nextCase ?? null}
             onDraftDirtyChange={setDecisionDraftDirty}
             onSubmit={handleSubmitDecision}
           />
 
-          {/* 6. SAVED MAP NOTES & REVIEW HISTORY */}
+          {/* 6. SAVED MAP NOTES & COMPLETE REVIEW HISTORY (explicitly separated from dated replay) */}
+          {isReplaying && (events.length > 0 || annotations.length > datedAnnotations.length) && (
+            <div className="bg-[var(--bg-sage)]/50 border border-[var(--border-soft)] rounded-xl px-4 py-2 text-[12.5px] text-[var(--ink-secondary)]">
+              <strong>Complete Audit History:</strong> The section below shows the full saved review
+              history and all saved map notes across every date, kept separate from the historical
+              replay view above ({formatHumanDate(activeStep.as_of)}).
+            </div>
+          )}
           <HistoryPanel
             workspace={workspace}
             caseData={caseData}

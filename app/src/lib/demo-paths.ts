@@ -53,16 +53,16 @@ export const DEMO_PATHS: DemoPath[] = [
     id: "C",
     code: "Path C",
     title: "The Seasonal Change (Spatial Twins)",
-    caseId: "MDD-1197",
+    caseId: "MDD-1741",
     tag: "Nearby forest comparison",
     duration: "~1 min",
     summary:
-      "See how an apparent drop in greenness inside Tambopata Reserve matches 12 comparable undisturbed forests nearby, supporting an evidence-based seasonal dismissal.",
-    startHref: "/cases/MDD-1197?workspace=demo",
+      "Start on September 27 inside Tambopata Reserve where greenness dropped alongside 12 comparable undisturbed forests, record a seasonal dismissal, then advance to the October 22 clear pass to confirm Watchdog keeps the dismissal intact.",
+    startHref: "/cases/MDD-1741?workspace=demo&as_of=2025-09-27",
     steps: [
-      "Compare before-and-after satellite imagery.",
-      "Inspect the 'Is this change happening everywhere nearby?' Spatial Twins chart and patch pairs.",
-      "Dismiss with 'Seasonal vegetation change' and confirm Watchdog respects shared seasonal behaviour.",
+      "Inspect the September 27 clear view and the Spatial Twins comparison showing shared seasonal browning.",
+      "Dismiss with 'Seasonal vegetation change' and a testable expectation.",
+      "Advance to the next usable image (October 22) and run Watchdog to confirm shared seasonal behaviour still holds with no false reopening.",
     ],
   },
   {

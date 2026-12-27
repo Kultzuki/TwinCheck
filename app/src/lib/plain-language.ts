@@ -254,6 +254,9 @@ export function buildCaseNarrative(caseData: CaseDetail, step: TimelineStep): {
     caseData.water_m,
     step.checks.river.status
   );
+  const datedOutlineHa =
+    step.outline_ha ?? caseData.outlines[step.outline_date]?.area_ha ?? caseData.area_ha;
+  const totalMatched = step.twins_total ?? caseData.twins.length;
 
   let summary = "";
   if (step.reading === "loss_supported") {
@@ -271,10 +274,10 @@ export function buildCaseNarrative(caseData: CaseDetail, step: TimelineStep): {
   } else if (step.reading === "shared_change") {
     summary = `Although the marked area in ${place} became less green after ${formatHumanDate(caseData.first_date)}, nearby undisturbed forests changed by a very similar amount — suggesting dry-season leaf browning rather than tree cutting.`;
   } else if (step.reading === "not_forest_before") {
-    summary = `Before the alert on ${formatHumanDate(caseData.first_date)}, less than 30% of the marked area was dense forest (${step.forest_ha.toFixed(2)} ha of ${caseData.area_ha.toFixed(2)} ha). Changes here likely reflect water levels, sandbars, or already-open land.`;
+    summary = `Before the alert on ${formatHumanDate(caseData.first_date)}, less than 30% of the marked outline was dense forest (${step.forest_ha.toFixed(2)} ha of ${datedOutlineHa.toFixed(2)} ha). Changes here likely reflect water levels, sandbars, or already-open land.`;
   } else if (step.reading === "not_enough_evidence") {
     summary =
-      caseData.twins.length < 5
+      totalMatched < 5
         ? `Only ${step.forest_ha.toFixed(2)} hectares of established forest were inside this outline and fewer than 5 comparable nearby forests were available, so there is not enough evidence to make an automated call.`
         : `By ${formatHumanDate(step.as_of)}, clouds or limited passes prevented enough clear satellite views to judge whether forest was lost.`;
   } else {
@@ -282,7 +285,6 @@ export function buildCaseNarrative(caseData: CaseDetail, step: TimelineStep): {
   }
 
   // Plain-English comparison takeaway (always distinguishing matched vs clear twins on this date)
-  const totalMatched = caseData.twins.length;
   const clearUsed = step.twins_used;
   let comparisonTakeaway = "";
   if (totalMatched < 5) {
@@ -330,70 +332,113 @@ export function buildQuestionEvidence(
   opticalUpToDate: OpticalEngineRow[]
 ): QuestionEvidenceItem[] {
   const checks: EngineChecks = step.checks;
-  const last = step.last_optical;
+  const datedOutlineHa =
+    step.outline_ha ?? caseData.outlines[step.outline_date]?.area_ha ?? caseData.area_ha;
+  const totalMatched = step.twins_total ?? caseData.twins.length;
+
+  // Strictly separate latest acquisition, latest clear pass (>=70% clear), and latest valid comparison (>=70% clear & >=5 twins)
+  const latestAcq = step.last_optical ?? opticalUpToDate[opticalUpToDate.length - 1] ?? null;
+  const latestClear =
+    step.last_clear_optical ??
+    [...opticalUpToDate].reverse().find((r) => r.clear >= 0.7) ??
+    null;
+  const latestJudged =
+    step.last_judged_optical ??
+    [...opticalUpToDate].reverse().find((r) => typeof r.gap === "number" && r.twins >= 5) ??
+    null;
+
   const asOfHuman = formatHumanDate(step.as_of);
-  const judgedCount = opticalUpToDate.filter((r) => typeof r.gap === "number" && r.twins >= 5).length;
+  const judgedRows = opticalUpToDate.filter((r) => typeof r.gap === "number" && r.twins >= 5);
+  const judgedCount = judgedRows.length;
   const items: QuestionEvidenceItem[] = [];
 
-  // 1. Optical vegetation change
-  const optGroup =
-    step.reading === "loss_supported"
+  // 1. Optical vegetation change (derived strictly from eligible optical comparisons — cloudy passes stay inconclusive)
+  const opticalInconclusive =
+    step.reading === "not_enough_evidence" ||
+    step.reading === "possible_loss" ||
+    !latestJudged;
+
+  const optGroup: QuestionEvidenceItem["group"] =
+    step.reading === "loss_supported" && latestJudged
       ? "supporting"
-      : step.reading === "possible_loss" || !last
+      : opticalInconclusive
       ? "inconclusive"
       : "alternatives";
+
+  let optAnswerHeadline: string;
+  let optStatusLabel: string;
+  let optVerdict: QuestionVerdict;
+  let optExplanation: string;
+
+  if (step.reading === "loss_supported" && latestJudged) {
+    optAnswerHeadline = `Yes — about ${step.lost_ha?.toFixed(2) ?? "—"} ha lost greenness across clear views`;
+    optStatusLabel = "Supports forest loss";
+    optVerdict = "supports_loss";
+    optExplanation = `Clear optical satellite images detected a sustained drop in vegetation greenness over ${step.lost_ha?.toFixed(2) ?? "—"} hectares inside the marked area (first seen ${formatHumanDate(step.first_loss_seen)}).`;
+  } else if (step.reading === "possible_loss") {
+    optAnswerHeadline = "Possibly — early signal seen, not yet confirmed by optical persistence";
+    optStatusLabel = "Unconfirmed change";
+    optVerdict = "inconclusive";
+    optExplanation = `Available evidence through ${asOfHuman} suggests a possible vegetation drop, but TwinCheck requires sustained multi-view confirmation before treating loss as supported.`;
+  } else if (step.reading === "not_enough_evidence" || !latestJudged) {
+    optStatusLabel = "More imagery needed";
+    optVerdict = "inconclusive";
+    if (!latestAcq) {
+      optAnswerHeadline = "Not yet known — no post-alert optical satellite pass available yet";
+      optExplanation = `No post-alert optical satellite pass was available yet by ${asOfHuman}.`;
+    } else if (!latestClear) {
+      optAnswerHeadline = `Not yet known — clouds blocked optical views (${Math.round(latestAcq.clear * 100)}% clear on latest pass)`;
+      optExplanation = `The latest satellite pass on ${formatHumanDate(latestAcq.date)} was only ${Math.round(latestAcq.clear * 100)}% clear (at least 70% clear is required). Cloudy passes are never counted as evidence for or against forest loss.`;
+    } else if (judgedCount === 0) {
+      optAnswerHeadline = "Not yet known — clear pass lacked enough clear comparison forests";
+      optExplanation = `Although ${formatHumanDate(latestClear.date)} was ${Math.round(latestClear.clear * 100)}% clear over the alert, fewer than 5 matched nearby forests were clear on that date, so no reliable optical comparison could be made.`;
+    } else if (latestJudged) {
+      optAnswerHeadline = `Not yet confirmed — only ${judgedCount} clear comparable view${judgedCount === 1 ? "" : "s"} so far`;
+      optExplanation = `By ${asOfHuman}, only ${judgedCount} qualifying optical comparison (${formatHumanDate(latestJudged.date)}) was available; at least 2 clear comparable views are needed to conclude no forest loss occurred.`;
+    } else {
+      optAnswerHeadline = "Not yet confirmed — additional clear comparable views needed";
+      optExplanation = `By ${asOfHuman}, insufficient qualifying optical comparisons were available to confirm or rule out forest loss.`;
+    }
+  } else {
+    optAnswerHeadline = "No — clear images show greenness stayed close to normal";
+    optStatusLabel = "Weakens loss claim";
+    optVerdict = "alternative";
+    optExplanation = `On the latest qualifying clear comparison (${formatHumanDate(latestJudged.date)}, ${Math.round(latestJudged.clear * 100)}% clear with ${latestJudged.twins} matched forests), vegetation inside the previously forested outline did not show a persistent local drop.`;
+  }
+
+  const optObservedWhen = latestJudged
+    ? `Latest valid comparison: ${formatHumanDate(latestJudged.date)} (available ${formatHumanDate(latestJudged.known_at.slice(0, 10))})`
+    : latestClear
+    ? `Latest clear pass: ${formatHumanDate(latestClear.date)} (insufficient twins for comparison)`
+    : latestAcq
+    ? `Latest pass: ${formatHumanDate(latestAcq.date)} (${Math.round(latestAcq.clear * 100)}% clear — not usable)`
+    : `Checked through ${asOfHuman}`;
+
   items.push({
     id: "optical",
     group: optGroup,
     question: "Did the forest become noticeably less green?",
-    answerHeadline:
-      step.reading === "loss_supported"
-        ? `Yes — about ${step.lost_ha?.toFixed(2) ?? "—"} ha lost greenness across multiple clear views`
-        : step.reading === "possible_loss"
-        ? "Possibly — one image shows a drop, not yet confirmed"
-        : last
-        ? "No — clear images show greenness stayed close to normal"
-        : "Not yet known — waiting for a clear satellite view",
-    statusLabel:
-      step.reading === "loss_supported"
-        ? "Supports forest loss"
-        : step.reading === "possible_loss"
-        ? "Unconfirmed change"
-        : last
-        ? "Weakens loss claim"
-        : "More imagery needed",
-    verdict:
-      step.reading === "loss_supported"
-        ? "supports_loss"
-        : step.reading === "possible_loss" || !last
-        ? "inconclusive"
-        : "alternative",
-    explanation:
-      step.reading === "loss_supported"
-        ? `Clear optical satellite images detected a sustained drop in vegetation greenness over ${step.lost_ha?.toFixed(2) ?? "—"} hectares inside the marked area (first seen ${formatHumanDate(step.first_loss_seen)}).`
-        : step.reading === "possible_loss"
-        ? `One observation showed a sharp local drop in greenness, but TwinCheck requires a second confirming clear view or radar agreement before treating loss as supported.`
-        : last
-        ? `On the latest clear view (${formatHumanDate(last.date)}), vegetation inside the previously forested outline did not show a persistent local drop.`
-        : `No clear optical comparison was available yet by ${asOfHuman}.`,
+    answerHeadline: optAnswerHeadline,
+    statusLabel: optStatusLabel,
+    verdict: optVerdict,
+    explanation: optExplanation,
     whyItMatters:
       "Satellite images measure how green healthy tree canopy is. When trees are removed, bare soil or cut vegetation reflects light very differently, causing a sharp drop in greenness.",
     limitation:
       judgedCount < 2
-        ? "Fewer than 2 clear satellite views were available by this date, so persistence cannot be confirmed yet."
+        ? "Fewer than 2 clear comparable satellite views were available by this date, so optical persistence cannot be confirmed yet."
         : "Optical greenness alone cannot tell whether vegetation removal was legally permitted, nor can it always distinguish lush green crops from forest.",
-    observedWhen: last
-      ? `Latest clear view: ${formatHumanDate(last.date)} (available ${formatHumanDate(last.known_at.slice(0, 10))})`
-      : `Checked through ${asOfHuman}`,
+    observedWhen: optObservedWhen,
     source: "Copernicus Sentinel-2 satellite imagery",
     measurements: [
-      { label: "Total alert outline area", value: `${caseData.area_ha.toFixed(2)} ha` },
+      { label: "Dated alert outline area", value: `${datedOutlineHa.toFixed(2)} ha` },
+      { label: "Original alert cluster area (full archive)", value: `${caseData.area_ha.toFixed(2)} ha` },
       { label: "Forested area before alert", value: `${step.forest_ha.toFixed(2)} ha` },
       { label: "Detected loss inside outline", value: step.lost_ha !== null ? `${step.lost_ha.toFixed(2)} ha` : "—" },
-      { label: "Clear comparable views", value: `${judgedCount} of ${opticalUpToDate.length} passes` },
-      { label: "Latest alert NDVI change", value: last?.change !== undefined ? last.change.toFixed(3) : "—" },
-      { label: "Difference vs. comparison forests (NDVI gap)", value: last?.gap !== undefined ? last.gap.toFixed(3) : "—" },
-      { label: "Statistical Z-score (NDVI / NBR)", value: last?.z !== undefined && last?.nbr_z !== undefined ? `${last.z.toFixed(1)} / ${last.nbr_z.toFixed(1)}` : "—" },
+      { label: "Clear comparable views (>=70% clear, >=5 twins)", value: `${judgedCount} of ${opticalUpToDate.length} passes` },
+      { label: "Latest valid comparison NDVI change", value: latestJudged?.change !== undefined ? latestJudged.change.toFixed(3) : "—" },
+      { label: "Difference vs. comparison forests (NDVI gap)", value: latestJudged?.gap !== undefined ? latestJudged.gap.toFixed(3) : "—" },
+      { label: "Statistical Z-score (NDVI / NBR)", value: latestJudged?.z !== undefined && latestJudged?.nbr_z !== undefined ? `${latestJudged.z.toFixed(1)} / ${latestJudged.nbr_z.toFixed(1)}` : "—" },
     ],
   });
 
@@ -445,13 +490,13 @@ export function buildQuestionEvidence(
       caseData.season_prior_ndvi !== null && caseData.season_prior_ndvi < -0.05
         ? "Historical 2024 images show this forest also experienced noticeable dry-season browning the previous year."
         : "Comparison forests strengthen interpretation but cannot prove deforestation on their own.",
-    observedWhen: last
-      ? `Compared on ${formatHumanDate(last.date)} (${step.twins_used} of ${caseData.twins.length} matched areas cloud-free)`
-      : `${caseData.twins.length} comparison forests matched before the alert`,
+    observedWhen: latestJudged
+      ? `Compared on ${formatHumanDate(latestJudged.date)} (${step.twins_used} of ${totalMatched} matched areas cloud-free)`
+      : `${totalMatched} comparison forests matched for this outline`,
     source: "TwinCheck Nearby Forest Comparison (2024 & 2025 Sentinel-2)",
     measurements: [
-      { label: "Matched comparison forests", value: `${caseData.twins.length} (minimum 5 required)` },
-      { label: "Cloud-free comparison forests on latest view", value: `${step.twins_used}` },
+      { label: "Matched comparison forests (dated outline)", value: `${totalMatched} (minimum 5 required)` },
+      { label: "Cloud-free comparison forests on latest comparison", value: `${step.twins_used}` },
       { label: "Alert area NDVI change", value: seas.change !== null ? seas.change.toFixed(3) : "—" },
       { label: "Comparison forests median NDVI change", value: seas.twin_change !== null ? seas.twin_change.toFixed(3) : "—" },
       { label: "Previous year (2024) dry-season NDVI shift", value: caseData.season_prior_ndvi !== null ? caseData.season_prior_ndvi.toFixed(3) : "—" },
@@ -461,14 +506,31 @@ export function buildQuestionEvidence(
   // 3. Cloud-penetrating radar
   const rStatus = checks.radar.status;
   const rTracks = checks.radar.tracks;
-  const latestRadar = rTracks
-    .map((t) => t.last_date)
-    .filter((d): d is string => Boolean(d))
-    .sort()
-    .pop();
   const supportingTracks = rTracks.filter(
-    (t) => typeof t.gap_db === "number" && t.gap_db <= -1.2 && (t.z ?? 0) <= -3
+    (t) =>
+      t.supports_loss === true ||
+      (typeof t.gap_db === "number" && t.gap_db <= -1.2 && (t.z ?? 0) <= -3)
   );
+  const latestRadar =
+    (rStatus === "supports_loss"
+      ? checks.radar.latest_supporting_date ??
+        supportingTracks
+          .map((t) => t.last_date)
+          .filter((d): d is string => Boolean(d))
+          .sort()
+          .pop()
+      : checks.radar.latest_usable_date ??
+        rTracks
+          .filter((t) => typeof t.gap_db === "number")
+          .map((t) => t.last_date)
+          .filter((d): d is string => Boolean(d))
+          .sort()
+          .pop()) ??
+    rTracks
+      .map((t) => t.last_date)
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .pop();
   items.push({
     id: "radar",
     group: rStatus === "supports_loss" ? "supporting" : "inconclusive",
@@ -497,15 +559,17 @@ export function buildQuestionEvidence(
     limitation:
       "Each satellite orbit track is evaluated separately because viewing angle changes radar brightness. Steep slopes can also distort radar readings.",
     observedWhen: latestRadar
-      ? `Latest radar pass through ${asOfHuman}: ${formatHumanDate(latestRadar)}`
+      ? rStatus === "supports_loss"
+        ? `Latest confirming radar pass: ${formatHumanDate(latestRadar)}`
+        : `Latest radar pass through ${asOfHuman}: ${formatHumanDate(latestRadar)}`
       : `No post-alert radar passes ready by ${asOfHuman}`,
     source: "NASA OPERA Sentinel-1 Radar (30 m resolution, VH polarization)",
     measurements: rTracks.length
       ? rTracks.map((t) => ({
-          label: `Orbit track T${t.track} (${t.before} before / ${t.after} after)`,
+          label: `Orbit track T${t.track} (${t.before} before / ${t.total_after ?? t.after} after; rolling ${t.after}-pass window)`,
           value:
             t.gap_db !== undefined
-              ? `${t.gap_db >= 0 ? "+" : ""}${t.gap_db.toFixed(2)} dB vs. twins (z = ${t.z?.toFixed(1)})`
+              ? `${t.gap_db >= 0 ? "+" : ""}${t.gap_db.toFixed(2)} dB vs. twins (z = ${t.z?.toFixed(1)})${t.supports_loss ? " · supports loss" : ""}`
               : `Not ready (latest pass: ${t.last_date ?? "none"})`,
         }))
       : [{ label: "Satellite radar tracks", value: "None eligible for this location" }],
@@ -551,7 +615,7 @@ export function buildQuestionEvidence(
     ],
   });
 
-  // 5. Prior forest cover (was there forest here before?)
+  // 5. Prior forest cover (was there forest here before?) — uses datedOutlineHa so % and ha always agree!
   const rv = checks.river;
   const forestSharePct = Math.round(rv.forest_share * 100);
   items.push({
@@ -580,8 +644,8 @@ export function buildQuestionEvidence(
         : "context",
     explanation:
       rv.status === "not_forest_before"
-        ? `Before the alert, less than 30% of the marked outline had dense tree cover. Alerts over already-open clearings, roads, or river sandbars are not new forest loss.`
-        : `Satellite baseline imagery taken before ${formatHumanDate(caseData.first_date)} shows ${step.forest_ha.toFixed(2)} hectares of dense green vegetation out of the ${caseData.area_ha.toFixed(2)}-hectare alert outline.`,
+        ? `Before the alert, less than 30% of the marked outline (${step.forest_ha.toFixed(2)} ha of ${datedOutlineHa.toFixed(2)} ha) had dense tree cover. Alerts over already-open clearings, roads, or river sandbars are not new forest loss.`
+        : `Satellite baseline imagery taken before ${formatHumanDate(caseData.first_date)} shows ${step.forest_ha.toFixed(2)} hectares of dense green vegetation out of the ${datedOutlineHa.toFixed(2)}-hectare dated alert outline (${forestSharePct}%).`,
     whyItMatters:
       "Checking what stood on the ground before the alert prevents false alarms on bare riverbanks, existing farms, or old clearings.",
     limitation:
@@ -589,7 +653,8 @@ export function buildQuestionEvidence(
     observedWhen: `Pre-alert satellite baseline (before ${formatHumanDate(caseData.first_date)}) & historical tree cover`,
     source: "Sentinel-2 pre-alert imagery & Hansen Global Forest Change (2000–2024)",
     measurements: [
-      { label: "Pre-alert dense forest share", value: `${forestSharePct}% (${step.forest_ha.toFixed(2)} ha of ${caseData.area_ha.toFixed(2)} ha)` },
+      { label: "Pre-alert dense forest share (dated outline)", value: `${forestSharePct}% (${step.forest_ha.toFixed(2)} ha of ${datedOutlineHa.toFixed(2)} ha)` },
+      { label: "Original alert cluster area (full archive)", value: `${caseData.area_ha.toFixed(2)} ha` },
       { label: "Year-2000 tree canopy cover", value: caseData.treecover_2000_pct !== null ? `${caseData.treecover_2000_pct}%` : "—" },
       { label: "Mapped prior tree loss (2001–2024)", value: `${(caseData.prior_loss_share * 100).toFixed(1)}%` },
     ],
@@ -669,7 +734,7 @@ export function buildQuestionEvidence(
       whyItMatters:
         "Satellite alert outlines sometimes only clip the edge of a larger clearing. Checking the surrounding 100 m helps reviewers see the full footprint without double-counting.",
       limitation: "Nearby loss is contextual and is never added to the inside-outline measurement.",
-      observedWhen: last ? `Latest clear view: ${formatHumanDate(last.date)}` : asOfHuman,
+      observedWhen: latestJudged ? `Latest valid comparison: ${formatHumanDate(latestJudged.date)}` : asOfHuman,
       source: "TwinCheck 100 m surrounding forest analysis",
       measurements: [
         { label: "Loss inside marked outline", value: step.lost_ha !== null ? `${step.lost_ha.toFixed(2)} ha` : "—" },
@@ -734,16 +799,17 @@ export function buildReadableEvidenceCitations(
     });
   }
 
-  if (caseData.twins.length >= 5) {
+  const totalMatched = step.twins_total ?? caseData.twins.length;
+  if (totalMatched >= 5) {
     citations.push({
-      id: `twins:${caseData.twins.length}_matched`,
-      label: `${caseData.twins.length} similar nearby forest areas used for comparison`,
+      id: `twins:${totalMatched}_matched`,
+      label: `${totalMatched} similar nearby forest areas used for comparison`,
       recommended: true,
     });
   } else {
     citations.push({
-      id: `twins:${caseData.twins.length}_insufficient`,
-      label: `Too few comparable nearby forests (${caseData.twins.length} of 5 minimum)`,
+      id: `twins:${totalMatched}_insufficient`,
+      label: `Too few comparable nearby forests (${totalMatched} of 5 minimum)`,
       recommended: true,
     });
   }

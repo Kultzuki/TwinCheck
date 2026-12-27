@@ -1,4 +1,15 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { defineConfig } from "@playwright/test";
+
+// Use a per-run isolated temp directory for E2E SQLite databases so concurrent
+// or multi-machine runs never collide on a hardcoded /tmp path.
+const e2eTmpDir =
+  process.env.TWINCHECK_E2E_TMPDIR ||
+  fs.mkdtempSync(path.join(os.tmpdir(), "twincheck-e2e-"));
+const normalDb = path.join(e2eTmpDir, "twincheck_e2e.db");
+const demoDb = path.join(e2eTmpDir, "twincheck_e2e.demo.db");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -13,8 +24,12 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
   },
   webServer: {
-    command:
-      "rm -f /tmp/twincheck_e2e.db* /tmp/twincheck_e2e.demo.db* && TWINCHECK_DB_PATH=/tmp/twincheck_e2e.db TWINCHECK_DEMO_DB_PATH=/tmp/twincheck_e2e.demo.db npx next start -p 3005 -H 127.0.0.1",
+    command: "npx next start -p 3005 -H 127.0.0.1",
+    env: {
+      ...process.env,
+      TWINCHECK_DB_PATH: normalDb,
+      TWINCHECK_DEMO_DB_PATH: demoDb,
+    },
     url: "http://127.0.0.1:3005",
     reuseExistingServer: false,
     timeout: 60_000,

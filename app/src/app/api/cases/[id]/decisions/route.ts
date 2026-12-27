@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
-import { getCaseState, listEventsForCase, recordDecision } from "@/lib/db";
+import { getCaseState, listAnnotationsForCase, listEventsForCase, recordDecision } from "@/lib/db";
 import { getReasonsForAction } from "@/lib/review-schema";
+import { validateDecisionCheckpointBindings } from "@/lib/validation";
 import { WATCHDOG_RULE_VERSION } from "@/lib/watchdog";
 import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 import type { DecisionAction, WatchdogRule } from "@/lib/types";
@@ -51,9 +52,6 @@ export async function POST(
 
   const reviewerId = String(body.reviewer_id ?? "").trim() || "Reviewer-1";
   const evidenceAsOf = String(body.evidence_as_of ?? detail.defaults.as_of).trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(evidenceAsOf)) {
-    return NextResponse.json({ error: "Invalid evidence_as_of date." }, { status: 400 });
-  }
 
   const expectedOutcome =
     body.expected_outcome !== undefined && body.expected_outcome !== null
@@ -70,21 +68,32 @@ export async function POST(
     );
   }
 
-  const nextReviewDate =
-    body.next_review_date && /^\d{4}-\d{2}-\d{2}$/.test(String(body.next_review_date))
-      ? String(body.next_review_date)
-      : null;
+  const rawNextReview =
+    body.next_review_date !== undefined && body.next_review_date !== null
+      ? String(body.next_review_date).trim()
+      : "";
+  const nextReviewDate = rawNextReview ? rawNextReview : null;
 
   const evidenceRefs = Array.isArray(body.evidence_refs)
-    ? body.evidence_refs.map((v) => String(v)).slice(0, 30)
+    ? Array.from(new Set(body.evidence_refs.map((v) => String(v)))).slice(0, 30)
     : [];
   const annotationIds = Array.isArray(body.annotation_ids)
-    ? body.annotation_ids.map((v) => String(v)).slice(0, 50)
+    ? Array.from(new Set(body.annotation_ids.map((v) => String(v)))).slice(0, 50)
     : [];
 
-  // Determine the engine's reading as of the exact date reviewed (no future leakage)
-  const stepAtDate =
-    [...detail.timeline].reverse().find((s) => s.as_of <= evidenceAsOf) ?? detail.timeline[0];
+  const existingAnnotations = listAnnotationsForCase(id, workspace);
+  const validation = validateDecisionCheckpointBindings({
+    detail,
+    evidenceAsOf,
+    nextReviewDate,
+    evidenceRefs,
+    annotationIds,
+    caseAnnotations: existingAnnotations,
+  });
+  if (!validation.valid) {
+    return NextResponse.json({ error: validation.error }, { status: 400 });
+  }
+  const stepAtDate = validation.step;
 
   const watchdogRule: WatchdogRule | null =
     action === "dismiss" || action === "hold"
@@ -92,7 +101,7 @@ export async function POST(
           reason_code: matchedReason.code,
           expected_outcome: expectedOutcome!,
           check_after_date: nextReviewDate,
-          baseline_reading: stepAtDate ? stepAtDate.reading : detail.final.reading,
+          baseline_reading: stepAtDate.reading,
           baseline_as_of: evidenceAsOf,
           reopen_trigger_hint:
             matchedReason.reopenTriggerHint ??

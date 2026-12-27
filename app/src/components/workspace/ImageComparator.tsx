@@ -28,6 +28,7 @@ interface ImageComparatorProps {
   afterDate: string;
   onChangeBefore: (d: string) => void;
   onChangeAfter: (d: string) => void;
+  onModeChange?: (mode: CompareMode) => void;
   showChangeOverlay: boolean;
   onToggleChangeOverlay: (v: boolean) => void;
   scientificMode?: boolean;
@@ -77,6 +78,7 @@ export function ImageComparator({
   afterDate,
   onChangeBefore,
   onChangeAfter,
+  onModeChange,
   showChangeOverlay,
   onToggleChangeOverlay,
   scientificMode = false,
@@ -99,6 +101,20 @@ export function ImageComparator({
   const afterObs =
     availableObservations.find((o) => o.date === afterDate) ??
     availableObservations[availableObservations.length - 1];
+  const hasPostAlertObs = useMemo(
+    () => availableObservations.some((o) => o.date >= caseData.first_date),
+    [availableObservations, caseData.first_date]
+  );
+  const afterIsPreAlert = Boolean(afterObs && afterObs.date < caseData.first_date);
+  const afterRoleLabel = afterIsPreAlert ? "Latest pre-alert" : "After";
+  const overlayKey = afterObs?.overlay ? `${afterObs.overlay}#${retrySeed}` : null;
+  const overlayFailed = Boolean(overlayKey && failedImages[overlayKey]);
+  const overlayActiveAndLoaded = Boolean(showChangeOverlay && afterObs?.overlay && !overlayFailed);
+
+  const handleSetMode = (next: CompareMode) => {
+    setMode(next);
+    onModeChange?.(next);
+  };
 
   // Escape exits expanded fullscreen comparison view
   useEffect(() => {
@@ -253,11 +269,20 @@ export function ImageComparator({
             className="w-full h-full object-contain pointer-events-none select-none"
             draggable={false}
           />
-          {withOverlay && showChangeOverlay && obs.overlay && !failedImages[obs.overlay] && (
+          {withOverlay && showChangeOverlay && obs.overlay && !failedImages[`${obs.overlay}#${retrySeed}`] && (
             <img
+              key={`${obs.overlay}#${retrySeed}`}
+              ref={(el) => {
+                const k = `${obs.overlay}#${retrySeed}`;
+                if (el && el.complete && el.naturalWidth === 0 && !failedImages[k]) {
+                  setFailedImages((prev) => ({ ...prev, [k]: true }));
+                }
+              }}
               src={obs.overlay}
               alt="Highlighted vegetation change"
-              onError={() => setFailedImages((prev) => ({ ...prev, [obs.overlay!]: true }))}
+              onError={() =>
+                setFailedImages((prev) => ({ ...prev, [`${obs.overlay!}#${retrySeed}`]: true }))
+              }
               className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none opacity-80"
               draggable={false}
             />
@@ -318,7 +343,7 @@ export function ImageComparator({
                 key={m.id}
                 type="button"
                 aria-pressed={mode === m.id}
-                onClick={() => setMode(m.id as CompareMode)}
+                onClick={() => handleSetMode(m.id as CompareMode)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-colors min-h-[32px] ${
                   mode === m.id
                     ? "bg-[#1f6349] text-white"
@@ -355,12 +380,12 @@ export function ImageComparator({
 
           <label className="inline-flex items-center gap-1.5">
             <span className="text-[12px] font-semibold text-rose-300">
-              {mode === "single" ? "Date" : "After"}
+              {mode === "single" ? "Date" : afterRoleLabel}
             </span>
             <select
               value={afterObs?.date ?? ""}
               onChange={(e) => onChangeAfter(e.target.value)}
-              aria-label="After comparison date"
+              aria-label={mode === "single" ? "Selected satellite date" : `${afterRoleLabel} comparison date`}
               className="bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white max-w-[175px] xl:max-w-[215px]"
             >
               {availableObservations.map((o) => (
@@ -390,8 +415,15 @@ export function ImageComparator({
 
           <button
             type="button"
-            aria-pressed={showChangeOverlay && Boolean(afterObs?.overlay)}
-            onClick={() => onToggleChangeOverlay(!showChangeOverlay)}
+            aria-pressed={overlayActiveAndLoaded}
+            onClick={() => {
+              if (overlayFailed) {
+                setRetrySeed((s) => s + 1);
+                onToggleChangeOverlay(true);
+              } else {
+                onToggleChangeOverlay(!showChangeOverlay);
+              }
+            }}
             disabled={!afterObs?.overlay}
             title={
               afterObs?.overlay
@@ -399,13 +431,15 @@ export function ImageComparator({
                 : "Change highlighting is only available on post-alert dates"
             }
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] font-medium border transition-colors disabled:opacity-40 min-h-[32px] ${
-              showChangeOverlay && afterObs?.overlay
+              overlayActiveAndLoaded
                 ? "border-amber-400/70 bg-amber-950/60 text-amber-100"
+                : overlayFailed && showChangeOverlay
+                ? "border-rose-400/70 bg-rose-950/60 text-rose-100"
                 : "border-white/15 text-slate-300 hover:text-white"
             }`}
           >
             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Highlight change</span>
+            <span>{overlayFailed && showChangeOverlay ? "Highlight unavailable" : "Highlight change"}</span>
           </button>
 
           <div className="inline-flex items-center border border-white/15 rounded-lg overflow-hidden">
@@ -457,6 +491,60 @@ export function ImageComparator({
           >
             {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
+        </div>
+      </div>
+
+      {/* Responsive Non-Overlapping Caption Strip Outside the Image */}
+      <div className="px-3 py-2 bg-[#0d1914] border-b border-white/10 text-[12px] text-white space-y-1.5">
+        {!hasPostAlertObs && (
+          <div className="text-[12px] text-amber-200 bg-amber-950/50 border border-amber-500/35 rounded-md px-2.5 py-1">
+            No post-alert satellite image was available yet on {formatHumanDate(activeStep.as_of)} — showing pre-alert baseline imagery only.
+          </div>
+        )}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+          {mode !== "single" && beforeObs && beforeVis && (
+            <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#101c18] border border-emerald-400/40 rounded-md px-2.5 py-1">
+              <span className="text-emerald-300 font-semibold">Before</span>
+              <span aria-hidden="true">·</span>
+              <span>{formatHumanDate(beforeObs.date)}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-slate-200">{beforeVis.shortLabel}</span>
+              {scientificMode && beforeObs.alert_ndvi !== null && (
+                <span className="font-mono-tabular text-slate-300">
+                  (NDVI {beforeObs.alert_ndvi.toFixed(2)})
+                </span>
+              )}
+            </div>
+          )}
+          {afterObs && afterVis && (
+            <div
+              className={`inline-flex flex-wrap items-center gap-1.5 bg-[#101c18] border rounded-md px-2.5 py-1 ${
+                afterIsPreAlert ? "border-amber-400/45" : "border-rose-400/45"
+              }`}
+            >
+              <span
+                className={`font-semibold ${
+                  afterIsPreAlert ? "text-amber-300" : "text-rose-300"
+                }`}
+              >
+                {mode === "single" ? "Selected view" : afterRoleLabel}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{formatHumanDate(afterObs.date)}</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-slate-200">{afterVis.shortLabel}</span>
+              {afterObs.cloud >= 0.25 && (
+                <span className="inline-flex items-center gap-1 text-amber-300">
+                  <Cloud className="w-3 h-3" aria-hidden="true" /> Clouds
+                </span>
+              )}
+              {scientificMode && afterObs.alert_ndvi !== null && (
+                <span className="font-mono-tabular text-slate-300">
+                  (NDVI {afterObs.alert_ndvi.toFixed(2)})
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -525,30 +613,6 @@ export function ImageComparator({
                 <MoveHorizontal className="w-4 h-4" aria-hidden="true" />
               </div>
             </div>
-
-            {/* Clean Human-Readable Before / After Pills */}
-            {beforeObs && beforeVis && (
-              <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-emerald-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white z-10 pointer-events-none">
-                <span className="text-emerald-300 font-semibold">Before</span> ·{" "}
-                {formatHumanDate(beforeObs.date, "short")}, 2025 · {beforeVis.shortLabel}
-                {scientificMode && beforeObs.alert_ndvi !== null && (
-                  <span className="font-mono-tabular text-slate-300 ml-1.5">
-                    (NDVI {beforeObs.alert_ndvi.toFixed(2)})
-                  </span>
-                )}
-              </div>
-            )}
-            {afterObs && afterVis && (
-              <div className="absolute top-3 right-3 bg-[#101c18]/92 border border-rose-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white z-10 pointer-events-none">
-                <span className="text-rose-300 font-semibold">After</span> ·{" "}
-                {formatHumanDate(afterObs.date, "short")}, 2025 · {afterVis.shortLabel}
-                {scientificMode && afterObs.alert_ndvi !== null && (
-                  <span className="font-mono-tabular text-slate-300 ml-1.5">
-                    (NDVI {afterObs.alert_ndvi.toFixed(2)})
-                  </span>
-                )}
-              </div>
-            )}
           </>
         )}
 
@@ -556,21 +620,9 @@ export function ImageComparator({
           <div className="grid grid-cols-1 sm:grid-cols-2 h-full divide-y sm:divide-y-0 sm:divide-x divide-white/20">
             <div className="relative h-full">
               {renderCanvasLayer(beforeObs, false)}
-              {beforeObs && beforeVis && (
-                <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-emerald-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none">
-                  <span className="text-emerald-300 font-semibold">Before</span> ·{" "}
-                  {formatHumanDate(beforeObs.date, "short")}, 2025 · {beforeVis.shortLabel}
-                </div>
-              )}
             </div>
             <div className="relative h-full">
               {renderCanvasLayer(afterObs, true)}
-              {afterObs && afterVis && (
-                <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-rose-400/45 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none">
-                  <span className="text-rose-300 font-semibold">After</span> ·{" "}
-                  {formatHumanDate(afterObs.date, "short")}, 2025 · {afterVis.shortLabel}
-                </div>
-              )}
             </div>
           </div>
         )}
@@ -578,23 +630,39 @@ export function ImageComparator({
         {mode === "single" && (
           <div className="relative w-full h-full">
             {renderCanvasLayer(afterObs, true)}
-            {afterObs && afterVis && (
-              <div className="absolute top-3 left-3 bg-[#101c18]/92 border border-white/25 rounded-lg px-3 py-1.5 text-[12.5px] text-white pointer-events-none flex items-center gap-2">
-                <span>
-                  {formatHumanDate(afterObs.date)} · {afterVis.label}
-                </span>
-                {afterObs.cloud >= 0.25 && (
-                  <span className="inline-flex items-center gap-1 text-amber-300">
-                    <Cloud className="w-3.5 h-3.5" /> Clouds present
-                  </span>
-                )}
-              </div>
-            )}
           </div>
         )}
 
-        {/* Plain-English Change Legend when Highlight Change is turned ON */}
-        {showChangeOverlay && afterObs?.overlay && (
+        {/* Explicit Failure Banner when Highlight Change PNG fails to load (never silently look like zero change) */}
+        {showChangeOverlay && afterObs?.overlay && overlayFailed && (
+          <div
+            role="alert"
+            className="absolute bottom-3 left-3 right-3 sm:left-auto sm:max-w-md bg-rose-950/95 border border-rose-400/70 rounded-lg px-3.5 py-2.5 text-[12.5px] text-rose-50 z-30 flex items-start justify-between gap-3"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong>Change-highlight layer failed to load</strong> for{" "}
+                {formatHumanDate(afterObs.date, "short")}. Missing highlight imagery does not mean
+                zero forest change.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRetrySeed((s) => s + 1);
+              }}
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-semibold text-[12px]"
+            >
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
+              <span>Retry</span>
+            </button>
+          </div>
+        )}
+
+        {/* Plain-English Change Legend when Highlight Change is turned ON and loaded */}
+        {overlayActiveAndLoaded && (
           <div className="absolute bottom-3 right-3 bg-[#101c18]/94 border border-white/15 rounded-lg px-3 py-2.5 text-[12px] text-slate-100 space-y-1.5 z-10 pointer-events-none">
             <div className="font-semibold text-slate-300 text-[11px]">
               Highlighted change legend

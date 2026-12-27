@@ -26,20 +26,84 @@ const DB_DIR = path.join(process.cwd(), "data");
 
 const cachedDbs = new Map<WorkspaceMode, { db: DatabaseSync; dbPath: string }>();
 
+function resolveCanonicalPath(targetPath: string): string {
+  const abs = path.resolve(targetPath);
+  try {
+    return fs.realpathSync.native(abs);
+  } catch {
+    // Target does not exist yet: resolve the deepest existing ancestor directory
+    const tail: string[] = [];
+    let cur = abs;
+    while (true) {
+      const parent = path.dirname(cur);
+      if (parent === cur) break;
+      tail.unshift(path.basename(cur));
+      cur = parent;
+      try {
+        const realAncestor = fs.realpathSync.native(cur);
+        return path.join(realAncestor, ...tail);
+      } catch {
+        // continue walking up
+      }
+    }
+    return abs;
+  }
+}
+
+function getFileIdentity(targetPath: string): { canonical: string; dev: number | null; ino: number | null } {
+  const canonical = resolveCanonicalPath(targetPath);
+  try {
+    const st = fs.statSync(canonical);
+    return { canonical, dev: Number(st.dev), ino: Number(st.ino) };
+  } catch {
+    return { canonical, dev: null, ino: null };
+  }
+}
+
+/**
+ * Fail-closed identity guard verifying that the normal and demonstration SQLite
+ * database paths never refer to the same physical file (including via symlinks,
+ * hardlinks, or case-insensitive filesystem aliases).
+ */
+export function assertDistinctDbFiles(normalPath: string, demoPath: string): void {
+  const normId = getFileIdentity(normalPath);
+  const demoId = getFileIdentity(demoPath);
+
+  const sameCanonical =
+    process.platform === "darwin" || process.platform === "win32"
+      ? normId.canonical.toLowerCase() === demoId.canonical.toLowerCase()
+      : normId.canonical === demoId.canonical;
+
+  if (sameCanonical) {
+    throw new Error(
+      `Database isolation error: demonstration database (${demoPath}) resolves to the same canonical file as normal database (${normalPath}).`
+    );
+  }
+
+  if (
+    normId.dev !== null &&
+    normId.ino !== null &&
+    demoId.dev !== null &&
+    demoId.ino !== null &&
+    normId.dev === demoId.dev &&
+    normId.ino === demoId.ino
+  ) {
+    throw new Error(
+      `Database isolation error: demonstration database (${demoPath}) shares the same physical device/inode as normal database (${normalPath}).`
+    );
+  }
+}
+
 export function resolveDbPath(workspace: WorkspaceMode = "normal"): string {
   const normalPath = path.resolve(
     process.env.TWINCHECK_DB_PATH || path.join(DB_DIR, "twincheck.db")
   );
-  if (workspace === "normal") return normalPath;
-
-  const rawDemoPath = path.resolve(
+  const demoPath = path.resolve(
     process.env.TWINCHECK_DEMO_DB_PATH || path.join(DB_DIR, "twincheck.demo.db")
   );
-  // Hard isolation guarantee: demonstration database can NEVER point to the normal database file
-  if (rawDemoPath === normalPath) {
-    return `${normalPath}.demo.db`;
-  }
-  return rawDemoPath;
+  // Fail closed whenever normal and demo paths resolve to the same physical file
+  assertDistinctDbFiles(normalPath, demoPath);
+  return workspace === "normal" ? normalPath : demoPath;
 }
 
 /** Allows isolated automated tests to close and swap the SQLite databases safely. */
@@ -473,9 +537,23 @@ export function projectCaseState(
     ) {
       const targetUuid = ev.watchdog_payload?.evaluated_decision_uuid;
       if (!targetUuid || state.latest_decision?.event_uuid === targetUuid) {
-        state.latest_watchdog_event = ev;
-        if (state.status !== "reopened" && ev.watchdog_payload?.monitoring_state) {
-          state.monitoring_state = ev.watchdog_payload.monitoring_state;
+        const baselineAsOf =
+          state.latest_decision?.watchdog_rule?.baseline_as_of ??
+          state.latest_decision?.evidence_as_of ??
+          "";
+        const evAsOf = ev.watchdog_payload?.evaluation_as_of ?? ev.evidence_as_of;
+        const prevAsOf =
+          state.latest_watchdog_event?.watchdog_payload?.evaluation_as_of ??
+          state.latest_watchdog_event?.evidence_as_of ??
+          "";
+        // Ignore pre-decision checks and never let an earlier evaluation overwrite a more advanced one
+        if (evAsOf > baselineAsOf && (!prevAsOf || evAsOf >= prevAsOf)) {
+          if (state.status !== "reopened") {
+            state.latest_watchdog_event = ev;
+            if (ev.watchdog_payload?.monitoring_state) {
+              state.monitoring_state = ev.watchdog_payload.monitoring_state;
+            }
+          }
         }
       }
     }
@@ -669,6 +747,9 @@ export function createAnnotation(
 
 export interface WatchdogCheckResult {
   eligible: boolean;
+  conflict?: boolean;
+  read_only_preview?: boolean;
+  active_decision_uuid?: string | null;
   reason?: string;
   idempotent: boolean;
   reopened: boolean;
@@ -681,12 +762,13 @@ export interface WatchdogCheckResult {
 /**
  * Authoritative, atomic, idempotent Watchdog check and persistence.
  * Runs inside BEGIN IMMEDIATE so concurrent identical requests cannot create
- * duplicate reopening events or fork the SHA-256 audit chain.
+ * duplicate reopening events, evaluate a superseded decision, or fork the SHA-256 chain.
  */
 export function runAndRecordWatchdogCheck(
   input: {
     caseData: CaseDetail;
     evaluationAsOf: string;
+    expectedDecisionUuid?: string | null;
     triggeredBy?: string;
   },
   workspace: WorkspaceMode = "normal"
@@ -708,10 +790,32 @@ export function runAndRecordWatchdogCheck(
     const currentWorkflow = projectCaseState(caseId, events, annCount);
     const latestDecision = currentWorkflow.latest_decision;
 
+    // Optimistic concurrency check: reject if another reviewer recorded a newer decision
+    if (
+      input.expectedDecisionUuid &&
+      latestDecision?.event_uuid !== input.expectedDecisionUuid
+    ) {
+      db.exec("COMMIT");
+      return {
+        eligible: false,
+        conflict: true,
+        active_decision_uuid: latestDecision?.event_uuid ?? null,
+        reason:
+          "A newer human decision was saved for this alert after your page loaded. Your view has been refreshed — please inspect the current decision and run Watchdog again.",
+        idempotent: true,
+        reopened: false,
+        evaluation: null,
+        event: null,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
     if (!latestDecision || (latestDecision.decision_action !== "dismiss" && latestDecision.decision_action !== "hold")) {
       db.exec("COMMIT");
       return {
         eligible: false,
+        active_decision_uuid: latestDecision?.event_uuid ?? null,
         reason:
           latestDecision?.decision_action === "escalate"
             ? "This alert is already flagged for investigation and is not being monitored for reopening."
@@ -736,6 +840,7 @@ export function runAndRecordWatchdogCheck(
       reopen_trigger_hint: "Reopen if new usable satellite evidence contradicts this decision.",
     };
 
+    const baselineAsOf = rule.baseline_as_of || latestDecision.evidence_as_of;
     const previousWatchdogForDecision = events.filter(
       (e) =>
         e.watchdog_payload?.evaluated_decision_uuid === latestDecision.event_uuid
@@ -749,6 +854,23 @@ export function runAndRecordWatchdogCheck(
       previousWatchdogEvents: previousWatchdogForDecision,
     });
 
+    // Guard 0: Pre-decision or same-date checks are read-only previews and never overwrite
+    // stored monitoring state or append events before the decision baseline.
+    if (input.evaluationAsOf <= baselineAsOf) {
+      db.exec("COMMIT");
+      return {
+        eligible: true,
+        read_only_preview: true,
+        active_decision_uuid: latestDecision.event_uuid,
+        idempotent: true,
+        reopened: false,
+        evaluation,
+        event: null,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
     // Guard 1: If this decision already caused a reopening, never create a duplicate reopen event
     const existingReopen = previousWatchdogForDecision.find(
       (e) => e.event_type === "case_reopened"
@@ -757,10 +879,28 @@ export function runAndRecordWatchdogCheck(
       db.exec("COMMIT");
       return {
         eligible: true,
+        active_decision_uuid: latestDecision.event_uuid,
         idempotent: true,
         reopened: false,
         evaluation: existingReopen.watchdog_payload ?? evaluation,
         event: existingReopen,
+        events,
+        workflow: currentWorkflow,
+      };
+    }
+
+    // Guard 1b: If the decision is already reopened and the user checks an earlier date,
+    // return a read-only preview so we never regress stored state.
+    if (existingReopen && input.evaluationAsOf < existingReopen.evidence_as_of) {
+      db.exec("COMMIT");
+      return {
+        eligible: true,
+        read_only_preview: true,
+        active_decision_uuid: latestDecision.event_uuid,
+        idempotent: true,
+        reopened: false,
+        evaluation,
+        event: null,
         events,
         workflow: currentWorkflow,
       };
@@ -780,6 +920,7 @@ export function runAndRecordWatchdogCheck(
       db.exec("COMMIT");
       return {
         eligible: true,
+        active_decision_uuid: latestDecision.event_uuid,
         idempotent: true,
         reopened: false,
         evaluation: duplicateCheck.watchdog_payload ?? evaluation,
@@ -889,11 +1030,12 @@ export function resetDemoWorkspace(): {
 } {
   const normalPath = resolveDbPath("normal");
   const demoPath = resolveDbPath("demo");
-  if (normalPath === demoPath) {
-    throw new Error("Refusing to reset: demonstration database path matches normal database path.");
-  }
+  // Re-verify canonical path & physical device/inode immediately before reset
+  assertDistinctDbFiles(normalPath, demoPath);
 
   const db = getDb("demo");
+  // Also re-verify after opening in case the file was just created or aliased
+  assertDistinctDbFiles(normalPath, demoPath);
   const before = getDemoWorkspaceStats();
   const resetAt = new Date().toISOString();
 

@@ -77,10 +77,17 @@ def main():
     missing = [w["id"] for w in windows if not (CACHE / "stacks" / (w["id"] + ".npz")).exists()]
     if missing or not windows or (kind == "random" and len(windows) != E["random_windows"]):
         sys.exit(f"Incomplete {kind} sample. Missing stacks: {missing}")
+    selection_path = DATA / "labels" / "selection.json"
+    if not selection_path.exists():
+        sys.exit(
+            f"Missing private blind-label selection file: {selection_path}\n"
+            "Self-test regeneration excludes blind-label clusters to prevent leakage. "
+            "See README.md (Private evaluation workflow) for prerequisites."
+        )
     clusters = json.loads((DATA / "alerts" / "clusters.json").read_text())
     # Never reuse a cluster that was looked at while hunting for cases or set aside for labelling.
     seen = {p.stem for p in (DATA / "evidence").glob("*.json")}
-    seen |= {c["cluster"] for c in json.loads((DATA / "labels" / "selection.json").read_text())["cases"]}  # kept for people
+    seen |= {c["cluster"] for c in json.loads(selection_path.read_text())["cases"]}  # kept for people
     rows, used = [], set()
     end = AOI["window"][1]
     for w in windows:
@@ -108,7 +115,10 @@ def main():
         jobs += [("real", *real[k][:2], real[k][2], True) for k in rng.permutation(len(real))[:PER_SITE // 2]]
         for what, cid, foot, first, alerted in jobs:
             used.add(cid)
-            row = {"site": w["id"], "type": what, "cluster": cid, "first_date": first, "ha": round(float(foot.sum()) * .04, 2), "low_conf_alert_inside": alerted}
+            # `foot` is boolean for pretend controls and uint16 acquisition-day grid for real alerts;
+            # count occupied cells rather than summing day numbers.
+            row = {"site": w["id"], "type": what, "cluster": cid, "first_date": first,
+                   "ha": round(float(np.count_nonzero(foot > 0)) * .04, 2), "low_conf_alert_inside": alerted}
             if what == "pretend":
                 row["at"] = [int(v[0]) for v in np.nonzero(foot)]
             chosen = {}

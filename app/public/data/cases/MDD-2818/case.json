@@ -141,6 +141,155 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -69.227381,
+    -13.07653
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -69.227472,
+       -13.075535
+      ],
+      [
+       -69.227473,
+       -13.075716
+      ],
+      [
+       -69.228026,
+       -13.075716
+      ],
+      [
+       -69.228026,
+       -13.075897
+      ],
+      [
+       -69.228211,
+       -13.075896
+      ],
+      [
+       -69.228211,
+       -13.076439
+      ],
+      [
+       -69.228396,
+       -13.076439
+      ],
+      [
+       -69.228396,
+       -13.07662
+      ],
+      [
+       -69.228211,
+       -13.07662
+      ],
+      [
+       -69.228212,
+       -13.077162
+      ],
+      [
+       -69.228027,
+       -13.077163
+      ],
+      [
+       -69.228028,
+       -13.077343
+      ],
+      [
+       -69.227474,
+       -13.077344
+      ],
+      [
+       -69.227474,
+       -13.077525
+      ],
+      [
+       -69.22729,
+       -13.077525
+      ],
+      [
+       -69.22729,
+       -13.077344
+      ],
+      [
+       -69.226736,
+       -13.077345
+      ],
+      [
+       -69.226736,
+       -13.077164
+      ],
+      [
+       -69.226552,
+       -13.077164
+      ],
+      [
+       -69.226551,
+       -13.076621
+      ],
+      [
+       -69.226367,
+       -13.076622
+      ],
+      [
+       -69.226366,
+       -13.076441
+      ],
+      [
+       -69.226551,
+       -13.076441
+      ],
+      [
+       -69.22655,
+       -13.075898
+      ],
+      [
+       -69.226735,
+       -13.075898
+      ],
+      [
+       -69.226735,
+       -13.075717
+      ],
+      [
+       -69.227288,
+       -13.075716
+      ],
+      [
+       -69.227288,
+       -13.075536
+      ],
+      [
+       -69.227472,
+       -13.075535
+      ]
+     ],
+     [
+      [
+       -69.227473,
+       -13.07644
+      ],
+      [
+       -69.227289,
+       -13.07644
+      ],
+      [
+       -69.227289,
+       -13.076621
+      ],
+      [
+       -69.227473,
+       -13.076621
+      ],
+      [
+       -69.227473,
+       -13.07644
+      ]
+     ]
+    ]
    }
   },
   "2025-09-27": {
@@ -318,6 +467,415 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -69.228673,
+    -13.077524
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -69.227472,
+       -13.075535
+      ],
+      [
+       -69.227473,
+       -13.075716
+      ],
+      [
+       -69.228026,
+       -13.075716
+      ],
+      [
+       -69.228026,
+       -13.075897
+      ],
+      [
+       -69.228211,
+       -13.075896
+      ],
+      [
+       -69.228211,
+       -13.076439
+      ],
+      [
+       -69.228396,
+       -13.076439
+      ],
+      [
+       -69.228396,
+       -13.07662
+      ],
+      [
+       -69.22858,
+       -13.07662
+      ],
+      [
+       -69.22858,
+       -13.076439
+      ],
+      [
+       -69.228765,
+       -13.076439
+      ],
+      [
+       -69.228765,
+       -13.076619
+      ],
+      [
+       -69.228949,
+       -13.076619
+      ],
+      [
+       -69.228949,
+       -13.076438
+      ],
+      [
+       -69.229134,
+       -13.076438
+      ],
+      [
+       -69.229134,
+       -13.076619
+      ],
+      [
+       -69.229687,
+       -13.076619
+      ],
+      [
+       -69.229687,
+       -13.076799
+      ],
+      [
+       -69.229872,
+       -13.076799
+      ],
+      [
+       -69.229872,
+       -13.077342
+      ],
+      [
+       -69.230057,
+       -13.077342
+      ],
+      [
+       -69.230057,
+       -13.077523
+      ],
+      [
+       -69.229873,
+       -13.077523
+      ],
+      [
+       -69.229873,
+       -13.077884
+      ],
+      [
+       -69.230057,
+       -13.077884
+      ],
+      [
+       -69.230058,
+       -13.078065
+      ],
+      [
+       -69.229873,
+       -13.078065
+      ],
+      [
+       -69.229874,
+       -13.078608
+      ],
+      [
+       -69.229689,
+       -13.078608
+      ],
+      [
+       -69.229689,
+       -13.078789
+      ],
+      [
+       -69.229136,
+       -13.078789
+      ],
+      [
+       -69.229136,
+       -13.07897
+      ],
+      [
+       -69.228952,
+       -13.07897
+      ],
+      [
+       -69.228951,
+       -13.078789
+      ],
+      [
+       -69.228398,
+       -13.07879
+      ],
+      [
+       -69.228398,
+       -13.078609
+      ],
+      [
+       -69.228213,
+       -13.078609
+      ],
+      [
+       -69.228213,
+       -13.078428
+      ],
+      [
+       -69.22766,
+       -13.078429
+      ],
+      [
+       -69.22766,
+       -13.07861
+      ],
+      [
+       -69.227475,
+       -13.07861
+      ],
+      [
+       -69.227475,
+       -13.078429
+      ],
+      [
+       -69.226922,
+       -13.07843
+      ],
+      [
+       -69.226921,
+       -13.078249
+      ],
+      [
+       -69.226737,
+       -13.078249
+      ],
+      [
+       -69.226736,
+       -13.077706
+      ],
+      [
+       -69.226552,
+       -13.077706
+      ],
+      [
+       -69.226552,
+       -13.077526
+      ],
+      [
+       -69.226736,
+       -13.077525
+      ],
+      [
+       -69.226736,
+       -13.077164
+      ],
+      [
+       -69.226552,
+       -13.077164
+      ],
+      [
+       -69.226551,
+       -13.076621
+      ],
+      [
+       -69.226367,
+       -13.076622
+      ],
+      [
+       -69.226366,
+       -13.076441
+      ],
+      [
+       -69.226551,
+       -13.076441
+      ],
+      [
+       -69.22655,
+       -13.075898
+      ],
+      [
+       -69.226735,
+       -13.075898
+      ],
+      [
+       -69.226735,
+       -13.075717
+      ],
+      [
+       -69.227288,
+       -13.075716
+      ],
+      [
+       -69.227288,
+       -13.075536
+      ],
+      [
+       -69.227472,
+       -13.075535
+      ]
+     ],
+     [
+      [
+       -69.227473,
+       -13.07644
+      ],
+      [
+       -69.227289,
+       -13.07644
+      ],
+      [
+       -69.227289,
+       -13.076621
+      ],
+      [
+       -69.227473,
+       -13.076621
+      ],
+      [
+       -69.227473,
+       -13.07644
+      ]
+     ],
+     [
+      [
+       -69.229134,
+       -13.077342
+      ],
+      [
+       -69.22895,
+       -13.077343
+      ],
+      [
+       -69.22895,
+       -13.077523
+      ],
+      [
+       -69.229135,
+       -13.077523
+      ],
+      [
+       -69.229134,
+       -13.077342
+      ]
+     ],
+     [
+      [
+       -69.228766,
+       -13.077343
+      ],
+      [
+       -69.228581,
+       -13.077343
+      ],
+      [
+       -69.228581,
+       -13.077705
+      ],
+      [
+       -69.228766,
+       -13.077705
+      ],
+      [
+       -69.228766,
+       -13.077343
+      ]
+     ],
+     [
+      [
+       -69.228397,
+       -13.077524
+      ],
+      [
+       -69.228212,
+       -13.077524
+      ],
+      [
+       -69.228212,
+       -13.077705
+      ],
+      [
+       -69.228397,
+       -13.077705
+      ],
+      [
+       -69.228397,
+       -13.077524
+      ]
+     ],
+     [
+      [
+       -69.227659,
+       -13.077525
+      ],
+      [
+       -69.227474,
+       -13.077525
+      ],
+      [
+       -69.227474,
+       -13.077706
+      ],
+      [
+       -69.227659,
+       -13.077705
+      ],
+      [
+       -69.227659,
+       -13.077525
+      ]
+     ],
+     [
+      [
+       -69.22895,
+       -13.077704
+      ],
+      [
+       -69.228766,
+       -13.077705
+      ],
+      [
+       -69.228766,
+       -13.077885
+      ],
+      [
+       -69.228951,
+       -13.077885
+      ],
+      [
+       -69.22895,
+       -13.077704
+      ]
+     ],
+     [
+      [
+       -69.229135,
+       -13.077885
+      ],
+      [
+       -69.228951,
+       -13.077885
+      ],
+      [
+       -69.228951,
+       -13.078066
+      ],
+      [
+       -69.229135,
+       -13.078066
+      ],
+      [
+       -69.229135,
+       -13.077885
+      ]
+     ]
+    ]
    }
   }
  },
@@ -334,32 +892,16 @@
      -13.075716
     ],
     [
-     -69.227657,
+     -69.228026,
      -13.075716
     ],
     [
-     -69.227657,
-     -13.075897
-    ],
-    [
-     -69.227842,
-     -13.075897
-    ],
-    [
-     -69.227842,
-     -13.076078
-    ],
-    [
      -69.228026,
-     -13.076077
-    ],
-    [
-     -69.228027,
-     -13.076258
+     -13.075897
     ],
     [
      -69.228211,
-     -13.076258
+     -13.075896
     ],
     [
      -69.228211,
@@ -406,32 +948,16 @@
      -13.076619
     ],
     [
-     -69.229318,
+     -69.229687,
      -13.076619
     ],
     [
-     -69.229318,
-     -13.0768
-    ],
-    [
-     -69.229503,
-     -13.0768
-    ],
-    [
-     -69.229503,
-     -13.07698
-    ],
-    [
-     -69.229688,
-     -13.07698
-    ],
-    [
-     -69.229688,
-     -13.077161
+     -69.229687,
+     -13.076799
     ],
     [
      -69.229872,
-     -13.077161
+     -13.076799
     ],
     [
      -69.229872,
@@ -466,31 +992,15 @@
      -13.078065
     ],
     [
-     -69.229873,
-     -13.078246
-    ],
-    [
-     -69.229689,
-     -13.078246
-    ],
-    [
-     -69.229689,
-     -13.078427
-    ],
-    [
-     -69.229504,
-     -13.078427
-    ],
-    [
-     -69.229505,
+     -69.229874,
      -13.078608
     ],
     [
-     -69.22932,
+     -69.229689,
      -13.078608
     ],
     [
-     -69.22932,
+     -69.229689,
      -13.078789
     ],
     [
@@ -510,26 +1020,10 @@
      -13.078789
     ],
     [
-     -69.228767,
+     -69.228398,
      -13.07879
     ],
     [
-     -69.228767,
-     -13.078609
-    ],
-    [
-     -69.228582,
-     -13.078609
-    ],
-    [
-     -69.228582,
-     -13.078428
-    ],
-    [
-     -69.228398,
-     -13.078428
-    ],
-    [
      -69.228398,
      -13.078609
     ],
@@ -540,22 +1034,6 @@
     [
      -69.228213,
      -13.078428
-    ],
-    [
-     -69.228029,
-     -13.078429
-    ],
-    [
-     -69.228028,
-     -13.078248
-    ],
-    [
-     -69.227844,
-     -13.078248
-    ],
-    [
-     -69.227844,
-     -13.078429
     ],
     [
      -69.22766,
@@ -574,32 +1052,16 @@
      -13.078429
     ],
     [
-     -69.227291,
-     -13.078429
+     -69.226922,
+     -13.07843
     ],
     [
-     -69.22729,
-     -13.078248
-    ],
-    [
-     -69.227106,
+     -69.226921,
      -13.078249
     ],
     [
-     -69.227106,
-     -13.078068
-    ],
-    [
-     -69.226921,
-     -13.078068
-    ],
-    [
-     -69.226921,
-     -13.077887
-    ],
-    [
      -69.226737,
-     -13.077887
+     -13.078249
     ],
     [
      -69.226736,
@@ -619,27 +1081,11 @@
     ],
     [
      -69.226736,
-     -13.077345
+     -13.077164
     ],
     [
-     -69.226921,
-     -13.077344
-    ],
-    [
-     -69.22692,
-     -13.076983
-    ],
-    [
-     -69.226736,
-     -13.076983
-    ],
-    [
-     -69.226736,
-     -13.076802
-    ],
-    [
-     -69.226551,
-     -13.076802
+     -69.226552,
+     -13.077164
     ],
     [
      -69.226551,
@@ -658,31 +1104,15 @@
      -13.076441
     ],
     [
-     -69.226551,
-     -13.07626
-    ],
-    [
-     -69.226735,
-     -13.076259
-    ],
-    [
-     -69.226735,
-     -13.076079
-    ],
-    [
-     -69.226919,
-     -13.076078
-    ],
-    [
-     -69.226919,
+     -69.22655,
      -13.075898
     ],
     [
-     -69.227104,
-     -13.075897
+     -69.226735,
+     -13.075898
     ],
     [
-     -69.227104,
+     -69.226735,
      -13.075717
     ],
     [
@@ -4178,23 +4608,56 @@
    },
    "radar": {
     "status": "no_change",
+    "supporting_tracks": [],
+    "latest_supporting_date": null,
+    "latest_usable_date": "2025-10-30",
     "tracks": [
      {
       "track": "127",
       "before": 21,
       "after": 3,
-      "last_date": "2025-10-28"
+      "total_after": 7,
+      "last_date": "2025-10-28",
+      "last_known_at": "2025-10-31T04:35:16Z",
+      "window_dates": [
+       "2025-10-16",
+       "2025-10-22",
+       "2025-10-28"
+      ],
+      "window_known_at": [
+       "2025-10-16T17:59:34Z",
+       "2025-10-22T15:17:38Z",
+       "2025-10-31T04:35:16Z"
+      ],
+      "usable": false,
+      "supports_loss": false,
+      "status": "not_enough"
      },
      {
       "track": "076",
       "before": 10,
       "after": 3,
+      "total_after": 4,
       "last_date": "2025-10-30",
+      "last_known_at": "2025-10-31T13:18:27Z",
+      "window_dates": [
+       "2025-10-06",
+       "2025-10-18",
+       "2025-10-30"
+      ],
+      "window_known_at": [
+       "2025-10-07T03:28:27Z",
+       "2025-10-19T03:29:00Z",
+       "2025-10-31T13:18:27Z"
+      ],
       "change_db": 0.12,
       "twin_change_db": -0.01,
       "gap_db": 0.13,
       "z": 0.4,
-      "twins": 12
+      "twins": 12,
+      "usable": true,
+      "supports_loss": false,
+      "status": "no_change"
      }
     ]
    },
@@ -4300,7 +4763,9 @@
    "as_of": "2025-09-17",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4319,18 +4784,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 13,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4350,30 +4832,54 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 1,
    "last_optical": {
     "date": "2025-09-17",
     "known_at": "2025-09-17T21:11:14Z",
     "clear": 1.0,
-    "twins": 12,
-    "change": -0.126,
-    "twin_change": -0.041,
-    "gap": -0.085,
-    "z": -5.666,
-    "nbr_gap": -0.129,
-    "nbr_z": -8.611,
-    "lost_share": 0.125,
-    "lost_ha": 0.04,
-    "nearby_lost_ha": 0.04,
-    "twin_lost_share": 0.0
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-17",
+    "known_at": "2025-09-17T21:11:14Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-19",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4392,18 +4898,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 13,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4423,20 +4946,60 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 2,
    "last_optical": {
     "date": "2025-09-19",
     "known_at": "2025-09-19T20:51:16Z",
-    "clear": 0.25,
-    "twins": 4
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-19",
+    "known_at": "2025-09-19T20:51:16Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-22",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4455,18 +5018,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 13,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4486,20 +5066,66 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 3,
    "last_optical": {
     "date": "2025-09-22",
     "known_at": "2025-09-22T18:19:12Z",
     "clear": 0.0,
-    "twins": 10
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-19",
+    "known_at": "2025-09-19T20:51:16Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-23",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4518,18 +5144,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 13,
        "after": 1,
-       "last_date": "2025-09-22"
+       "total_after": 1,
+       "last_date": "2025-09-22",
+       "last_known_at": "2025-09-23T04:21:12Z",
+       "window_dates": [
+        "2025-09-22"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4549,20 +5196,66 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 3,
    "last_optical": {
     "date": "2025-09-22",
     "known_at": "2025-09-22T18:19:12Z",
     "clear": 0.0,
-    "twins": 10
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-19",
+    "known_at": "2025-09-19T20:51:16Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-25",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4581,18 +5274,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 13,
        "after": 1,
-       "last_date": "2025-09-22"
+       "total_after": 1,
+       "last_date": "2025-09-22",
+       "last_known_at": "2025-09-23T04:21:12Z",
+       "window_dates": [
+        "2025-09-22"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4612,20 +5330,66 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 3,
    "last_optical": {
     "date": "2025-09-22",
     "known_at": "2025-09-22T18:19:12Z",
     "clear": 0.0,
-    "twins": 10
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-19",
+    "known_at": "2025-09-19T20:51:16Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-26",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.04,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -4644,18 +5408,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 16,
        "after": 1,
-       "last_date": "2025-09-22"
+       "total_after": 1,
+       "last_date": "2025-09-22",
+       "last_known_at": "2025-09-23T04:21:12Z",
+       "window_dates": [
+        "2025-09-22"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 3,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4675,20 +5464,66 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-17",
    "optical_count": 3,
    "last_optical": {
     "date": "2025-09-22",
     "known_at": "2025-09-22T18:19:12Z",
     "clear": 0.0,
-    "twins": 10
+    "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-19",
+    "known_at": "2025-09-19T20:51:16Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 36,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-27",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -4707,18 +5542,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 20,
        "after": 1,
-       "last_date": "2025-09-22"
+       "total_after": 1,
+       "last_date": "2025-09-22",
+       "last_known_at": "2025-09-23T04:21:12Z",
+       "window_dates": [
+        "2025-09-22"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 6,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4738,6 +5598,52 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 4,
    "last_optical": {
@@ -4755,13 +5661,64 @@
     "lost_ha": 0.08,
     "nearby_lost_ha": 0.04,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-28",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -4780,18 +5737,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 1,
-       "last_date": "2025-09-22"
+       "total_after": 1,
+       "last_date": "2025-09-22",
+       "last_known_at": "2025-09-23T04:21:12Z",
+       "window_dates": [
+        "2025-09-22"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4811,6 +5793,52 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 4,
    "last_optical": {
@@ -4828,13 +5856,64 @@
     "lost_ha": 0.08,
     "nearby_lost_ha": 0.04,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-01",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -4853,18 +5932,45 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 2,
-       "last_date": "2025-09-28"
+       "total_after": 2,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-09-22",
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z",
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4884,6 +5990,52 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 4,
    "last_optical": {
@@ -4901,13 +6053,64 @@
     "lost_ha": 0.08,
     "nearby_lost_ha": 0.04,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-04",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -4926,18 +6129,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-04"
+       "total_after": 3,
+       "last_date": "2025-10-04",
+       "last_known_at": "2025-10-04T23:05:15Z",
+       "window_dates": [
+        "2025-09-22",
+        "2025-09-28",
+        "2025-10-04"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-04T23:05:15Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 1,
-       "last_date": "2025-09-24"
+       "total_after": 1,
+       "last_date": "2025-09-24",
+       "last_known_at": "2025-09-25T19:44:32Z",
+       "window_dates": [
+        "2025-09-24"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -4957,6 +6189,52 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 4,
    "last_optical": {
@@ -4974,13 +6252,64 @@
     "lost_ha": 0.08,
     "nearby_lost_ha": 0.04,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-07",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -4999,18 +6328,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-04"
+       "total_after": 3,
+       "last_date": "2025-10-04",
+       "last_known_at": "2025-10-04T23:05:15Z",
+       "window_dates": [
+        "2025-09-22",
+        "2025-09-28",
+        "2025-10-04"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-04T23:05:15Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5030,6 +6390,52 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 4,
    "last_optical": {
@@ -5047,13 +6453,64 @@
     "lost_ha": 0.08,
     "nearby_lost_ha": 0.04,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-09",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5072,18 +6529,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-04"
+       "total_after": 3,
+       "last_date": "2025-10-04",
+       "last_known_at": "2025-10-04T23:05:15Z",
+       "window_dates": [
+        "2025-09-22",
+        "2025-09-28",
+        "2025-10-04"
+       ],
+       "window_known_at": [
+        "2025-09-23T04:21:12Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-04T23:05:15Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5103,6 +6591,58 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 5,
    "last_optical": {
@@ -5110,13 +6650,64 @@
     "known_at": "2025-10-09T19:32:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-10",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5135,18 +6726,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-04",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-04T23:05:15Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5166,6 +6788,58 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 5,
    "last_optical": {
@@ -5173,13 +6847,64 @@
     "known_at": "2025-10-09T19:32:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-12",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5198,18 +6923,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-04",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-04T23:05:15Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5229,6 +6985,64 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 6,
    "last_optical": {
@@ -5236,13 +7050,64 @@
     "known_at": "2025-10-12T18:21:07Z",
     "clear": 0.0,
     "twins": 1
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-16",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5261,18 +7126,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-16"
+       "total_after": 5,
+       "last_date": "2025-10-16",
+       "last_known_at": "2025-10-16T17:59:34Z",
+       "window_dates": [
+        "2025-10-04",
+        "2025-10-10",
+        "2025-10-16"
+       ],
+       "window_known_at": [
+        "2025-10-04T23:05:15Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-16T17:59:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5292,6 +7188,64 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 6,
    "last_optical": {
@@ -5299,13 +7253,64 @@
     "known_at": "2025-10-12T18:21:07Z",
     "clear": 0.0,
     "twins": 1
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-17",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5324,18 +7329,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-16"
+       "total_after": 5,
+       "last_date": "2025-10-16",
+       "last_known_at": "2025-10-16T17:59:34Z",
+       "window_dates": [
+        "2025-10-04",
+        "2025-10-10",
+        "2025-10-16"
+       ],
+       "window_known_at": [
+        "2025-10-04T23:05:15Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-16T17:59:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 2,
-       "last_date": "2025-10-06"
+       "total_after": 2,
+       "last_date": "2025-10-06",
+       "last_known_at": "2025-10-07T03:28:27Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5355,6 +7391,70 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    },
+    {
+     "date": "2025-10-17",
+     "known_at": "2025-10-17T18:25:16Z",
+     "clear": 0.0,
+     "twins": 8
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 7,
    "last_optical": {
@@ -5362,13 +7462,64 @@
     "known_at": "2025-10-17T18:25:16Z",
     "clear": 0.0,
     "twins": 8
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-19",
    "reading": "possible_loss",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.08,
    "first_loss_seen": "2025-09-27",
@@ -5387,23 +7538,56 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-18",
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-16"
+       "total_after": 5,
+       "last_date": "2025-10-16",
+       "last_known_at": "2025-10-16T17:59:34Z",
+       "window_dates": [
+        "2025-10-04",
+        "2025-10-10",
+        "2025-10-16"
+       ],
+       "window_known_at": [
+        "2025-10-04T23:05:15Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-16T17:59:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-18",
+       "last_known_at": "2025-10-19T03:29:00Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06",
+        "2025-10-18"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z",
+        "2025-10-19T03:29:00Z"
+       ],
        "change_db": 0.3,
        "twin_change_db": 0.19,
        "gap_db": 0.11,
        "z": 0.4,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -5423,6 +7607,70 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    },
+    {
+     "date": "2025-10-17",
+     "known_at": "2025-10-17T18:25:16Z",
+     "clear": 0.0,
+     "twins": 8
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 7,
    "last_optical": {
@@ -5430,13 +7678,64 @@
     "known_at": "2025-10-17T18:25:16Z",
     "clear": 0.0,
     "twins": 8
+   },
+   "last_clear_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-09-27",
+    "known_at": "2025-09-27T18:07:17Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.176,
+    "twin_change": -0.052,
+    "gap": -0.124,
+    "z": -8.291,
+    "nbr_gap": -0.188,
+    "nbr_z": -12.564,
+    "lost_share": 0.25,
+    "lost_ha": 0.08,
+    "nearby_lost_ha": 0.04,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 42,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "possible_loss",
+      "label": "Possible loss needs confirmation",
+      "points": 22
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-22",
    "reading": "no_loss_seen",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.0,
    "first_loss_seen": "2025-09-27",
@@ -5455,23 +7754,56 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-18",
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-22"
+       "total_after": 6,
+       "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-10-10",
+        "2025-10-16",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-10T13:17:01Z",
+        "2025-10-16T17:59:34Z",
+        "2025-10-22T15:17:38Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-18",
+       "last_known_at": "2025-10-19T03:29:00Z",
+       "window_dates": [
+        "2025-09-24",
+        "2025-10-06",
+        "2025-10-18"
+       ],
+       "window_known_at": [
+        "2025-09-25T19:44:32Z",
+        "2025-10-07T03:28:27Z",
+        "2025-10-19T03:29:00Z"
+       ],
        "change_db": 0.3,
        "twin_change_db": 0.19,
        "gap_db": 0.11,
        "z": 0.4,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -5491,6 +7823,86 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    },
+    {
+     "date": "2025-10-17",
+     "known_at": "2025-10-17T18:25:16Z",
+     "clear": 0.0,
+     "twins": 8
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T18:25:11Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.074,
+     "twin_change": -0.036,
+     "gap": -0.037,
+     "z": -2.483,
+     "nbr_gap": -0.071,
+     "nbr_z": -4.702,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 8,
    "last_optical": {
@@ -5508,13 +7920,64 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T18:25:11Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.074,
+    "twin_change": -0.036,
+    "gap": -0.037,
+    "z": -2.483,
+    "nbr_gap": -0.071,
+    "nbr_z": -4.702,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T18:25:11Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.074,
+    "twin_change": -0.036,
+    "gap": -0.037,
+    "z": -2.483,
+    "nbr_gap": -0.071,
+    "nbr_z": -4.702,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 24,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-31",
    "reading": "no_loss_seen",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 0.32,
    "forest_ha": 0.32,
    "lost_ha": 0.0,
    "first_loss_seen": "2025-09-27",
@@ -5533,23 +7996,56 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-30",
      "tracks": [
       {
        "track": "127",
        "before": 21,
        "after": 3,
-       "last_date": "2025-10-28"
+       "total_after": 7,
+       "last_date": "2025-10-28",
+       "last_known_at": "2025-10-31T04:35:16Z",
+       "window_dates": [
+        "2025-10-16",
+        "2025-10-22",
+        "2025-10-28"
+       ],
+       "window_known_at": [
+        "2025-10-16T17:59:34Z",
+        "2025-10-22T15:17:38Z",
+        "2025-10-31T04:35:16Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "076",
        "before": 10,
        "after": 3,
+       "total_after": 4,
        "last_date": "2025-10-30",
+       "last_known_at": "2025-10-31T13:18:27Z",
+       "window_dates": [
+        "2025-10-06",
+        "2025-10-18",
+        "2025-10-30"
+       ],
+       "window_known_at": [
+        "2025-10-07T03:28:27Z",
+        "2025-10-19T03:29:00Z",
+        "2025-10-31T13:18:27Z"
+       ],
        "change_db": 0.12,
        "twin_change_db": -0.01,
        "gap_db": 0.13,
        "z": 0.4,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -5569,6 +8065,86 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-17",
+     "known_at": "2025-09-17T21:11:14Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.126,
+     "twin_change": -0.041,
+     "gap": -0.085,
+     "z": -5.666,
+     "nbr_gap": -0.129,
+     "nbr_z": -8.611,
+     "lost_share": 0.125,
+     "lost_ha": 0.04,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-09-19",
+     "known_at": "2025-09-19T20:51:16Z",
+     "clear": 0.25,
+     "twins": 4
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T18:19:12Z",
+     "clear": 0.0,
+     "twins": 10
+    },
+    {
+     "date": "2025-09-27",
+     "known_at": "2025-09-27T18:07:17Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.176,
+     "twin_change": -0.052,
+     "gap": -0.124,
+     "z": -8.291,
+     "nbr_gap": -0.188,
+     "nbr_z": -12.564,
+     "lost_share": 0.25,
+     "lost_ha": 0.08,
+     "nearby_lost_ha": 0.04,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-09",
+     "known_at": "2025-10-09T19:32:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T18:21:07Z",
+     "clear": 0.0,
+     "twins": 1
+    },
+    {
+     "date": "2025-10-17",
+     "known_at": "2025-10-17T18:25:16Z",
+     "clear": 0.0,
+     "twins": 8
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T18:25:11Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.074,
+     "twin_change": -0.036,
+     "gap": -0.037,
+     "z": -2.483,
+     "nbr_gap": -0.071,
+     "nbr_z": -4.702,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-27",
    "optical_count": 8,
    "last_optical": {
@@ -5586,6 +8162,55 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T18:25:11Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.074,
+    "twin_change": -0.036,
+    "gap": -0.037,
+    "z": -2.483,
+    "nbr_gap": -0.071,
+    "nbr_z": -4.702,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-22",
+    "known_at": "2025-10-22T18:25:11Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.074,
+    "twin_change": -0.036,
+    "gap": -0.037,
+    "z": -2.483,
+    "nbr_gap": -0.071,
+    "nbr_z": -4.702,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 24,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Nacional Tambopata)",
+      "points": 20
+     }
+    ]
    }
   }
  ],

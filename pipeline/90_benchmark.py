@@ -1,4 +1,5 @@
 """Phase 3C predictions. No reviewer answers used here."""
+import argparse
 from collections import defaultdict
 from datetime import date, timedelta
 import hashlib
@@ -19,18 +20,19 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze():
+def freeze(out_dir=OUT):
     files = [ROOT / "pipeline" / f for f in ("engine.py", "sites.py", "config.json", "50_stacks.py", "90_benchmark.py")]
     files += [ROOT / "docs/PHASE3_PROTOCOL.md", DATA / "labels/key.json"]
     files += [OUT.parent / f for f in ("agreement.json", "visual_followup.md", "originals.sha256")]
     hashes = {str(f.relative_to(ROOT)): digest(f) for f in files}
-    path = OUT / "frozen.json"
+    path = Path(out_dir) / "frozen.json"
     if path.exists() and json.loads(path.read_text()) != hashes:
         raise ValueError("Frozen inputs changed. Preserve this run before starting another.")
     write_json(path, hashes)
 
 
 def basic(site, foot, first, day):
+    """Return (date, full_precision_median_delta) for the latest >=70% clear post-alert view."""
     pre = engine.usable(site.dates, site.known, day, before=first)
     if not pre:
         return None, None
@@ -40,7 +42,7 @@ def basic(site, foot, first, day):
             break
         change = site.ndvi[k][foot] - ref
         if np.isfinite(change).mean() >= engine.T["min_clear"]:
-            return site.dates[k], round(float(np.nanmedian(change)), 3)
+            return site.dates[k], float(np.nanmedian(change))
     return None, None
 
 
@@ -80,15 +82,25 @@ def run(site, row):
     steps = []
     for day in sorted(d for d in days if first <= d <= END):
         result = engine.assess(site, foot, first, day, fires, twins)
-        seen, delta = basic(site, foot, first, day)
-        steps.append(dict(day=day, basic=threshold(delta), basic_date=seen, delta=delta, **classify(result)))
+        seen, delta_raw = basic(site, foot, first, day)
+        delta_display = round(delta_raw, 3) if delta_raw is not None else None
+        steps.append(dict(day=day, basic=threshold(delta_raw), basic_date=seen,
+                          delta=delta_display, delta_raw=delta_raw, **classify(result)))
     return dict(case=row["case"], first=first, group=row["group"], steps=steps, final=result)
 
 
 def main():
-    freeze()
+    parser = argparse.ArgumentParser(description="Run Phase 3C blind benchmark predictions.")
+    parser.add_argument("--output-dir", type=Path, default=OUT,
+                        help="Output directory (use a versioned folder to preserve the frozen Phase 3C run).")
+    args = parser.parse_args()
+    out_dir = args.output_dir
+    key_path = DATA / "labels/key.json"
+    if not key_path.exists():
+        raise SystemExit(f"Missing private benchmark key: {key_path}")
+    freeze(out_dir)
     groups = defaultdict(list)
-    rows = json.loads((DATA / "labels/key.json").read_text())["cases"]
+    rows = json.loads(key_path.read_text())["cases"]
     assert sorted(r["case"] for r in rows) == [f"CASE-{i:02}" for i in range(1,81)]
     for r in rows:
         groups[r["site"]].append(r)
@@ -97,7 +109,7 @@ def main():
         site = engine.load_site(CACHE / "stacks" / (sid + ".npz"))
         sites.prepare_replay(site)
         for r in members:
-            write_json(OUT / (r["case"]+".json"), run(site, r))
+            write_json(out_dir / (r["case"]+".json"), run(site, r))
             count += 1
         print(count, "of 80", flush=True)
 

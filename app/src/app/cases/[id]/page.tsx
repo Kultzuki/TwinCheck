@@ -33,7 +33,7 @@ export default async function CaseWorkspacePage({
 
   return (
     <WorkspaceClient
-      key={`${id}-${workspace}-${initialAsOf ?? "latest"}`}
+      key={`${id}-${workspace}`}
       workspace={workspace}
       initialAsOf={initialAsOf}
       caseData={detail}

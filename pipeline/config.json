@@ -27,7 +27,8 @@
     "max_scene_cloud": 85,
     "hansen_version": "GFC-2024-v1.12",
     "twins": {
-      "nearby_cells": 5, "count": 12, "min_twins": 5, "per_sector": 2, "min_m": 300, "max_m": 5000,
+      "nearby_cells": 5, "nearby_distance_convention": "euclidean_cell_center",
+      "count": 12, "min_twins": 5, "per_sector": 2, "min_m": 300, "max_m": 5000,
       "min_treecover": 60, "min_water_m": 60, "min_road_m": 100, "min_clear": 0.7, "fire_m": 500,
       "forest_ndvi": 0.7, "forest_nbr": 0.45,
       "max_diff": {"ndvi": 0.05, "nbr": 0.08, "season": 0.06, "treecover": 15, "elev": 150, "slope": 8},

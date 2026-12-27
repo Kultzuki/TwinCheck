@@ -135,7 +135,8 @@ def test_headline_mdd1245_timeline_fidelity():
     assert by_date["2025-09-02"]["reading"] == "possible_loss"
     assert by_date["2025-09-10"]["reading"] == "loss_supported"
     assert detail["final"]["lost_ha"] == pytest.approx(0.52)
-    assert detail["final"]["checks"]["nearby"]["lost_ha"] == pytest.approx(1.24)
+    # Phase 6.5 (TC-32): circular Euclidean 100 m nearby ring includes diagonal cells (1.40 ha)
+    assert detail["final"]["checks"]["nearby"]["lost_ha"] == pytest.approx(1.40)
     assert len(detail["twins"]) == 12
 
 

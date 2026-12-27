@@ -168,6 +168,233 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -70.188262,
+    -12.87373
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.18724,
+       -12.871836
+      ],
+      [
+       -70.187241,
+       -12.872017
+      ],
+      [
+       -70.187793,
+       -12.872015
+      ],
+      [
+       -70.187794,
+       -12.872195
+      ],
+      [
+       -70.187979,
+       -12.872195
+      ],
+      [
+       -70.187981,
+       -12.872737
+      ],
+      [
+       -70.18835,
+       -12.872735
+      ],
+      [
+       -70.188351,
+       -12.872916
+      ],
+      [
+       -70.188904,
+       -12.872914
+      ],
+      [
+       -70.188904,
+       -12.873094
+      ],
+      [
+       -70.189089,
+       -12.873094
+      ],
+      [
+       -70.189091,
+       -12.873636
+      ],
+      [
+       -70.189276,
+       -12.873635
+      ],
+      [
+       -70.189277,
+       -12.873997
+      ],
+      [
+       -70.189093,
+       -12.873998
+      ],
+      [
+       -70.189096,
+       -12.87454
+      ],
+      [
+       -70.188911,
+       -12.874541
+      ],
+      [
+       -70.188912,
+       -12.874722
+      ],
+      [
+       -70.188359,
+       -12.874724
+      ],
+      [
+       -70.18836,
+       -12.874905
+      ],
+      [
+       -70.187991,
+       -12.874907
+      ],
+      [
+       -70.187991,
+       -12.874726
+      ],
+      [
+       -70.187438,
+       -12.874728
+      ],
+      [
+       -70.187437,
+       -12.874548
+      ],
+      [
+       -70.187253,
+       -12.874549
+      ],
+      [
+       -70.18725,
+       -12.874006
+      ],
+      [
+       -70.187066,
+       -12.874007
+      ],
+      [
+       -70.187064,
+       -12.873645
+      ],
+      [
+       -70.186511,
+       -12.873648
+      ],
+      [
+       -70.18651,
+       -12.873467
+      ],
+      [
+       -70.186326,
+       -12.873468
+      ],
+      [
+       -70.186323,
+       -12.872925
+      ],
+      [
+       -70.186139,
+       -12.872926
+      ],
+      [
+       -70.186138,
+       -12.872745
+      ],
+      [
+       -70.186323,
+       -12.872745
+      ],
+      [
+       -70.18632,
+       -12.872202
+      ],
+      [
+       -70.186504,
+       -12.872201
+      ],
+      [
+       -70.186503,
+       -12.87202
+      ],
+      [
+       -70.187056,
+       -12.872018
+      ],
+      [
+       -70.187055,
+       -12.871837
+      ],
+      [
+       -70.18724,
+       -12.871836
+      ]
+     ],
+     [
+      [
+       -70.187244,
+       -12.87274
+      ],
+      [
+       -70.18706,
+       -12.872741
+      ],
+      [
+       -70.187061,
+       -12.872922
+      ],
+      [
+       -70.187245,
+       -12.872921
+      ],
+      [
+       -70.187244,
+       -12.87274
+      ]
+     ],
+     [
+      [
+       -70.188354,
+       -12.873639
+      ],
+      [
+       -70.18817,
+       -12.87364
+      ],
+      [
+       -70.188171,
+       -12.873821
+      ],
+      [
+       -70.187986,
+       -12.873822
+      ],
+      [
+       -70.187987,
+       -12.874003
+      ],
+      [
+       -70.188356,
+       -12.874001
+      ],
+      [
+       -70.188354,
+       -12.873639
+      ]
+     ]
+    ]
    }
   },
   "2025-09-09": {
@@ -329,6 +556,353 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -70.188262,
+    -12.87373
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.18724,
+       -12.871836
+      ],
+      [
+       -70.187241,
+       -12.872017
+      ],
+      [
+       -70.187793,
+       -12.872015
+      ],
+      [
+       -70.187794,
+       -12.872195
+      ],
+      [
+       -70.187979,
+       -12.872195
+      ],
+      [
+       -70.18798,
+       -12.872556
+      ],
+      [
+       -70.188349,
+       -12.872555
+      ],
+      [
+       -70.18835,
+       -12.872735
+      ],
+      [
+       -70.188534,
+       -12.872734
+      ],
+      [
+       -70.188535,
+       -12.872915
+      ],
+      [
+       -70.188904,
+       -12.872914
+      ],
+      [
+       -70.188904,
+       -12.873094
+      ],
+      [
+       -70.189089,
+       -12.873094
+      ],
+      [
+       -70.189091,
+       -12.873636
+      ],
+      [
+       -70.189276,
+       -12.873635
+      ],
+      [
+       -70.189277,
+       -12.873997
+      ],
+      [
+       -70.189093,
+       -12.873998
+      ],
+      [
+       -70.189096,
+       -12.87454
+      ],
+      [
+       -70.188911,
+       -12.874541
+      ],
+      [
+       -70.188912,
+       -12.874722
+      ],
+      [
+       -70.188359,
+       -12.874724
+      ],
+      [
+       -70.18836,
+       -12.874905
+      ],
+      [
+       -70.187991,
+       -12.874907
+      ],
+      [
+       -70.187991,
+       -12.874726
+      ],
+      [
+       -70.187438,
+       -12.874728
+      ],
+      [
+       -70.187439,
+       -12.874909
+      ],
+      [
+       -70.18707,
+       -12.874911
+      ],
+      [
+       -70.187069,
+       -12.87473
+      ],
+      [
+       -70.186516,
+       -12.874733
+      ],
+      [
+       -70.186515,
+       -12.874552
+      ],
+      [
+       -70.186331,
+       -12.874553
+      ],
+      [
+       -70.186328,
+       -12.87401
+      ],
+      [
+       -70.186144,
+       -12.874011
+      ],
+      [
+       -70.186143,
+       -12.87383
+      ],
+      [
+       -70.186328,
+       -12.873829
+      ],
+      [
+       -70.186326,
+       -12.873468
+      ],
+      [
+       -70.186142,
+       -12.873469
+      ],
+      [
+       -70.186141,
+       -12.873288
+      ],
+      [
+       -70.186325,
+       -12.873287
+      ],
+      [
+       -70.186323,
+       -12.872925
+      ],
+      [
+       -70.186139,
+       -12.872926
+      ],
+      [
+       -70.186138,
+       -12.872745
+      ],
+      [
+       -70.186323,
+       -12.872745
+      ],
+      [
+       -70.18632,
+       -12.872202
+      ],
+      [
+       -70.186504,
+       -12.872201
+      ],
+      [
+       -70.186503,
+       -12.87202
+      ],
+      [
+       -70.187056,
+       -12.872018
+      ],
+      [
+       -70.187055,
+       -12.871837
+      ],
+      [
+       -70.18724,
+       -12.871836
+      ]
+     ],
+     [
+      [
+       -70.187244,
+       -12.87274
+      ],
+      [
+       -70.18706,
+       -12.872741
+      ],
+      [
+       -70.187061,
+       -12.872922
+      ],
+      [
+       -70.187245,
+       -12.872921
+      ],
+      [
+       -70.187244,
+       -12.87274
+      ]
+     ],
+     [
+      [
+       -70.187799,
+       -12.87328
+      ],
+      [
+       -70.187615,
+       -12.873281
+      ],
+      [
+       -70.187616,
+       -12.873462
+      ],
+      [
+       -70.1878,
+       -12.873461
+      ],
+      [
+       -70.187799,
+       -12.87328
+      ]
+     ],
+     [
+      [
+       -70.187247,
+       -12.873283
+      ],
+      [
+       -70.187062,
+       -12.873284
+      ],
+      [
+       -70.187063,
+       -12.873464
+      ],
+      [
+       -70.187247,
+       -12.873464
+      ],
+      [
+       -70.187247,
+       -12.873283
+      ]
+     ],
+     [
+      [
+       -70.187985,
+       -12.87346
+      ],
+      [
+       -70.1878,
+       -12.873461
+      ],
+      [
+       -70.187801,
+       -12.873642
+      ],
+      [
+       -70.187985,
+       -12.873641
+      ],
+      [
+       -70.187985,
+       -12.87346
+      ]
+     ],
+     [
+      [
+       -70.188354,
+       -12.873639
+      ],
+      [
+       -70.18817,
+       -12.87364
+      ],
+      [
+       -70.188171,
+       -12.873821
+      ],
+      [
+       -70.187986,
+       -12.873822
+      ],
+      [
+       -70.187987,
+       -12.874003
+      ],
+      [
+       -70.188356,
+       -12.874001
+      ],
+      [
+       -70.188354,
+       -12.873639
+      ]
+     ],
+     [
+      [
+       -70.187433,
+       -12.873824
+      ],
+      [
+       -70.187065,
+       -12.873826
+      ],
+      [
+       -70.187066,
+       -12.874007
+      ],
+      [
+       -70.187434,
+       -12.874005
+      ],
+      [
+       -70.187433,
+       -12.873824
+      ]
+     ]
+    ]
    }
   }
  },
@@ -345,72 +919,48 @@
      -12.872017
     ],
     [
-     -70.187425,
-     -12.872016
+     -70.187793,
+     -12.872015
     ],
     [
-     -70.187426,
-     -12.872197
+     -70.187794,
+     -12.872195
     ],
     [
-     -70.18761,
-     -12.872196
-    ],
-    [
-     -70.187611,
-     -12.872377
-    ],
-    [
-     -70.187795,
-     -12.872376
-    ],
-    [
-     -70.187796,
-     -12.872557
+     -70.187979,
+     -12.872195
     ],
     [
      -70.18798,
      -12.872556
     ],
     [
-     -70.187981,
-     -12.872737
+     -70.188349,
+     -12.872555
     ],
     [
      -70.18835,
      -12.872735
     ],
     [
-     -70.188351,
-     -12.872916
+     -70.188534,
+     -12.872734
     ],
     [
      -70.188535,
      -12.872915
     ],
     [
-     -70.188536,
-     -12.873096
+     -70.188904,
+     -12.872914
     ],
     [
-     -70.18872,
-     -12.873095
+     -70.188904,
+     -12.873094
     ],
     [
-     -70.188721,
-     -12.873276
-    ],
-    [
-     -70.188905,
-     -12.873275
-    ],
-    [
-     -70.188906,
-     -12.873456
-    ],
-    [
-     -70.18909,
-     -12.873455
+     -70.189089,
+     -12.873094
     ],
     [
      -70.189091,
@@ -429,32 +979,16 @@
      -12.873998
     ],
     [
-     -70.189094,
-     -12.874179
+     -70.189096,
+     -12.87454
     ],
     [
-     -70.18891,
-     -12.874179
+     -70.188911,
+     -12.874541
     ],
     [
-     -70.18891,
-     -12.87436
-    ],
-    [
-     -70.188726,
-     -12.874361
-    ],
-    [
-     -70.188727,
-     -12.874542
-    ],
-    [
-     -70.188543,
-     -12.874543
-    ],
-    [
-     -70.188543,
-     -12.874723
+     -70.188912,
+     -12.874722
     ],
     [
      -70.188359,
@@ -473,22 +1007,6 @@
      -12.874726
     ],
     [
-     -70.187806,
-     -12.874727
-    ],
-    [
-     -70.187805,
-     -12.874546
-    ],
-    [
-     -70.187621,
-     -12.874547
-    ],
-    [
-     -70.187622,
-     -12.874728
-    ],
-    [
      -70.187438,
      -12.874728
     ],
@@ -505,32 +1023,16 @@
      -12.87473
     ],
     [
-     -70.186885,
-     -12.874731
+     -70.186516,
+     -12.874733
     ],
     [
-     -70.186884,
-     -12.87455
+     -70.186515,
+     -12.874552
     ],
     [
-     -70.1867,
-     -12.874551
-    ],
-    [
-     -70.186699,
-     -12.87437
-    ],
-    [
-     -70.186514,
-     -12.874371
-    ],
-    [
-     -70.186514,
-     -12.87419
-    ],
-    [
-     -70.186329,
-     -12.874191
+     -70.186331,
+     -12.874553
     ],
     [
      -70.186328,
@@ -581,32 +1083,16 @@
      -12.872745
     ],
     [
-     -70.186322,
-     -12.872564
+     -70.18632,
+     -12.872202
     ],
     [
-     -70.186506,
-     -12.872563
+     -70.186504,
+     -12.872201
     ],
     [
-     -70.186505,
-     -12.872382
-    ],
-    [
-     -70.186689,
-     -12.872381
-    ],
-    [
-     -70.186689,
-     -12.8722
-    ],
-    [
-     -70.186873,
-     -12.8722
-    ],
-    [
-     -70.186872,
-     -12.872019
+     -70.186503,
+     -12.87202
     ],
     [
      -70.187056,
@@ -1712,18 +2198,51 @@
    },
    "radar": {
     "status": "not_enough",
+    "supporting_tracks": [],
+    "latest_supporting_date": null,
+    "latest_usable_date": null,
     "tracks": [
      {
       "track": "127",
       "before": 7,
       "after": 3,
-      "last_date": "2025-10-22"
+      "total_after": 5,
+      "last_date": "2025-10-22",
+      "last_known_at": "2025-10-22T15:17:38Z",
+      "window_dates": [
+       "2025-09-28",
+       "2025-10-10",
+       "2025-10-22"
+      ],
+      "window_known_at": [
+       "2025-10-01T21:11:58Z",
+       "2025-10-10T13:17:01Z",
+       "2025-10-22T15:17:38Z"
+      ],
+      "usable": false,
+      "supports_loss": false,
+      "status": "not_enough"
      },
      {
       "track": "149",
       "before": 16,
       "after": 3,
-      "last_date": "2025-10-29"
+      "total_after": 12,
+      "last_date": "2025-10-29",
+      "last_known_at": "2025-10-30T03:19:47Z",
+      "window_dates": [
+       "2025-10-11",
+       "2025-10-17",
+       "2025-10-29"
+      ],
+      "window_known_at": [
+       "2025-10-18T03:18:36Z",
+       "2025-10-18T03:32:07Z",
+       "2025-10-30T03:19:47Z"
+      ],
+      "usable": false,
+      "supports_loss": false,
+      "status": "not_enough"
      }
     ]
    },
@@ -1862,7 +2381,9 @@
    "as_of": "2025-08-16",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1881,18 +2402,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -1912,6 +2450,14 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 1,
    "last_optical": {
@@ -1919,13 +2465,34 @@
     "known_at": "2025-08-16T18:26:31Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-08-16",
+    "known_at": "2025-08-16T18:26:31Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-08-19",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1944,18 +2511,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 1,
-       "last_date": "2025-08-18"
+       "total_after": 1,
+       "last_date": "2025-08-18",
+       "last_known_at": "2025-08-19T04:01:24Z",
+       "window_dates": [
+        "2025-08-18"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -1975,6 +2563,14 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 1,
    "last_optical": {
@@ -1982,13 +2578,34 @@
     "known_at": "2025-08-16T18:26:31Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-08-16",
+    "known_at": "2025-08-16T18:26:31Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-08-21",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2007,18 +2624,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 1,
-       "last_date": "2025-08-18"
+       "total_after": 1,
+       "last_date": "2025-08-18",
+       "last_known_at": "2025-08-19T04:01:24Z",
+       "window_dates": [
+        "2025-08-18"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2038,6 +2676,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 2,
    "last_optical": {
@@ -2045,13 +2697,34 @@
     "known_at": "2025-08-21T19:54:58Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-08-21",
+    "known_at": "2025-08-21T19:54:58Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-08-23",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2070,18 +2743,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 1,
-       "last_date": "2025-08-18"
+       "total_after": 1,
+       "last_date": "2025-08-18",
+       "last_known_at": "2025-08-19T04:01:24Z",
+       "window_dates": [
+        "2025-08-18"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2101,6 +2795,26 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 3,
    "last_optical": {
@@ -2108,13 +2822,34 @@
     "known_at": "2025-08-23T21:38:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-08-21",
+    "known_at": "2025-08-21T19:54:58Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-08-31",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2133,18 +2868,41 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 2,
-       "last_date": "2025-08-30"
+       "total_after": 2,
+       "last_date": "2025-08-30",
+       "last_known_at": "2025-08-31T04:00:49Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2164,6 +2922,32 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 4,
    "last_optical": {
@@ -2171,13 +2955,34 @@
     "known_at": "2025-08-31T19:48:14Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-08-31",
+    "known_at": "2025-08-31T19:48:14Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-02",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2196,18 +3001,41 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 2,
-       "last_date": "2025-08-30"
+       "total_after": 2,
+       "last_date": "2025-08-30",
+       "last_known_at": "2025-08-31T04:00:49Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2227,6 +3055,38 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 5,
    "last_optical": {
@@ -2234,13 +3094,34 @@
     "known_at": "2025-09-02T21:17:24Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-02",
+    "known_at": "2025-09-02T21:17:24Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-05",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.16,
    "forest_ha": 0.12,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2259,18 +3140,41 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 2,
-       "last_date": "2025-08-30"
+       "total_after": 2,
+       "last_date": "2025-08-30",
+       "last_known_at": "2025-08-31T04:00:49Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2290,6 +3194,44 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-08-16",
    "optical_count": 6,
    "last_optical": {
@@ -2297,13 +3239,34 @@
     "known_at": "2025-09-05T18:31:37Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-02",
+    "known_at": "2025-09-02T21:17:24Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-09",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2322,18 +3285,41 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 2,
-       "last_date": "2025-08-30"
+       "total_after": 2,
+       "last_date": "2025-08-30",
+       "last_known_at": "2025-08-31T04:00:49Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2353,6 +3339,44 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 6,
    "last_optical": {
@@ -2360,13 +3384,34 @@
     "known_at": "2025-09-05T18:31:37Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-02",
+    "known_at": "2025-09-02T21:17:24Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-10",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2385,18 +3430,41 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 2,
-       "last_date": "2025-08-30"
+       "total_after": 2,
+       "last_date": "2025-08-30",
+       "last_known_at": "2025-08-31T04:00:49Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2416,6 +3484,50 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 7,
    "last_optical": {
@@ -2423,13 +3535,34 @@
     "known_at": "2025-09-10T19:42:13Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-10",
+    "known_at": "2025-09-10T19:42:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-12",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2448,18 +3581,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-11"
+       "total_after": 3,
+       "last_date": "2025-09-11",
+       "last_known_at": "2025-09-12T02:55:34Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30",
+        "2025-09-11"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2479,6 +3637,56 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 8,
    "last_optical": {
@@ -2486,13 +3694,34 @@
     "known_at": "2025-09-12T21:27:13Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-15",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2511,18 +3740,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-11"
+       "total_after": 3,
+       "last_date": "2025-09-11",
+       "last_known_at": "2025-09-12T02:55:34Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30",
+        "2025-09-11"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2542,6 +3796,62 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 9,
    "last_optical": {
@@ -2549,13 +3859,34 @@
     "known_at": "2025-09-15T20:10:41Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-16",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2574,18 +3905,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-11"
+       "total_after": 3,
+       "last_date": "2025-09-11",
+       "last_known_at": "2025-09-12T02:55:34Z",
+       "window_dates": [
+        "2025-08-18",
+        "2025-08-30",
+        "2025-09-11"
+       ],
+       "window_known_at": [
+        "2025-08-19T04:01:24Z",
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2605,6 +3965,62 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 9,
    "last_optical": {
@@ -2612,13 +4028,34 @@
     "known_at": "2025-09-15T20:10:41Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-18",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2637,18 +4074,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-17"
+       "total_after": 4,
+       "last_date": "2025-09-17",
+       "last_known_at": "2025-09-18T11:55:46Z",
+       "window_dates": [
+        "2025-08-30",
+        "2025-09-11",
+        "2025-09-17"
+       ],
+       "window_known_at": [
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2668,6 +4134,62 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 9,
    "last_optical": {
@@ -2675,13 +4197,34 @@
     "known_at": "2025-09-15T20:10:41Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-12",
+    "known_at": "2025-09-12T21:27:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-20",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2700,18 +4243,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-17"
+       "total_after": 4,
+       "last_date": "2025-09-17",
+       "last_known_at": "2025-09-18T11:55:46Z",
+       "window_dates": [
+        "2025-08-30",
+        "2025-09-11",
+        "2025-09-17"
+       ],
+       "window_known_at": [
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2731,6 +4303,68 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 10,
    "last_optical": {
@@ -2738,13 +4372,34 @@
     "known_at": "2025-09-20T19:54:13Z",
     "clear": 1.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-22",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2763,18 +4418,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-17"
+       "total_after": 4,
+       "last_date": "2025-09-17",
+       "last_known_at": "2025-09-18T11:55:46Z",
+       "window_dates": [
+        "2025-08-30",
+        "2025-09-11",
+        "2025-09-17"
+       ],
+       "window_known_at": [
+        "2025-08-31T04:00:49Z",
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2794,6 +4478,74 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 11,
    "last_optical": {
@@ -2801,13 +4553,34 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-24",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2826,18 +4599,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 0,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 9,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 5,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2857,6 +4659,74 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 11,
    "last_optical": {
@@ -2864,13 +4734,34 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-26",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2889,18 +4780,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 3,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 11,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 5,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2920,6 +4840,74 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 11,
    "last_optical": {
@@ -2927,13 +4915,34 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-27",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2952,18 +4961,47 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 1,
-       "last_date": "2025-09-16"
+       "total_after": 1,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 5,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -2983,6 +5021,74 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 11,
    "last_optical": {
@@ -2990,13 +5096,34 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-28",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3015,18 +5142,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 2,
-       "last_date": "2025-09-16"
+       "total_after": 2,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 7,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3049,6 +5207,74 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 11,
    "last_optical": {
@@ -3056,13 +5282,34 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-30",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3081,18 +5328,49 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 2,
-       "last_date": "2025-09-16"
+       "total_after": 2,
+       "last_date": "2025-09-16",
+       "last_known_at": "2025-09-16T15:14:37Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 7,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3115,6 +5393,80 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 12,
    "last_optical": {
@@ -3122,13 +5474,34 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-01",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3147,18 +5520,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-09-28"
+       "total_after": 3,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16",
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-23"
+       "total_after": 7,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-11",
+        "2025-09-17",
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-12T02:55:34Z",
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3181,6 +5587,80 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 12,
    "last_optical": {
@@ -3188,13 +5668,34 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-03",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3213,18 +5714,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-09-28"
+       "total_after": 3,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16",
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-29"
+       "total_after": 8,
+       "last_date": "2025-09-29",
+       "last_known_at": "2025-10-03T19:46:03Z",
+       "window_dates": [
+        "2025-09-17",
+        "2025-09-23",
+        "2025-09-29"
+       ],
+       "window_known_at": [
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3247,6 +5781,80 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 12,
    "last_optical": {
@@ -3254,13 +5862,34 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-05",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3279,18 +5908,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-09-28"
+       "total_after": 3,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16",
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-09-29"
+       "total_after": 8,
+       "last_date": "2025-09-29",
+       "last_known_at": "2025-10-03T19:46:03Z",
+       "window_dates": [
+        "2025-09-17",
+        "2025-09-23",
+        "2025-09-29"
+       ],
+       "window_known_at": [
+        "2025-09-18T11:55:46Z",
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3313,6 +5975,86 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 13,
    "last_optical": {
@@ -3320,13 +6062,34 @@
     "known_at": "2025-10-05T20:04:32Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-06",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3345,18 +6108,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-09-28"
+       "total_after": 3,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-08-23",
+        "2025-09-16",
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-09-28T06:52:15Z",
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-05"
+       "total_after": 9,
+       "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:20:03Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:20:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3379,6 +6175,86 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 13,
    "last_optical": {
@@ -3386,13 +6262,34 @@
     "known_at": "2025-10-05T20:04:32Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-10",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3411,18 +6308,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-16",
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-05"
+       "total_after": 9,
+       "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:20:03Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:20:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3445,6 +6375,92 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 14,
    "last_optical": {
@@ -3452,13 +6468,34 @@
     "known_at": "2025-10-10T19:45:16Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-12",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3477,18 +6514,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-16",
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-05"
+       "total_after": 9,
+       "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:20:03Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:20:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3511,6 +6581,98 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 15,
    "last_optical": {
@@ -3518,13 +6680,34 @@
     "known_at": "2025-10-12T19:38:19Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-18",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3543,18 +6726,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-16",
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-17"
+       "total_after": 11,
+       "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T03:32:07Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:20:03Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3577,6 +6793,98 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 15,
    "last_optical": {
@@ -3584,13 +6892,34 @@
     "known_at": "2025-10-12T19:38:19Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-20",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3609,18 +6938,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-10"
+       "total_after": 4,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-16",
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-09-16T15:14:37Z",
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-17"
+       "total_after": 11,
+       "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T03:32:07Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:20:03Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3643,6 +7005,104 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 16,
    "last_optical": {
@@ -3650,13 +7110,34 @@
     "known_at": "2025-10-20T18:05:15Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-22",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3675,18 +7156,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-22"
+       "total_after": 5,
+       "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-17"
+       "total_after": 11,
+       "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T03:32:07Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:20:03Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3709,6 +7223,110 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 17,
    "last_optical": {
@@ -3716,13 +7334,34 @@
     "known_at": "2025-10-22T19:44:16Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-25",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3741,18 +7380,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-22"
+       "total_after": 5,
+       "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-17"
+       "total_after": 11,
+       "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T03:32:07Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:20:03Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3775,6 +7447,116 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 18,
    "last_optical": {
@@ -3782,13 +7564,34 @@
     "known_at": "2025-10-25T18:32:06Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-30",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3807,18 +7610,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-22"
+       "total_after": 5,
+       "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-29"
+       "total_after": 12,
+       "last_date": "2025-10-29",
+       "last_known_at": "2025-10-30T03:19:47Z",
+       "window_dates": [
+        "2025-10-11",
+        "2025-10-17",
+        "2025-10-29"
+       ],
+       "window_known_at": [
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z",
+        "2025-10-30T03:19:47Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3841,6 +7677,116 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 18,
    "last_optical": {
@@ -3848,13 +7794,34 @@
     "known_at": "2025-10-25T18:32:06Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-31",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.36,
    "forest_ha": 0.16,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3873,18 +7840,51 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "127",
        "before": 7,
        "after": 3,
-       "last_date": "2025-10-22"
+       "total_after": 5,
+       "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "149",
        "before": 16,
        "after": 3,
-       "last_date": "2025-10-29"
+       "total_after": 12,
+       "last_date": "2025-10-29",
+       "last_known_at": "2025-10-30T03:19:47Z",
+       "window_dates": [
+        "2025-10-11",
+        "2025-10-17",
+        "2025-10-29"
+       ],
+       "window_known_at": [
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T03:32:07Z",
+        "2025-10-30T03:19:47Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -3907,6 +7907,116 @@
      "timing": "unknown"
     }
    },
+   "optical": [
+    {
+     "date": "2025-08-16",
+     "known_at": "2025-08-16T18:26:31Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-21",
+     "known_at": "2025-08-21T19:54:58Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-23",
+     "known_at": "2025-08-23T21:38:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-08-31",
+     "known_at": "2025-08-31T19:48:14Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-02",
+     "known_at": "2025-09-02T21:17:24Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-05",
+     "known_at": "2025-09-05T18:31:37Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-10",
+     "known_at": "2025-09-10T19:42:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-12",
+     "known_at": "2025-09-12T21:27:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-15",
+     "known_at": "2025-09-15T20:10:41Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 1.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-09",
    "optical_count": 18,
    "last_optical": {
@@ -3914,6 +8024,25 @@
     "known_at": "2025-10-25T18:32:06Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-09-20",
+    "known_at": "2025-09-20T19:54:13Z",
+    "clear": 1.0,
+    "twins": 0
+   },
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
    }
   }
  ],

@@ -40,6 +40,7 @@ app/.next/
 app/data/
 app/test-results/
 app/playwright-report/
+app/tsconfig.tsbuildinfo
 
 # Raw human usability feedback (kept private and local)
 docs/usability_raw/

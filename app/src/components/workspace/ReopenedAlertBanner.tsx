@@ -38,22 +38,61 @@ export function ReopenedAlertBanner({
     return clearPost ?? avail[avail.length - 1] ?? null;
   }, [caseData.observations, caseData.first_date, payload]);
 
-  const triggerObs = useMemo(() => {
-    if (!payload) return null;
-    const target = payload.triggering_date ?? payload.evaluation_as_of;
-    const exact = caseData.observations.find((o) => o.date === target);
-    if (exact) return exact;
+  const triggeringOptical = useMemo(
+    () =>
+      (payload?.triggering_evidence ?? []).filter(
+        (item) => item.kind === "optical" && item.usable
+      ),
+    [payload]
+  );
+
+  const triggeringRadar = useMemo(
+    () =>
+      (payload?.triggering_evidence ?? []).filter(
+        (item) => item.kind === "radar" && item.usable
+      ),
+    [payload]
+  );
+
+  // Strictly match an eligible optical photo ONLY when an eligible optical item actually triggered reopening
+  const triggerOpticalObs = useMemo(() => {
+    if (!payload || triggeringOptical.length === 0) return null;
+    const latestOpt = [...triggeringOptical].sort((a, b) => a.date.localeCompare(b.date)).pop();
+    if (!latestOpt) return null;
+    return (
+      caseData.observations.find(
+        (o) =>
+          o.date === latestOpt.date &&
+          o.known_date <= payload.evaluation_as_of &&
+          o.usable
+      ) ?? null
+    );
+  }, [caseData.observations, payload, triggeringOptical]);
+
+  // Supplemental context optical photo (clearly labeled as non-triggering context when radar triggered reopening)
+  const contextOpticalObs = useMemo(() => {
+    if (!payload || triggerOpticalObs) return null;
     const avail = caseData.observations.filter(
       (o) => o.date <= payload.evaluation_as_of && o.known_date <= payload.evaluation_as_of && o.usable
     );
     return avail[avail.length - 1] ?? null;
-  }, [caseData.observations, payload]);
+  }, [caseData.observations, payload, triggerOpticalObs]);
 
   if (!payload) return null;
 
   const detailsOpen = scientificMode || showDetails;
   const baselineImgDate = baselineObs?.date ?? payload.baseline_as_of;
-  const triggerImgDate = triggerObs?.date ?? payload.triggering_date ?? payload.evaluation_as_of;
+  const triggerImgDate =
+    triggerOpticalObs?.date ??
+    contextOpticalObs?.date ??
+    payload.triggering_date ??
+    payload.evaluation_as_of;
+  const primaryTriggerDate =
+    triggerOpticalObs?.date ??
+    triggeringRadar[triggeringRadar.length - 1]?.date ??
+    payload.triggering_date ??
+    payload.evaluation_as_of;
+  const isRadarOnlyTrigger = !triggerOpticalObs && triggeringRadar.length > 0;
 
   return (
     <section
@@ -146,8 +185,8 @@ export function ReopenedAlertBanner({
         </div>
       </div>
 
-      {/* Synchronized Before (at original decision) vs. After (new triggering evidence) comparison */}
-      {(baselineObs || triggerObs) && (
+      {/* Synchronized Before (at original decision) vs. After (exact triggering evidence) comparison */}
+      {(baselineObs || triggerOpticalObs || triggeringRadar.length > 0 || contextOpticalObs) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white border border-[#fde68a] rounded-xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
@@ -178,24 +217,65 @@ export function ReopenedAlertBanner({
           <div className="bg-white border border-[#f59e0b] rounded-xl p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[13px] font-semibold text-[#92400e]">
-                New triggering evidence ({formatHumanDate(triggerImgDate, "short")})
+                {isRadarOnlyTrigger
+                  ? `New triggering radar evidence (${formatHumanDate(primaryTriggerDate, "short")})`
+                  : `New triggering evidence (${formatHumanDate(primaryTriggerDate, "short")})`}
               </span>
               <span className="text-[12px] px-2.5 py-0.5 rounded-full bg-[var(--status-danger-bg)] text-[var(--status-danger)] font-semibold">
                 {PLAIN_READING[payload.current_reading].shortLabel}
               </span>
             </div>
-            {triggerObs && (
+
+            {triggerOpticalObs && (
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-soft)] bg-[#101c18] aspect-[16/10]">
                 <img
-                  src={triggerObs.image}
-                  alt={`Triggering satellite view (${formatHumanDate(triggerObs.date)})`}
+                  src={triggerOpticalObs.image}
+                  alt={`Triggering satellite view (${formatHumanDate(triggerOpticalObs.date)})`}
                   className="w-full h-full object-cover"
                 />
                 <span className="absolute bottom-2 left-2 bg-[#92400e]/90 text-white text-[11.5px] px-2 py-0.5 rounded">
-                  Image date: {formatHumanDate(triggerObs.date, "short")} ({Math.round(triggerObs.clear * 100)}% clear)
+                  Triggering optical pass: {formatHumanDate(triggerOpticalObs.date, "short")} ({Math.round(triggerOpticalObs.clear * 100)}% clear)
                 </span>
               </div>
             )}
+
+            {triggeringRadar.length > 0 && (
+              <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5 text-[12.5px] text-indigo-950">
+                <div className="font-semibold">
+                  Triggering OPERA Sentinel-1 radar pass{triggeringRadar.length === 1 ? "" : "es"}
+                </div>
+                {triggeringRadar.map((r, idx) => (
+                  <div key={`${r.track}-${r.date}-${idx}`} className="flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      Track <strong>T{r.track}</strong> · {formatHumanDate(r.date, "short")} (produced {formatHumanDate(r.known_date, "short")})
+                    </span>
+                    <span className="font-mono-tabular">
+                      {r.gap_db !== null && r.gap_db !== undefined ? `${r.gap_db >= 0 ? "+" : ""}${r.gap_db.toFixed(2)} dB` : "—"}
+                      {r.z !== null && r.z !== undefined ? ` (z = ${r.z.toFixed(1)})` : ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {isRadarOnlyTrigger && contextOpticalObs && (
+              <div className="space-y-1">
+                <div className="text-[11.5px] font-medium text-[var(--ink-muted)]">
+                  Supplemental optical context photo (latest clear image on {formatHumanDate(contextOpticalObs.date, "short")} — not the Watchdog trigger):
+                </div>
+                <div className="relative rounded-lg overflow-hidden border border-[var(--border-soft)] bg-[#101c18] aspect-[16/9]">
+                  <img
+                    src={contextOpticalObs.image}
+                    alt={`Supplemental optical context (${formatHumanDate(contextOpticalObs.date)})`}
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute bottom-2 left-2 bg-black/75 text-white text-[11px] px-2 py-0.5 rounded">
+                    Context photo only · {formatHumanDate(contextOpticalObs.date, "short")}
+                  </span>
+                </div>
+              </div>
+            )}
+
             <p className="text-[13px] text-[var(--ink-secondary)]">
               <strong>Updated measurement:</strong>{" "}
               {payload.current_lost_ha !== null

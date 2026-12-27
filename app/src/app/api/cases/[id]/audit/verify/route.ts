@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
-import { getLegacyMigrationInfo, listEventsForCase } from "@/lib/db";
+import { getLegacyMigrationInfo, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
 import { verifyEventChain } from "@/lib/audit-chain";
 import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 
@@ -29,10 +29,12 @@ export async function GET(
       : null;
 
   const events = listEventsForCase(id, workspace);
+  const annotations = listAnnotationsForCase(id, workspace);
   const result = verifyEventChain(events, {
     expectedCaseId: id,
     expectedFinalHash,
     expectedEventCount,
+    annotations,
   });
   const legacyMigration = getLegacyMigrationInfo(workspace);
 

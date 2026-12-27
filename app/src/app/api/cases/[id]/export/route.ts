@@ -29,7 +29,7 @@ export async function GET(
   const events = listEventsForCase(id, workspace);
   const annotations = listAnnotationsForCase(id, workspace);
   const workflow = getCaseState(id, workspace);
-  const verification = verifyEventChain(events, { expectedCaseId: id });
+  const verification = verifyEventChain(events, { expectedCaseId: id, annotations });
   const legacyMigration = getLegacyMigrationInfo(workspace);
 
   const watchdogEvents = events.filter(

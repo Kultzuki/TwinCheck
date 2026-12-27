@@ -1,10 +1,10 @@
 {
  "sources": {
-  "engine.py": "04732dba1ed53f1ed78fa570485adca403ebaacf05998cde9ddb2b5e088aa1c3",
+  "engine.py": "c1f3a017d6cabd4d4257b649d3e547ea280c3b712f706446d8098e2710510521",
   "sites.py": "972e1fa4748e905d97d0539774722943ed6bda52c246c0d21c4fad02d3c1cba2",
-  "50_stacks.py": "1d462a874cf4ac4aedc4fda5868c23577bf10496460fe6ed4e9806a53436c2d4",
-  "70_selftest.py": "f212f8f1bf6ad40951b32c2b5e932928060f9a69fd997ae2dea7115a8070a146",
-  "config.json": "bb3984d3c2308b487b8032e6efab32de74b63c355b1ebcdb0829a2efee89ab14"
+  "50_stacks.py": "2cd0951d8fb9231016421e3e0bd17c8cab5a01d325b1d10ad90f7364484cb1de",
+  "70_selftest.py": "ffc69b57cbf1577257b0783a2146ca65895e72bae1d41d1a7bea3d1833e7d3d8",
+  "config.json": "b981e88885be942d9df74957f3bbe918b98f1cb8dade63ad37d196f88e24d24e"
  },
  "windows": [
   "MDD-0235",
@@ -56,6 +56,7 @@
  },
  "twins": {
   "nearby_cells": 5,
+  "nearby_distance_convention": "euclidean_cell_center",
   "count": 12,
   "min_twins": 5,
   "per_sector": 2,
@@ -1521,7 +1522,7 @@
    "type": "real",
    "cluster": "MDD-2606",
    "first_date": "2025-08-31",
-   "ha": 1872.96,
+   "ha": 0.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -3047,7 +3048,7 @@
    "type": "real",
    "cluster": "MDD-1778",
    "first_date": "2025-08-21",
-   "ha": 2655.92,
+   "ha": 0.68,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -3116,7 +3117,7 @@
    "type": "real",
    "cluster": "MDD-1897",
    "first_date": "2025-08-16",
-   "ha": 2639.08,
+   "ha": 0.68,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_forest_before",
@@ -4720,7 +4721,7 @@
    "type": "real",
    "cluster": "MDD-0721",
    "first_date": "2025-08-01",
-   "ha": 8382.8,
+   "ha": 2.16,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -4789,7 +4790,7 @@
    "type": "real",
    "cluster": "MDD-2346",
    "first_date": "2025-08-23",
-   "ha": 2030.76,
+   "ha": 0.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "no_loss_seen",
@@ -4858,7 +4859,7 @@
    "type": "real",
    "cluster": "MDD-1342",
    "first_date": "2025-09-10",
-   "ha": 4846.56,
+   "ha": 1.24,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -4943,7 +4944,7 @@
    "type": "real",
    "cluster": "MDD-0921",
    "first_date": "2025-08-17",
-   "ha": 7000.32,
+   "ha": 1.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -5012,7 +5013,7 @@
    "type": "real",
    "cluster": "MDD-0386",
    "first_date": "2025-08-28",
-   "ha": 12348.88,
+   "ha": 3.16,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -5081,7 +5082,7 @@
    "type": "real",
    "cluster": "MDD-0068",
    "first_date": "2025-08-03",
-   "ha": 30317.16,
+   "ha": 7.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -5150,7 +5151,7 @@
    "type": "real",
    "cluster": "MDD-0677",
    "first_date": "2025-08-17",
-   "ha": 8241.48,
+   "ha": 2.12,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -5219,7 +5220,7 @@
    "type": "real",
    "cluster": "MDD-2575",
    "first_date": "2025-08-17",
-   "ha": 2952.2,
+   "ha": 0.76,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -5288,7 +5289,7 @@
    "type": "real",
    "cluster": "MDD-1162",
    "first_date": "2025-08-30",
-   "ha": 5298.44,
+   "ha": 1.36,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -5362,7 +5363,7 @@
    "type": "real",
    "cluster": "MDD-0226",
    "first_date": "2025-08-18",
-   "ha": 17133.88,
+   "ha": 4.4,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -6801,7 +6802,7 @@
    "type": "real",
    "cluster": "MDD-0465",
    "first_date": "2025-08-03",
-   "ha": 11632.56,
+   "ha": 3.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -6865,7 +6866,7 @@
    "type": "real",
    "cluster": "MDD-0911",
    "first_date": "2025-09-09",
-   "ha": 5938.12,
+   "ha": 1.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -6929,7 +6930,7 @@
    "type": "real",
    "cluster": "MDD-0388",
    "first_date": "2025-09-05",
-   "ha": 11404.36,
+   "ha": 2.92,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -6993,7 +6994,7 @@
    "type": "real",
    "cluster": "MDD-0590",
    "first_date": "2025-08-23",
-   "ha": 10447.28,
+   "ha": 2.68,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -7057,7 +7058,7 @@
    "type": "real",
    "cluster": "MDD-3059",
    "first_date": "2025-08-11",
-   "ha": 1707.4,
+   "ha": 0.44,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -7115,7 +7116,7 @@
    "type": "real",
    "cluster": "MDD-0691",
    "first_date": "2025-09-09",
-   "ha": 8912.56,
+   "ha": 2.28,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -7179,7 +7180,7 @@
    "type": "real",
    "cluster": "MDD-0284",
    "first_date": "2025-09-12",
-   "ha": 15649.24,
+   "ha": 4.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -8635,7 +8636,7 @@
    "type": "real",
    "cluster": "MDD-2008",
    "first_date": "2025-08-01",
-   "ha": 2175.08,
+   "ha": 0.56,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -8682,7 +8683,7 @@
    "type": "real",
    "cluster": "MDD-0857",
    "first_date": "2025-09-05",
-   "ha": 6099.56,
+   "ha": 1.56,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -8746,7 +8747,7 @@
    "type": "real",
    "cluster": "MDD-0499",
    "first_date": "2025-08-06",
-   "ha": 10266.64,
+   "ha": 2.64,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "no_loss_seen",
@@ -8810,7 +8811,7 @@
    "type": "real",
    "cluster": "MDD-2026",
    "first_date": "2025-09-10",
-   "ha": 2344.72,
+   "ha": 0.6,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -8885,7 +8886,7 @@
    "type": "real",
    "cluster": "MDD-0208",
    "first_date": "2025-08-01",
-   "ha": 16630.24,
+   "ha": 4.28,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -8949,7 +8950,7 @@
    "type": "real",
    "cluster": "MDD-0658",
    "first_date": "2025-08-06",
-   "ha": 8702.4,
+   "ha": 2.24,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -9013,7 +9014,7 @@
    "type": "real",
    "cluster": "MDD-0281",
    "first_date": "2025-08-16",
-   "ha": 15385.64,
+   "ha": 3.96,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -9077,7 +9078,7 @@
    "type": "real",
    "cluster": "MDD-1131",
    "first_date": "2025-08-16",
-   "ha": 5596.84,
+   "ha": 1.44,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -9141,7 +9142,7 @@
    "type": "real",
    "cluster": "MDD-0413",
    "first_date": "2025-08-16",
-   "ha": 11347.32,
+   "ha": 2.92,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -9205,7 +9206,7 @@
    "type": "real",
    "cluster": "MDD-0047",
    "first_date": "2025-08-11",
-   "ha": 37540.6,
+   "ha": 9.64,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -12111,7 +12112,7 @@
    "type": "real",
    "cluster": "MDD-2004",
    "first_date": "2025-08-03",
-   "ha": 3269.6,
+   "ha": 0.84,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -12175,7 +12176,7 @@
    "type": "real",
    "cluster": "MDD-2712",
    "first_date": "2025-08-06",
-   "ha": 2335.68,
+   "ha": 0.6,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -12239,7 +12240,7 @@
    "type": "real",
    "cluster": "MDD-3080",
    "first_date": "2025-08-16",
-   "ha": 2177.2,
+   "ha": 0.56,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_forest_before",
@@ -13473,7 +13474,7 @@
    "type": "real",
    "cluster": "MDD-0251",
    "first_date": "2025-08-11",
-   "ha": 16007.16,
+   "ha": 4.12,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13531,7 +13532,7 @@
    "type": "real",
    "cluster": "MDD-0116",
    "first_date": "2025-08-01",
-   "ha": 24369.88,
+   "ha": 6.28,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13584,7 +13585,7 @@
    "type": "real",
    "cluster": "MDD-0400",
    "first_date": "2025-08-18",
-   "ha": 12469.28,
+   "ha": 3.2,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -13631,7 +13632,7 @@
    "type": "real",
    "cluster": "MDD-0673",
    "first_date": "2025-08-03",
-   "ha": 7906.52,
+   "ha": 2.04,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13684,7 +13685,7 @@
    "type": "real",
    "cluster": "MDD-2421",
    "first_date": "2025-08-01",
-   "ha": 2021.68,
+   "ha": 0.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -13737,7 +13738,7 @@
    "type": "real",
    "cluster": "MDD-0976",
    "first_date": "2025-08-18",
-   "ha": 3906.04,
+   "ha": 1.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -13801,7 +13802,7 @@
    "type": "real",
    "cluster": "MDD-1269",
    "first_date": "2025-09-09",
-   "ha": 5468.8,
+   "ha": 1.4,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13865,7 +13866,7 @@
    "type": "real",
    "cluster": "MDD-0869",
    "first_date": "2025-09-09",
-   "ha": 7500.04,
+   "ha": 1.92,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13929,7 +13930,7 @@
    "type": "real",
    "cluster": "MDD-0502",
    "first_date": "2025-08-30",
-   "ha": 11071.64,
+   "ha": 2.84,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -13993,7 +13994,7 @@
    "type": "real",
    "cluster": "MDD-0821",
    "first_date": "2025-08-01",
-   "ha": 7592.88,
+   "ha": 1.96,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15322,7 +15323,7 @@
    "type": "real",
    "cluster": "MDD-1121",
    "first_date": "2025-08-21",
-   "ha": 5754.16,
+   "ha": 1.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15386,7 +15387,7 @@
    "type": "real",
    "cluster": "MDD-0733",
    "first_date": "2025-08-01",
-   "ha": 8698.84,
+   "ha": 2.24,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -15450,7 +15451,7 @@
    "type": "real",
    "cluster": "MDD-0034",
    "first_date": "2025-08-01",
-   "ha": 45664.56,
+   "ha": 11.76,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15497,7 +15498,7 @@
    "type": "real",
    "cluster": "MDD-0932",
    "first_date": "2025-08-06",
-   "ha": 6064.52,
+   "ha": 1.56,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15544,7 +15545,7 @@
    "type": "real",
    "cluster": "MDD-0151",
    "first_date": "2025-08-01",
-   "ha": 20969.8,
+   "ha": 5.4,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15597,7 +15598,7 @@
    "type": "real",
    "cluster": "MDD-0448",
    "first_date": "2025-08-30",
-   "ha": 11252.6,
+   "ha": 2.88,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15644,7 +15645,7 @@
    "type": "real",
    "cluster": "MDD-0463",
    "first_date": "2025-08-16",
-   "ha": 11993.56,
+   "ha": 3.08,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15708,7 +15709,7 @@
    "type": "real",
    "cluster": "MDD-0212",
    "first_date": "2025-09-09",
-   "ha": 17033.16,
+   "ha": 4.36,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -15772,7 +15773,7 @@
    "type": "real",
    "cluster": "MDD-3167",
    "first_date": "2025-08-06",
-   "ha": 1865.84,
+   "ha": 0.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -15825,7 +15826,7 @@
    "type": "real",
    "cluster": "MDD-0685",
    "first_date": "2025-08-21",
-   "ha": 8884.04,
+   "ha": 2.28,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -17382,7 +17383,7 @@
    "type": "real",
    "cluster": "MDD-1085",
    "first_date": "2025-08-17",
-   "ha": 5757.8,
+   "ha": 1.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -17451,7 +17452,7 @@
    "type": "real",
    "cluster": "MDD-2317",
    "first_date": "2025-08-17",
-   "ha": 2958.68,
+   "ha": 0.76,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -17520,7 +17521,7 @@
    "type": "real",
    "cluster": "MDD-2699",
    "first_date": "2025-09-10",
-   "ha": 2343.6,
+   "ha": 0.6,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -17600,7 +17601,7 @@
    "type": "real",
    "cluster": "MDD-1757",
    "first_date": "2025-08-23",
-   "ha": 3738.52,
+   "ha": 0.96,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -19114,7 +19115,7 @@
    "type": "real",
    "cluster": "MDD-2075",
    "first_date": "2025-09-05",
-   "ha": 3123.28,
+   "ha": 0.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -19183,7 +19184,7 @@
    "type": "real",
    "cluster": "MDD-1930",
    "first_date": "2025-08-03",
-   "ha": 2639.48,
+   "ha": 0.68,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20556,7 +20557,7 @@
    "type": "real",
    "cluster": "MDD-2282",
    "first_date": "2025-08-21",
-   "ha": 3115.36,
+   "ha": 0.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20620,7 +20621,7 @@
    "type": "real",
    "cluster": "MDD-2721",
    "first_date": "2025-08-16",
-   "ha": 2021.48,
+   "ha": 0.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20684,7 +20685,7 @@
    "type": "real",
    "cluster": "MDD-1420",
    "first_date": "2025-08-01",
-   "ha": 4185.04,
+   "ha": 1.08,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20748,7 +20749,7 @@
    "type": "real",
    "cluster": "MDD-0086",
    "first_date": "2025-08-18",
-   "ha": 27440.4,
+   "ha": 7.04,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20812,7 +20813,7 @@
    "type": "real",
    "cluster": "MDD-3053",
    "first_date": "2025-08-03",
-   "ha": 2019.44,
+   "ha": 0.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20876,7 +20877,7 @@
    "type": "real",
    "cluster": "MDD-1926",
    "first_date": "2025-08-31",
-   "ha": 3121.04,
+   "ha": 0.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20940,7 +20941,7 @@
    "type": "real",
    "cluster": "MDD-1459",
    "first_date": "2025-08-01",
-   "ha": 3878.24,
+   "ha": 1.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -20993,7 +20994,7 @@
    "type": "real",
    "cluster": "MDD-0206",
    "first_date": "2025-08-21",
-   "ha": 18377.88,
+   "ha": 4.72,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -22474,7 +22475,7 @@
    "type": "real",
    "cluster": "MDD-0422",
    "first_date": "2025-08-17",
-   "ha": 12004.28,
+   "ha": 3.08,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -23842,7 +23843,7 @@
    "type": "real",
    "cluster": "MDD-0196",
    "first_date": "2025-08-06",
-   "ha": 18472.04,
+   "ha": 4.76,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -23901,7 +23902,7 @@
    "type": "real",
    "cluster": "MDD-2196",
    "first_date": "2025-08-31",
-   "ha": 3118.44,
+   "ha": 0.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -23960,7 +23961,7 @@
    "type": "real",
    "cluster": "MDD-1489",
    "first_date": "2025-08-01",
-   "ha": 3100.84,
+   "ha": 0.8,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24019,7 +24020,7 @@
    "type": "real",
    "cluster": "MDD-2374",
    "first_date": "2025-08-06",
-   "ha": 2486.28,
+   "ha": 0.64,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24072,7 +24073,7 @@
    "type": "real",
    "cluster": "MDD-0464",
    "first_date": "2025-08-30",
-   "ha": 11237.96,
+   "ha": 2.88,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24131,7 +24132,7 @@
    "type": "real",
    "cluster": "MDD-0436",
    "first_date": "2025-08-23",
-   "ha": 11991.52,
+   "ha": 3.08,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24184,7 +24185,7 @@
    "type": "real",
    "cluster": "MDD-1773",
    "first_date": "2025-09-10",
-   "ha": 4063.44,
+   "ha": 1.04,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24249,7 +24250,7 @@
    "type": "real",
    "cluster": "MDD-2778",
    "first_date": "2025-08-21",
-   "ha": 2177.76,
+   "ha": 0.56,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -24308,7 +24309,7 @@
    "type": "real",
    "cluster": "MDD-0375",
    "first_date": "2025-08-11",
-   "ha": 13119.04,
+   "ha": 3.36,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -24361,7 +24362,7 @@
    "type": "real",
    "cluster": "MDD-0836",
    "first_date": "2025-08-21",
-   "ha": 7776.36,
+   "ha": 2.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -25864,7 +25865,7 @@
    "type": "real",
    "cluster": "MDD-2702",
    "first_date": "2025-08-31",
-   "ha": 2655.68,
+   "ha": 0.68,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -25933,7 +25934,7 @@
    "type": "real",
    "cluster": "MDD-1139",
    "first_date": "2025-08-18",
-   "ha": 5923.56,
+   "ha": 1.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "possible_loss",
@@ -25992,7 +25993,7 @@
    "type": "real",
    "cluster": "MDD-1728",
    "first_date": "2025-08-05",
-   "ha": 3585.2,
+   "ha": 0.92,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -26061,7 +26062,7 @@
    "type": "real",
    "cluster": "MDD-1020",
    "first_date": "2025-08-05",
-   "ha": 5598.44,
+   "ha": 1.44,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -26120,7 +26121,7 @@
    "type": "real",
    "cluster": "MDD-2821",
    "first_date": "2025-09-05",
-   "ha": 2029.32,
+   "ha": 0.52,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -26189,7 +26190,7 @@
    "type": "real",
    "cluster": "MDD-2820",
    "first_date": "2025-08-31",
-   "ha": 1405.44,
+   "ha": 0.36,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -26248,7 +26249,7 @@
    "type": "real",
    "cluster": "MDD-0617",
    "first_date": "2025-08-18",
-   "ha": 9332.52,
+   "ha": 2.4,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -26317,7 +26318,7 @@
    "type": "real",
    "cluster": "MDD-1860",
    "first_date": "2025-08-23",
-   "ha": 3582.68,
+   "ha": 0.92,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -26386,7 +26387,7 @@
    "type": "real",
    "cluster": "MDD-0540",
    "first_date": "2025-08-05",
-   "ha": 9057.4,
+   "ha": 2.32,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -26439,7 +26440,7 @@
    "type": "real",
    "cluster": "MDD-1693",
    "first_date": "2025-08-23",
-   "ha": 4050.16,
+   "ha": 1.04,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -27748,7 +27749,7 @@
    "type": "real",
    "cluster": "MDD-3364",
    "first_date": "2025-08-28",
-   "ha": 1716.68,
+   "ha": 0.44,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -27806,7 +27807,7 @@
    "type": "real",
    "cluster": "MDD-0712",
    "first_date": "2025-08-17",
-   "ha": 8397.28,
+   "ha": 2.16,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -33084,7 +33085,7 @@
    "type": "real",
    "cluster": "MDD-1907",
    "first_date": "2025-08-06",
-   "ha": 2494.2,
+   "ha": 0.64,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -33148,7 +33149,7 @@
    "type": "real",
    "cluster": "MDD-1305",
    "first_date": "2025-08-11",
-   "ha": 5288.04,
+   "ha": 1.36,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -33206,7 +33207,7 @@
    "type": "real",
    "cluster": "MDD-2545",
    "first_date": "2025-08-18",
-   "ha": 1555.04,
+   "ha": 0.4,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -33270,7 +33271,7 @@
    "type": "real",
    "cluster": "MDD-0481",
    "first_date": "2025-08-18",
-   "ha": 9681.0,
+   "ha": 2.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -33317,7 +33318,7 @@
    "type": "real",
    "cluster": "MDD-0302",
    "first_date": "2025-08-01",
-   "ha": 12572.08,
+   "ha": 3.24,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -33381,7 +33382,7 @@
    "type": "real",
    "cluster": "MDD-0053",
    "first_date": "2025-08-16",
-   "ha": 35155.72,
+   "ha": 9.04,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -33445,7 +33446,7 @@
    "type": "real",
    "cluster": "MDD-1024",
    "first_date": "2025-08-06",
-   "ha": 3889.64,
+   "ha": 1.0,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -39009,7 +39010,7 @@
    "type": "real",
    "cluster": "MDD-0324",
    "first_date": "2025-08-30",
-   "ha": 13597.16,
+   "ha": 3.48,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -41865,7 +41866,7 @@
    "type": "real",
    "cluster": "MDD-1747",
    "first_date": "2025-08-21",
-   "ha": 3742.12,
+   "ha": 0.96,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "not_enough_evidence",
@@ -41912,7 +41913,7 @@
    "type": "real",
    "cluster": "MDD-0344",
    "first_date": "2025-08-03",
-   "ha": 12776.44,
+   "ha": 3.28,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -41976,7 +41977,7 @@
    "type": "real",
    "cluster": "MDD-0938",
    "first_date": "2025-08-11",
-   "ha": 7610.96,
+   "ha": 1.96,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",
@@ -43362,7 +43363,7 @@
    "type": "real",
    "cluster": "MDD-2487",
    "first_date": "2025-08-31",
-   "ha": 2343.4,
+   "ha": 0.6,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "no_loss_seen",
@@ -46448,7 +46449,7 @@
    "type": "real",
    "cluster": "MDD-0310",
    "first_date": "2025-08-17",
-   "ha": 13383.92,
+   "ha": 3.44,
    "low_conf_alert_inside": true,
    "14": {
     "reading": "loss_supported",

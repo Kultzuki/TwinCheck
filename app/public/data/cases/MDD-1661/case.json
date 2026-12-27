@@ -134,6 +134,155 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -70.195952,
+    -12.587634
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.196039,
+       -12.58664
+      ],
+      [
+       -70.19604,
+       -12.58682
+      ],
+      [
+       -70.196592,
+       -12.586818
+      ],
+      [
+       -70.196593,
+       -12.586999
+      ],
+      [
+       -70.196777,
+       -12.586998
+      ],
+      [
+       -70.19678,
+       -12.58754
+      ],
+      [
+       -70.196964,
+       -12.58754
+      ],
+      [
+       -70.196965,
+       -12.58772
+      ],
+      [
+       -70.19678,
+       -12.587721
+      ],
+      [
+       -70.196783,
+       -12.588264
+      ],
+      [
+       -70.196599,
+       -12.588264
+      ],
+      [
+       -70.1966,
+       -12.588445
+      ],
+      [
+       -70.196047,
+       -12.588448
+      ],
+      [
+       -70.196048,
+       -12.588629
+      ],
+      [
+       -70.195864,
+       -12.588629
+      ],
+      [
+       -70.195863,
+       -12.588449
+      ],
+      [
+       -70.195311,
+       -12.588451
+      ],
+      [
+       -70.19531,
+       -12.58827
+      ],
+      [
+       -70.195126,
+       -12.588271
+      ],
+      [
+       -70.195124,
+       -12.587729
+      ],
+      [
+       -70.19494,
+       -12.587729
+      ],
+      [
+       -70.194939,
+       -12.587549
+      ],
+      [
+       -70.195123,
+       -12.587548
+      ],
+      [
+       -70.19512,
+       -12.587005
+      ],
+      [
+       -70.195304,
+       -12.587005
+      ],
+      [
+       -70.195304,
+       -12.586824
+      ],
+      [
+       -70.195856,
+       -12.586821
+      ],
+      [
+       -70.195855,
+       -12.58664
+      ],
+      [
+       -70.196039,
+       -12.58664
+      ]
+     ],
+     [
+      [
+       -70.196043,
+       -12.587544
+      ],
+      [
+       -70.195859,
+       -12.587545
+      ],
+      [
+       -70.19586,
+       -12.587725
+      ],
+      [
+       -70.196044,
+       -12.587724
+      ],
+      [
+       -70.196043,
+       -12.587544
+      ]
+     ]
+    ]
    }
   },
   "2025-09-01": {
@@ -220,6 +369,305 @@
         -70.194566,
         -12.586465
        ]
+      ]
+     ]
+    ]
+   },
+   "interior_point": [
+    -70.195308,
+    -12.587818
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.194745,
+       -12.58556
+      ],
+      [
+       -70.194746,
+       -12.585741
+      ],
+      [
+       -70.195299,
+       -12.585739
+      ],
+      [
+       -70.195299,
+       -12.58592
+      ],
+      [
+       -70.195483,
+       -12.585919
+      ],
+      [
+       -70.195486,
+       -12.586461
+      ],
+      [
+       -70.19567,
+       -12.58646
+      ],
+      [
+       -70.195671,
+       -12.586641
+      ],
+      [
+       -70.196039,
+       -12.58664
+      ],
+      [
+       -70.19604,
+       -12.58682
+      ],
+      [
+       -70.196592,
+       -12.586818
+      ],
+      [
+       -70.196593,
+       -12.586999
+      ],
+      [
+       -70.196777,
+       -12.586998
+      ],
+      [
+       -70.19678,
+       -12.58754
+      ],
+      [
+       -70.196964,
+       -12.58754
+      ],
+      [
+       -70.196965,
+       -12.58772
+      ],
+      [
+       -70.19678,
+       -12.587721
+      ],
+      [
+       -70.196783,
+       -12.588264
+      ],
+      [
+       -70.196599,
+       -12.588264
+      ],
+      [
+       -70.1966,
+       -12.588445
+      ],
+      [
+       -70.196416,
+       -12.588446
+      ],
+      [
+       -70.196417,
+       -12.588808
+      ],
+      [
+       -70.196233,
+       -12.588809
+      ],
+      [
+       -70.196234,
+       -12.588989
+      ],
+      [
+       -70.195682,
+       -12.588992
+      ],
+      [
+       -70.195683,
+       -12.589173
+      ],
+      [
+       -70.195314,
+       -12.589174
+      ],
+      [
+       -70.195314,
+       -12.588994
+      ],
+      [
+       -70.194761,
+       -12.588996
+      ],
+      [
+       -70.19476,
+       -12.588815
+      ],
+      [
+       -70.194576,
+       -12.588816
+      ],
+      [
+       -70.194576,
+       -12.588635
+      ],
+      [
+       -70.194391,
+       -12.588636
+      ],
+      [
+       -70.194391,
+       -12.588455
+      ],
+      [
+       -70.194207,
+       -12.588456
+      ],
+      [
+       -70.194204,
+       -12.587914
+      ],
+      [
+       -70.19402,
+       -12.587914
+      ],
+      [
+       -70.194019,
+       -12.587734
+      ],
+      [
+       -70.194203,
+       -12.587733
+      ],
+      [
+       -70.194202,
+       -12.587371
+      ],
+      [
+       -70.194017,
+       -12.587372
+      ],
+      [
+       -70.194017,
+       -12.587191
+      ],
+      [
+       -70.193832,
+       -12.587192
+      ],
+      [
+       -70.19383,
+       -12.586649
+      ],
+      [
+       -70.193646,
+       -12.58665
+      ],
+      [
+       -70.193645,
+       -12.586469
+      ],
+      [
+       -70.193829,
+       -12.586469
+      ],
+      [
+       -70.193827,
+       -12.585926
+      ],
+      [
+       -70.194011,
+       -12.585925
+      ],
+      [
+       -70.19401,
+       -12.585745
+      ],
+      [
+       -70.194562,
+       -12.585742
+      ],
+      [
+       -70.194561,
+       -12.585561
+      ],
+      [
+       -70.194745,
+       -12.58556
+      ]
+     ],
+     [
+      [
+       -70.19475,
+       -12.586465
+      ],
+      [
+       -70.194566,
+       -12.586465
+      ],
+      [
+       -70.194566,
+       -12.586646
+      ],
+      [
+       -70.19475,
+       -12.586645
+      ],
+      [
+       -70.19475,
+       -12.586465
+      ]
+     ],
+     [
+      [
+       -70.196043,
+       -12.587544
+      ],
+      [
+       -70.195307,
+       -12.587547
+      ],
+      [
+       -70.195308,
+       -12.587728
+      ],
+      [
+       -70.19494,
+       -12.587729
+      ],
+      [
+       -70.19494,
+       -12.58791
+      ],
+      [
+       -70.195124,
+       -12.587909
+      ],
+      [
+       -70.195125,
+       -12.58809
+      ],
+      [
+       -70.195309,
+       -12.588089
+      ],
+      [
+       -70.19531,
+       -12.58827
+      ],
+      [
+       -70.195678,
+       -12.588269
+      ],
+      [
+       -70.195676,
+       -12.587726
+      ],
+      [
+       -70.196044,
+       -12.587724
+      ],
+      [
+       -70.196043,
+       -12.587544
       ]
      ]
     ]
@@ -368,6 +816,359 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -70.195308,
+    -12.587818
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.194745,
+       -12.58556
+      ],
+      [
+       -70.194746,
+       -12.585741
+      ],
+      [
+       -70.195299,
+       -12.585739
+      ],
+      [
+       -70.195299,
+       -12.58592
+      ],
+      [
+       -70.195852,
+       -12.585917
+      ],
+      [
+       -70.195852,
+       -12.586098
+      ],
+      [
+       -70.196037,
+       -12.586097
+      ],
+      [
+       -70.196039,
+       -12.58664
+      ],
+      [
+       -70.196223,
+       -12.586639
+      ],
+      [
+       -70.196224,
+       -12.58682
+      ],
+      [
+       -70.196592,
+       -12.586818
+      ],
+      [
+       -70.196593,
+       -12.586999
+      ],
+      [
+       -70.196777,
+       -12.586998
+      ],
+      [
+       -70.19678,
+       -12.58754
+      ],
+      [
+       -70.196964,
+       -12.58754
+      ],
+      [
+       -70.196965,
+       -12.58772
+      ],
+      [
+       -70.19678,
+       -12.587721
+      ],
+      [
+       -70.196783,
+       -12.588264
+      ],
+      [
+       -70.196599,
+       -12.588264
+      ],
+      [
+       -70.1966,
+       -12.588445
+      ],
+      [
+       -70.196416,
+       -12.588446
+      ],
+      [
+       -70.196417,
+       -12.588808
+      ],
+      [
+       -70.196233,
+       -12.588809
+      ],
+      [
+       -70.196234,
+       -12.588989
+      ],
+      [
+       -70.195682,
+       -12.588992
+      ],
+      [
+       -70.195683,
+       -12.589173
+      ],
+      [
+       -70.195314,
+       -12.589174
+      ],
+      [
+       -70.195314,
+       -12.588994
+      ],
+      [
+       -70.194761,
+       -12.588996
+      ],
+      [
+       -70.19476,
+       -12.588815
+      ],
+      [
+       -70.194576,
+       -12.588816
+      ],
+      [
+       -70.194576,
+       -12.588635
+      ],
+      [
+       -70.194391,
+       -12.588636
+      ],
+      [
+       -70.194391,
+       -12.588455
+      ],
+      [
+       -70.194207,
+       -12.588456
+      ],
+      [
+       -70.194204,
+       -12.587914
+      ],
+      [
+       -70.19402,
+       -12.587914
+      ],
+      [
+       -70.194019,
+       -12.587734
+      ],
+      [
+       -70.194203,
+       -12.587733
+      ],
+      [
+       -70.194202,
+       -12.587371
+      ],
+      [
+       -70.194017,
+       -12.587372
+      ],
+      [
+       -70.194017,
+       -12.587191
+      ],
+      [
+       -70.193832,
+       -12.587192
+      ],
+      [
+       -70.19383,
+       -12.586649
+      ],
+      [
+       -70.193646,
+       -12.58665
+      ],
+      [
+       -70.193645,
+       -12.586469
+      ],
+      [
+       -70.193829,
+       -12.586469
+      ],
+      [
+       -70.193827,
+       -12.585926
+      ],
+      [
+       -70.194011,
+       -12.585925
+      ],
+      [
+       -70.19401,
+       -12.585745
+      ],
+      [
+       -70.194562,
+       -12.585742
+      ],
+      [
+       -70.194561,
+       -12.585561
+      ],
+      [
+       -70.194745,
+       -12.58556
+      ]
+     ],
+     [
+      [
+       -70.19475,
+       -12.586465
+      ],
+      [
+       -70.194566,
+       -12.586465
+      ],
+      [
+       -70.194566,
+       -12.586646
+      ],
+      [
+       -70.19475,
+       -12.586645
+      ],
+      [
+       -70.19475,
+       -12.586465
+      ]
+     ],
+     [
+      [
+       -70.195303,
+       -12.586643
+      ],
+      [
+       -70.195119,
+       -12.586644
+      ],
+      [
+       -70.195119,
+       -12.586825
+      ],
+      [
+       -70.194935,
+       -12.586825
+      ],
+      [
+       -70.194936,
+       -12.587006
+      ],
+      [
+       -70.19512,
+       -12.587005
+      ],
+      [
+       -70.195121,
+       -12.587186
+      ],
+      [
+       -70.194937,
+       -12.587187
+      ],
+      [
+       -70.194938,
+       -12.587368
+      ],
+      [
+       -70.195122,
+       -12.587367
+      ],
+      [
+       -70.195123,
+       -12.587548
+      ],
+      [
+       -70.195307,
+       -12.587547
+      ],
+      [
+       -70.195303,
+       -12.586643
+      ]
+     ],
+     [
+      [
+       -70.196043,
+       -12.587544
+      ],
+      [
+       -70.195307,
+       -12.587547
+      ],
+      [
+       -70.195308,
+       -12.587728
+      ],
+      [
+       -70.19494,
+       -12.587729
+      ],
+      [
+       -70.19494,
+       -12.58791
+      ],
+      [
+       -70.195124,
+       -12.587909
+      ],
+      [
+       -70.195125,
+       -12.58809
+      ],
+      [
+       -70.195309,
+       -12.588089
+      ],
+      [
+       -70.19531,
+       -12.58827
+      ],
+      [
+       -70.195678,
+       -12.588269
+      ],
+      [
+       -70.195676,
+       -12.587726
+      ],
+      [
+       -70.196044,
+       -12.587724
+      ],
+      [
+       -70.196043,
+       -12.587544
+      ]
+     ]
+    ]
    }
   }
  },
@@ -384,22 +1185,6 @@
      -12.585741
     ],
     [
-     -70.19493,
-     -12.58574
-    ],
-    [
-     -70.194931,
-     -12.585921
-    ],
-    [
-     -70.195115,
-     -12.58592
-    ],
-    [
-     -70.195114,
-     -12.58574
-    ],
-    [
      -70.195299,
      -12.585739
     ],
@@ -408,32 +1193,16 @@
      -12.58592
     ],
     [
-     -70.195483,
-     -12.585919
+     -70.195852,
+     -12.585917
     ],
     [
-     -70.195484,
-     -12.5861
+     -70.195852,
+     -12.586098
     ],
     [
-     -70.195668,
-     -12.586099
-    ],
-    [
-     -70.195669,
-     -12.58628
-    ],
-    [
-     -70.195853,
-     -12.586279
-    ],
-    [
-     -70.195854,
-     -12.58646
-    ],
-    [
-     -70.196038,
-     -12.586459
+     -70.196037,
+     -12.586097
     ],
     [
      -70.196039,
@@ -444,28 +1213,20 @@
      -12.586639
     ],
     [
-     -70.196225,
-     -12.587
+     -70.196224,
+     -12.58682
     ],
     [
-     -70.196409,
-     -12.587
+     -70.196592,
+     -12.586818
     ],
     [
-     -70.19641,
-     -12.58718
+     -70.196593,
+     -12.586999
     ],
     [
-     -70.196594,
-     -12.58718
-    ],
-    [
-     -70.196595,
-     -12.58736
-    ],
-    [
-     -70.196779,
-     -12.58736
+     -70.196777,
+     -12.586998
     ],
     [
      -70.19678,
@@ -484,48 +1245,32 @@
      -12.587721
     ],
     [
-     -70.196781,
-     -12.587902
-    ],
-    [
-     -70.196597,
-     -12.587903
+     -70.196783,
+     -12.588264
     ],
     [
      -70.196599,
      -12.588264
     ],
     [
-     -70.196415,
-     -12.588265
+     -70.1966,
+     -12.588445
     ],
     [
      -70.196416,
      -12.588446
     ],
     [
-     -70.196232,
-     -12.588447
+     -70.196417,
+     -12.588808
     ],
     [
-     -70.196232,
-     -12.588628
-    ],
-    [
-     -70.196048,
-     -12.588629
-    ],
-    [
-     -70.196049,
+     -70.196233,
      -12.588809
     ],
     [
-     -70.195865,
-     -12.58881
-    ],
-    [
-     -70.195866,
-     -12.588991
+     -70.196234,
+     -12.588989
     ],
     [
      -70.195682,
@@ -544,48 +1289,32 @@
      -12.588994
     ],
     [
-     -70.19513,
-     -12.588994
-    ],
-    [
-     -70.195129,
-     -12.588814
-    ],
-    [
-     -70.194945,
-     -12.588814
-    ],
-    [
-     -70.194944,
-     -12.588634
+     -70.194761,
+     -12.588996
     ],
     [
      -70.19476,
-     -12.588634
+     -12.588815
     ],
     [
-     -70.194759,
-     -12.588454
+     -70.194576,
+     -12.588816
     ],
     [
-     -70.194575,
-     -12.588454
+     -70.194576,
+     -12.588635
     ],
     [
-     -70.194574,
-     -12.588274
+     -70.194391,
+     -12.588636
     ],
     [
-     -70.19439,
-     -12.588274
+     -70.194391,
+     -12.588455
     ],
     [
-     -70.194389,
-     -12.588094
-    ],
-    [
-     -70.194205,
-     -12.588094
+     -70.194207,
+     -12.588456
     ],
     [
      -70.194204,
@@ -616,24 +1345,8 @@
      -12.587191
     ],
     [
-     -70.194201,
-     -12.58719
-    ],
-    [
-     -70.1942,
-     -12.587009
-    ],
-    [
-     -70.194016,
-     -12.58701
-    ],
-    [
-     -70.194015,
-     -12.586829
-    ],
-    [
-     -70.193831,
-     -12.58683
+     -70.193832,
+     -12.587192
     ],
     [
      -70.19383,
@@ -652,32 +1365,16 @@
      -12.586469
     ],
     [
-     -70.193828,
-     -12.586288
+     -70.193827,
+     -12.585926
     ],
     [
-     -70.194012,
-     -12.586287
-    ],
-    [
-     -70.194012,
-     -12.586106
-    ],
-    [
-     -70.194196,
-     -12.586105
-    ],
-    [
-     -70.194195,
+     -70.194011,
      -12.585925
     ],
     [
-     -70.194379,
-     -12.585924
-    ],
-    [
-     -70.194378,
-     -12.585743
+     -70.19401,
+     -12.585745
     ],
     [
      -70.194562,
@@ -1629,6 +2326,9 @@
    },
    "radar": {
     "status": "not_enough",
+    "supporting_tracks": [],
+    "latest_supporting_date": null,
+    "latest_usable_date": null,
     "tracks": []
    },
    "river": {
@@ -1654,7 +2354,9 @@
    "as_of": "2025-08-16",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1673,6 +2375,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1691,15 +2396,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-08-19",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1718,6 +2440,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1736,15 +2461,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-08-21",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1763,6 +2505,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1781,15 +2526,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-08-23",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1808,6 +2570,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1826,15 +2591,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-08-26",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1853,6 +2635,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1871,15 +2656,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-08-31",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1898,6 +2700,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1916,15 +2721,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-08-16",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 16,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-01",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.56,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1943,6 +2765,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1961,15 +2786,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-01",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-05",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.56,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1988,6 +2830,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2006,15 +2851,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-01",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-09",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2033,6 +2895,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2051,15 +2916,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-10",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2078,6 +2960,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2096,15 +2981,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-12",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2123,6 +3025,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2141,15 +3046,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-15",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2168,6 +3090,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2186,15 +3111,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-16",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2213,6 +3155,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2231,15 +3176,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-18",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2258,6 +3220,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2276,15 +3241,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-20",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2303,6 +3285,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2321,15 +3306,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-22",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2348,6 +3350,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2366,15 +3371,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-24",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2393,6 +3415,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2411,15 +3436,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-26",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2438,6 +3480,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2456,15 +3501,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-27",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2483,6 +3545,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2501,15 +3566,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-28",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2528,6 +3610,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2546,15 +3631,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-09-30",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2573,6 +3675,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2591,15 +3696,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-01",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2618,6 +3740,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2636,15 +3761,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-03",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2663,6 +3805,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2681,15 +3826,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-05",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2708,6 +3870,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2726,15 +3891,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-06",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2753,6 +3935,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2771,15 +3956,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-10",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2798,6 +4000,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2816,15 +4021,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-12",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2843,6 +4065,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2861,15 +4086,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-18",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2888,6 +4130,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2906,15 +4151,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-20",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2933,6 +4195,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2951,15 +4216,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-22",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -2978,6 +4260,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -2996,15 +4281,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-25",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3023,6 +4325,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -3041,15 +4346,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-30",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3068,6 +4390,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -3086,15 +4411,32 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   },
   {
    "as_of": "2025-10-31",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.84,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -3113,6 +4455,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -3131,9 +4476,24 @@
      "count": 0
     }
    },
+   "optical": [],
    "outline_date": "2025-09-09",
    "optical_count": 0,
-   "last_optical": null
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 4,
+    "tier": "Low",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     }
+    ]
+   }
   }
  ],
  "provenance": {

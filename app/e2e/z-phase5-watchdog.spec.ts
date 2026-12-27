@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
+import path from "node:path";
 
-const SHOTS_DIR =
-  "/Users/gifty/.gemini/antigravity/brain/b455fe57-ee37-43bf-8bbc-efc23c7e5bff/scratch/phase5";
+const SHOTS_DIR = path.join(process.cwd(), "test-results", "screenshots", "phase5");
 
 test.beforeAll(() => {
   fs.mkdirSync(SHOTS_DIR, { recursive: true });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { WorkspaceLink } from "@/components/ui/WorkspaceLink";
 import {
   Bar,
   BarChart,
@@ -326,13 +326,13 @@ export function ValidationClient({
     <div className="max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Opening Question & Plain-English Summary */}
       <header className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-6 sm:p-7 space-y-4">
-        <Link
+        <WorkspaceLink
           href="/"
           className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--brand-forest)] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to forest alerts</span>
-        </Link>
+        </WorkspaceLink>
 
         <div className="space-y-2 max-w-3xl">
           <h1 className="text-[26px] sm:text-[32px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
@@ -973,13 +973,13 @@ export function ValidationClient({
       )}
 
       <div className="flex justify-center pt-2">
-        <Link
+        <WorkspaceLink
           href="/how-it-works"
           className="inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--brand-forest)] hover:underline"
         >
           <BookOpen className="w-4 h-4" />
           <span>Want a plain-English guide to reviewing alerts? Read How it works →</span>
-        </Link>
+        </WorkspaceLink>
       </div>
     </div>
   );

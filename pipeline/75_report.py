@@ -50,8 +50,15 @@ def table(rows):
 
 
 def main():
+    selection_path = DATA / "labels" / "selection.json"
+    if not selection_path.exists():
+        raise SystemExit(
+            f"Missing private blind-label selection file: {selection_path}\n"
+            "Phase 2 report verification requires the private label selection to confirm disjointness. "
+            "See README.md (Private evaluation workflow)."
+        )
     excluded = {p.stem for p in (DATA / "evidence").glob("*.json")}
-    reserved = [r["cluster"] for r in read(DATA / "labels" / "selection.json")["cases"]]
+    reserved = [r["cluster"] for r in read(selection_path)["cases"]]
     if len(set(reserved)) != sum(CFG["labels"]["per_group"].values()) or excluded.intersection(reserved):
         raise ValueError("Check blind sample")
     excluded.update(reserved)

@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
+import path from "node:path";
 
-const AFTER_DIR =
-  "/Users/gifty/.gemini/antigravity/brain/4003a39f-c834-48e6-bbe4-d1d310d468e4/scratch/after";
+const AFTER_DIR = path.join(process.cwd(), "test-results", "screenshots", "phase4_5");
 
 test.beforeAll(() => {
   fs.mkdirSync(AFTER_DIR, { recursive: true });
@@ -161,7 +161,7 @@ test.describe("TwinCheck Phase 4.5 Redesigned UX Verification", () => {
   }) => {
     await page.goto("/cases/MDD-1245");
     await expect(page.getByText("0.52 ha").first()).toBeVisible();
-    await expect(page.getByText("1.24 ha").first()).toBeVisible();
+    await expect(page.getByText("1.40 ha").first()).toBeVisible();
     await expect(page.getByText(/Later provider update/i)).toBeVisible();
 
     // Rewind timeline to September 1, 2025

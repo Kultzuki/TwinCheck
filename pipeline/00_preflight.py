@@ -158,6 +158,16 @@ def check_signing():
                  ev, time.time() - t0)
 
 
+def select_clear_scenes(items, max_cloud=15):
+    """Return scenes with known cloud cover strictly below max_cloud (preserving 0.0%)."""
+    clear = []
+    for item in items:
+        cc = item.properties.get("eo:cloud_cover")
+        if cc is not None and cc < max_cloud:
+            clear.append(item)
+    return sorted(clear, key=lambda i: i.properties["datetime"])
+
+
 # ----------------------------------------------------------------------------- check 2
 def check_s2(aoi_key="peru_mdd", light=False):
     t0 = time.time()
@@ -166,8 +176,7 @@ def check_s2(aoi_key="peru_mdd", light=False):
     gate = aoi.get("gate", {})
     items = stac_search("sentinel-2-l2a", bbox, ws, we, 500)
     ccs = sorted(i.properties.get("eo:cloud_cover") for i in items if i.properties.get("eo:cloud_cover") is not None)
-    clear = sorted([i for i in items if (i.properties.get("eo:cloud_cover") or 100) < 15],
-                   key=lambda i: i.properties["datetime"])
+    clear = select_clear_scenes(items, max_cloud=15)
     clear_dates = sorted({i.properties["datetime"][:10] for i in clear})
     pbs = {}
     for i in items:
@@ -362,34 +371,92 @@ def _tile_xy(lon, lat, z):
     return int(x), int(y), x - int(x), y - int(y)
 
 
-def _radd_covered(lon, lat, z=6):
+def _radd_covered_aoi(bbox, z=6, grid=5, fetch_tile=None):
+    """Sample a grid across the full AOI bounding box on the RADD coverage raster."""
     from PIL import Image
-    x, y, fx, fy = _tile_xy(lon, lat, z)
-    url = f"https://tiles.globalforestwatch.org/wur_radd_coverage/v20240704/default/{z}/{x}/{y}.png"
-    r = requests.get(url, timeout=30)
-    r.raise_for_status()
-    im = Image.open(io.BytesIO(r.content)).convert("RGBA")
-    px = im.getpixel((min(255, int(fx * 256)), min(255, int(fy * 256))))
-    return {"covered": px[:3] == (220, 102, 154), "pixel": list(px), "tile": f"{z}/{x}/{y}"}
+    w, s, e, n = bbox
+    lons = np.linspace(w, e, grid)
+    lats = np.linspace(s, n, grid)
+    tile_cache = {}
+    covered_count = 0
+    total_count = 0
+    tiles_seen = set()
+
+    def get_tile(tx, ty):
+        if (tx, ty) not in tile_cache:
+            if fetch_tile is not None:
+                tile_cache[(tx, ty)] = fetch_tile(z, tx, ty)
+            else:
+                url = f"https://tiles.globalforestwatch.org/wur_radd_coverage/v20240704/default/{z}/{tx}/{ty}.png"
+                r = requests.get(url, timeout=30)
+                r.raise_for_status()
+                tile_cache[(tx, ty)] = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        return tile_cache[(tx, ty)]
+
+    for lat in lats:
+        for lon in lons:
+            tx, ty, fx, fy = _tile_xy(float(lon), float(lat), z)
+            tiles_seen.add(f"{z}/{tx}/{ty}")
+            im = get_tile(tx, ty)
+            px = im.getpixel((min(255, int(fx * 256)), min(255, int(fy * 256))))
+            if px[:3] == (220, 102, 154):
+                covered_count += 1
+            total_count += 1
+
+    frac = round(covered_count / max(1, total_count), 4)
+    return {
+        "covered": covered_count == total_count and total_count > 0,
+        "coverage_mode": f"sampled_{grid}x{grid}_grid",
+        "samples_covered": covered_count,
+        "samples_total": total_count,
+        "coverage_frac": frac,
+        "tiles": sorted(tiles_seen),
+    }
+
+
+def _extent_covers_aoi(extent_geojson, bbox):
+    """Check whether the union of provider extent geometries fully covers the AOI box."""
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+
+    aoi_box = box(*bbox)
+    features = extent_geojson.get("data", {}).get("features", [])
+    geoms = [shape(f["geometry"]) for f in features if f.get("geometry")]
+    if not geoms:
+        return {"covered": False, "coverage_mode": "polygon_union", "coverage_frac": 0.0}
+    union = unary_union(geoms)
+    inter_area = union.intersection(aoi_box).area
+    frac = round(float(inter_area / max(1e-12, aoi_box.area)), 4)
+    return {
+        "covered": bool(union.covers(aoi_box)),
+        "coverage_mode": "polygon_union",
+        "coverage_frac": frac,
+    }
 
 
 def check_coverage():
     t0 = time.time()
     api = CFG["gfw_api"]
-    lon, lat = bbox_centroid(CFG["aois"]["peru_mdd"]["bbox"])
-
-    from shapely.geometry import shape, Point
+    bbox = CFG["aois"]["peru_mdd"]["bbox"]
 
     def in_extent(ds):
         e = requests.get(f"{api}/dataset/{ds}/latest/extent", timeout=30).json()
-        return any(shape(f["geometry"]).contains(Point(lon, lat)) for f in e.get("data", {}).get("features", []))
+        return _extent_covers_aoi(e, bbox)
 
-    ev = {ds: in_extent(ds) for ds in ("umd_glad_sentinel2_alerts", "umd_glad_dist_alerts", "wur_alert_drivers")}
-    ev["wur_radd_alerts"] = _radd_covered(lon, lat)["covered"]
-    ok = all(ev.values())
-    return check("coverage_guardrails", "Coverage: RADD / GLAD-S2 / Drivers / DIST-ALERT over the AOI",
-                 PASS if ok else FAIL, "all four cover the AOI" if ok else "a system does not cover the AOI",
-                 ev, time.time() - t0)
+    details = {ds: in_extent(ds) for ds in ("umd_glad_sentinel2_alerts", "umd_glad_dist_alerts", "wur_alert_drivers")}
+    details["wur_radd_alerts"] = _radd_covered_aoi(bbox)
+    ev = {k: v["covered"] for k, v in details.items()}
+    ev["details"] = details
+    ok = all(v["covered"] for v in details.values())
+    partial = [k for k, v in details.items() if not v["covered"] and v.get("coverage_frac", 0) > 0]
+    if ok:
+        msg = "all four cover the full AOI (vector polygon unions + 5x5 RADD raster grid)"
+    elif partial:
+        msg = f"incomplete/partial AOI coverage for: {', '.join(k for k, v in details.items() if not v['covered'])}"
+    else:
+        msg = "one or more systems do not cover the full AOI"
+    return check("coverage_guardrails", "Coverage: RADD / GLAD-S2 / Drivers / DIST-ALERT over the full AOI",
+                 PASS if ok else FAIL, msg, ev, time.time() - t0)
 
 
 # ----------------------------------------------------------------------------- check 6

@@ -1,13 +1,27 @@
 """Audit the two private reviewer returns. Requires openpyxl for read-only XLSX import."""
 import csv
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
-import openpyxl
+try:
+    import openpyxl
+except ImportError:
+    sys.exit(
+        "Missing optional evaluation dependency 'openpyxl'.\n"
+        "Install private evaluation dependencies with:\n"
+        "  uv pip install --python .venv/bin/python -r requirements-eval.txt"
+    )
 
 root = Path(__file__).resolve().parents[1] / "data" / "labels"
 folder = root / "reviews"
+for req in (root / "key.json", folder / "answers_labeller_1.xlsx", folder / "answers_labeller_2_completed.csv"):
+    if not req.exists():
+        sys.exit(
+            f"Missing private reviewer input: {req}\n"
+            "87_reviews.py is part of the private evaluation workflow (see README.md)."
+        )
 key = {c["case"]: c for c in json.loads((root / "key.json").read_text())["cases"]}
 assert len(key) == 80
 choices = ["LOSS", "NO LOSS", "NOT FOREST", "CANNOT TELL"]

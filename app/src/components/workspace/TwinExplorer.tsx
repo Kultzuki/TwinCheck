@@ -51,6 +51,7 @@ export function TwinExplorer({
   const [failedCrops, setFailedCrops] = useState<Record<string, boolean>>({});
 
   const twins = caseData.twins;
+  const datedTwinsTotal = activeStep.twins_total ?? twins.length;
   const selectedTwin = twins.find((t) => t.id === selectedTwinId) ?? twins[0] ?? null;
   const isPostCropAvailable = activeStep.as_of >= caseData.bounds.wide_post_date;
   const { comparisonTakeaway } = useMemo(
@@ -125,7 +126,7 @@ export function TwinExplorer({
         <div className="font-semibold">{comparisonTakeaway}</div>
         {twins.length >= 5 && (
           <p className="text-[13px] opacity-85 mt-1">
-            {twins.length} similar forest areas were matched before the alert;{" "}
+            {datedTwinsTotal} similar forest areas were matched for this dated outline;{" "}
             {activeStep.twins_used} had cloud-free views on the latest comparison date. Comparison
             strengthens interpretation but cannot conclusively prove deforestation on its own.
           </p>

@@ -59,11 +59,12 @@ test("Workspace request validation accepts normal/demo and rejects invalid or co
   assert.ok(rConflict.error);
 });
 
-test("Hard DB isolation prevents demo path from ever colliding with normal DB path", () => {
+test("Hard DB isolation fails closed when demo path aliases normal DB path", () => {
   const { normalPath } = makeTempDbPair();
   process.env.TWINCHECK_DEMO_DB_PATH = normalPath;
   resetDbCacheForTests();
-  assert.notEqual(resolveDbPath("normal"), resolveDbPath("demo"));
+  assert.throws(() => resolveDbPath("demo"), /database isolation error/i);
+  assert.throws(() => resolveDbPath("normal"), /database isolation error/i);
 });
 
 test("Demo writes never enter normal DB, and repeated demo resets preserve normal records & valid audit chains", () => {

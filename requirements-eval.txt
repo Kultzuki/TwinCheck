@@ -1,0 +1,3 @@
+# Optional dependencies for private blind-benchmark evaluation scripts (e.g. pipeline/87_reviews.py)
+-r requirements.txt
+openpyxl==3.1.5

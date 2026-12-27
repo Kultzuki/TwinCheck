@@ -80,10 +80,11 @@ export function EvidencePanel({
 
   const opticalUpToDate = useMemo(
     () =>
+      activeStep.optical ??
       caseData.final.optical.filter(
         (o) => o.date <= activeStep.as_of && o.known_at.slice(0, 10) <= activeStep.as_of
       ),
-    [caseData.final.optical, activeStep.as_of]
+    [activeStep.optical, caseData.final.optical, activeStep.as_of]
   );
 
   const items = useMemo(

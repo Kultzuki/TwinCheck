@@ -1,7 +1,14 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateWatchdog, WATCHDOG_RULE_VERSION } from "../app/src/lib/watchdog.ts";
+import {
+  listEventsForCase,
+  recordDecision,
+  resetDbCacheForTests,
+  runAndRecordWatchdogCheck,
+} from "../app/src/lib/db.ts";
 import type { CaseDetail, ReviewEvent, WatchdogRule } from "../app/src/lib/types.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -164,6 +171,84 @@ function median(nums: number[]): number | null {
   return sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
+function measureDuplicateReopenRate(cases: CaseDetail[], dismissRows: ReturnType<typeof replayScenario>[]) {
+  // Exercise actual SQLite deduplication against an isolated temporary database
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "twincheck-wd-eval-"));
+  const origNorm = process.env.TWINCHECK_DB_PATH;
+  const origDemo = process.env.TWINCHECK_DEMO_DB_PATH;
+  process.env.TWINCHECK_DB_PATH = path.join(tmpDir, "eval.db");
+  process.env.TWINCHECK_DEMO_DB_PATH = path.join(tmpDir, "eval.demo.db");
+  resetDbCacheForTests();
+
+  const caseById = new Map(cases.map((c) => [c.id, c]));
+  let repeatedCheckAttempts = 0;
+  let duplicateReopenEvents = 0;
+  let reopenedCasesTested = 0;
+
+  try {
+    for (const row of dismissRows) {
+      if (!row.reopened || !row.reopen_date) continue;
+      const c = caseById.get(row.case_id);
+      if (!c) continue;
+      reopenedCasesTested += 1;
+      const { rule } = makeSyntheticDecision(c, "dismiss", row.original_reason);
+      recordDecision(
+        {
+          case_id: c.id,
+          action: "dismiss",
+          reason_code: row.original_reason,
+          reason_label: row.original_reason,
+          note: "Hypothetical replay decision for duplicate-reopen DB check.",
+          reviewer_id: "Hypothetical-Replay",
+          evidence_as_of: row.baseline_date,
+          evidence_refs: [],
+          annotation_ids: [],
+          expected_outcome: rule.expected_outcome,
+          watchdog_rule: rule,
+          next_review_date: null,
+        },
+        "normal"
+      );
+
+      // 1st check at reopen date -> should create 1 reopen event
+      runAndRecordWatchdogCheck({ caseData: c, evaluationAsOf: row.reopen_date }, "normal");
+
+      // Repeated checks: same reopen date again + final archive date (if later)
+      const repeatDates = [row.reopen_date];
+      if (c.defaults.as_of > row.reopen_date) repeatDates.push(c.defaults.as_of);
+
+      for (const rd of repeatDates) {
+        repeatedCheckAttempts += 1;
+        runAndRecordWatchdogCheck({ caseData: c, evaluationAsOf: rd }, "normal");
+      }
+
+      const reopenEvents = listEventsForCase(c.id, "normal").filter(
+        (e) => e.event_type === "case_reopened"
+      );
+      if (reopenEvents.length > 1) {
+        duplicateReopenEvents += reopenEvents.length - 1;
+      }
+    }
+  } finally {
+    resetDbCacheForTests();
+    if (origNorm === undefined) delete process.env.TWINCHECK_DB_PATH;
+    else process.env.TWINCHECK_DB_PATH = origNorm;
+    if (origDemo === undefined) delete process.env.TWINCHECK_DEMO_DB_PATH;
+    else process.env.TWINCHECK_DEMO_DB_PATH = origDemo;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  return {
+    reopened_cases_tested: reopenedCasesTested,
+    repeated_check_attempts: repeatedCheckAttempts,
+    duplicate_reopen_events: duplicateReopenEvents,
+    duplicate_reopen_rate:
+      repeatedCheckAttempts > 0
+        ? Number((duplicateReopenEvents / repeatedCheckAttempts).toFixed(4))
+        : 0,
+  };
+}
+
 function main() {
   const caseDirs = fs
     .readdirSync(CASES_DIR)
@@ -184,7 +269,9 @@ function main() {
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
 
-  const summarizeDismiss = (rows: typeof dismissRows) => {
+  const dedupMeasurement = measureDuplicateReopenRate(cases, dismissRows);
+
+  const summarizeDismiss = (rows: typeof dismissRows, includeMeasuredDedup = false) => {
     const reopened = rows.filter((r) => r.reopened);
     const recoveredLoss = reopened.filter((r) => r.final_archived_reading === "loss_supported");
     const unnecessaryReopen = reopened.filter((r) =>
@@ -213,7 +300,13 @@ function main() {
       missed_questionable_dismissals: missedLoss.length,
       missed_case_ids: missedLoss.map((r) => r.case_id),
       cloudy_only_reopens: cloudyFalseReopens,
-      duplicate_reopen_rate: 0,
+      ...(includeMeasuredDedup
+        ? {
+            duplicate_reopen_rate: dedupMeasurement.duplicate_reopen_rate,
+            duplicate_reopen_events: dedupMeasurement.duplicate_reopen_events,
+            duplicate_reopen_attempts: dedupMeasurement.repeated_check_attempts,
+          }
+        : {}),
       median_days_decision_to_reopen: median(daysToReopen),
       median_days_contradictory_evidence_to_reopen: median(daysFromEvidence),
     };
@@ -272,9 +365,10 @@ function main() {
         "Final archived engine readings are used as the scoring proxy rather than field ground truth.",
       ],
     },
-    dismissal_summary_all_29: summarizeDismiss(dismissRows),
+    dismissal_summary_all_29: summarizeDismiss(dismissRows, true),
     dismissal_summary_demo_10: summarizeDismiss(dismissRows.filter((r) => r.role === "demo")),
     dismissal_summary_backup_19: summarizeDismiss(dismissRows.filter((r) => r.role === "backup")),
+    db_deduplication_check: dedupMeasurement,
     dismissal_by_reason: byDismissReason,
     hold_summary_all: summarizeHold(holdRows),
     hold_by_reason: byHoldReason,

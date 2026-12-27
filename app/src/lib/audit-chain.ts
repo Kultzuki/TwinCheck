@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { ReviewEvent } from "./types";
+import type { ReviewAnnotation, ReviewEvent } from "./types";
 
 /**
  * Version identifier for TwinCheck's canonical event hash-chain specification.
@@ -111,7 +111,19 @@ export type AuditInconsistencyType =
   | "content_hash_mismatch"
   | "case_id_mismatch"
   | "reference_hash_mismatch"
-  | "reference_count_mismatch";
+  | "reference_count_mismatch"
+  | "annotation_missing"
+  | "annotation_hash_mismatch";
+
+export interface AnnotationVerificationSummary {
+  checked: boolean;
+  total_linked: number;
+  verified: number;
+  missing: number;
+  mismatched: number;
+  legacy_without_digest: number;
+  note: string;
+}
 
 export interface AuditVerificationResult {
   valid: boolean;
@@ -128,6 +140,7 @@ export interface AuditVerificationResult {
   inconsistency_detail: string | null;
   trusted_reference_supplied: boolean;
   trusted_reference_matched: boolean | null;
+  annotation_verification: AnnotationVerificationSummary;
   verification_scope: string;
   what_this_proves: string;
   what_this_cannot_prove: string;
@@ -137,16 +150,50 @@ export interface VerifyOptions {
   expectedCaseId?: string | null;
   expectedFinalHash?: string | null;
   expectedEventCount?: number | null;
+  annotations?: ReviewAnnotation[] | null;
 }
 
-const VERIFICATION_SCOPE =
-  "Covers the ordered per-case review_history event chain (decisions, reasons, explanations, expected outcomes, evidence references, Watchdog evaluations, reopening records, and linked map-note records). External case imagery and static map metadata outside review_history are not hashed by this chain.";
+const VERIFICATION_SCOPE_WITH_ANNOTATIONS =
+  "Covers the ordered per-case review_history event chain (decisions, reasons, explanations, expected outcomes, evidence references, Watchdog evaluations, reopening records) AND verifies linked map-note annotation records (coordinates, categories, labels, and notes) against their saved SHA-256 content commitments. External case imagery and static map metadata outside review_history are not hashed by this chain.";
+
+const VERIFICATION_SCOPE_EVENTS_ONLY =
+  "Covers the ordered per-case review_history event chain only (decisions, reasons, explanations, expected outcomes, evidence references, Watchdog evaluations, and reopening records). Linked map-note annotation record contents were not supplied and remain UNCHECKED in this verification.";
 
 const WHAT_THIS_PROVES =
   "Every recorded review event matches its saved SHA-256 integrity hash and links continuously to the preceding event, showing no individual event was edited, reordered, or deleted inside the chain.";
 
 const WHAT_THIS_CANNOT_PROVE =
   "A locally stored SHA-256 chain cannot by itself prevent someone with full file or database write access from rewriting the entire history and recomputing every hash—unless you also compare the final chain reference and event count against a separately saved trusted copy.";
+
+export function computeAnnotationContentDigest(ann: ReviewAnnotation): string {
+  return computeContentDigest({
+    id: ann.id,
+    case_id: ann.case_id,
+    image_date: ann.image_date,
+    evidence_as_of: ann.evidence_as_of,
+    geometry_type: ann.geometry_type,
+    geometry: ann.geometry,
+    category: ann.category,
+    label: ann.label,
+    note: ann.note,
+    reviewer_id: ann.reviewer_id,
+    created_at: ann.created_at,
+  });
+}
+
+function emptyAnnotationSummary(checked: boolean): AnnotationVerificationSummary {
+  return {
+    checked,
+    total_linked: 0,
+    verified: 0,
+    missing: 0,
+    mismatched: 0,
+    legacy_without_digest: 0,
+    note: checked
+      ? "No linked map-note events in this history."
+      : "Linked map-note records were not supplied; annotation coordinates and text were not checked.",
+  };
+}
 
 /**
  * Independently recomputes and verifies a per-case hash-linked event chain.
@@ -162,6 +209,11 @@ export function verifyEventChain(
       ? options.expectedEventCount
       : null;
   const trustedRefSupplied = Boolean(expectedFinalHash || expectedEventCount !== null);
+  const annotationsSupplied = Array.isArray(options.annotations);
+  const verificationScope = annotationsSupplied
+    ? VERIFICATION_SCOPE_WITH_ANNOTATIONS
+    : VERIFICATION_SCOPE_EVENTS_ONLY;
+  const defaultAnnSummary = emptyAnnotationSummary(annotationsSupplied);
 
   if (!Array.isArray(events)) {
     return {
@@ -179,7 +231,8 @@ export function verifyEventChain(
       inconsistency_detail: "review_history must be an array.",
       trusted_reference_supplied: trustedRefSupplied,
       trusted_reference_matched: trustedRefSupplied ? false : null,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: defaultAnnSummary,
+      verification_scope: verificationScope,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
@@ -202,7 +255,8 @@ export function verifyEventChain(
         inconsistency_detail: `Expected ${expectedEventCount ?? "non-zero"} events matching reference hash, but found 0.`,
         trusted_reference_supplied: true,
         trusted_reference_matched: false,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
@@ -222,7 +276,8 @@ export function verifyEventChain(
       inconsistency_detail: null,
       trusted_reference_supplied: trustedRefSupplied,
       trusted_reference_matched: trustedRefSupplied ? true : null,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: defaultAnnSummary,
+      verification_scope: verificationScope,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
@@ -230,6 +285,18 @@ export function verifyEventChain(
 
   let expectedPrevHash = GENESIS_PREV_HASH;
   let inferredCaseId: string | null = options.expectedCaseId ?? null;
+  const annById = new Map<string, ReviewAnnotation>(
+    annotationsSupplied ? options.annotations!.map((a) => [a.id, a]) : []
+  );
+  const annSummary: AnnotationVerificationSummary = {
+    checked: annotationsSupplied,
+    total_linked: 0,
+    verified: 0,
+    missing: 0,
+    mismatched: 0,
+    legacy_without_digest: 0,
+    note: "",
+  };
 
   for (let i = 0; i < events.length; i++) {
     const ev = events[i];
@@ -251,7 +318,8 @@ export function verifyEventChain(
         inconsistency_detail: `Event ${eventNum} is missing one or more required identifiers (event_uuid, case_id, event_type, created_at).`,
         trusted_reference_supplied: trustedRefSupplied,
         trusted_reference_matched: trustedRefSupplied ? false : null,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
@@ -275,7 +343,8 @@ export function verifyEventChain(
         inconsistency_detail: `Expected case_id=${inferredCaseId}, found ${ev.case_id}.`,
         trusted_reference_supplied: trustedRefSupplied,
         trusted_reference_matched: trustedRefSupplied ? false : null,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
@@ -297,7 +366,8 @@ export function verifyEventChain(
         inconsistency_detail: `Event ${eventNum} (${ev.event_uuid}) has null prev_event_hash or event_hash.`,
         trusted_reference_supplied: trustedRefSupplied,
         trusted_reference_matched: trustedRefSupplied ? false : null,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
@@ -322,7 +392,8 @@ export function verifyEventChain(
         inconsistency_detail: `Expected prev_event_hash=${expectedPrevHash.slice(0, 16)}…, found ${ev.prev_event_hash.slice(0, 16)}….`,
         trusted_reference_supplied: trustedRefSupplied,
         trusted_reference_matched: trustedRefSupplied ? false : null,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
@@ -364,13 +435,93 @@ export function verifyEventChain(
         inconsistency_detail: `Recomputed SHA-256 (${recomputed.slice(0, 16)}…) does not match stored event_hash (${ev.event_hash.slice(0, 16)}…).`,
         trusted_reference_supplied: trustedRefSupplied,
         trusted_reference_matched: trustedRefSupplied ? false : null,
-        verification_scope: VERIFICATION_SCOPE,
+        annotation_verification: defaultAnnSummary,
+        verification_scope: verificationScope,
         what_this_proves: WHAT_THIS_PROVES,
         what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
       };
     }
 
+    // Verify linked map-note record contents against the stored annotation_sha256 commitment
+    if (ev.event_type === "annotation_created" && Array.isArray(ev.annotation_ids) && ev.annotation_ids.length > 0) {
+      annSummary.total_linked += ev.annotation_ids.length;
+      if (annotationsSupplied) {
+        const digestRef = (ev.evidence_refs ?? []).find((r) => r.startsWith("annotation_sha256:"));
+        const storedDigest = digestRef ? digestRef.slice("annotation_sha256:".length).trim() : null;
+        for (const annId of ev.annotation_ids) {
+          const ann = annById.get(annId);
+          if (!ann) {
+            annSummary.missing += 1;
+            annSummary.note = `Linked map note ${annId} referenced by event ${eventNum} is missing from stored/exported annotations.`;
+            return {
+              valid: false,
+              status: "tampered",
+              headline: "Changes detected",
+              summary: `Map note referenced by event ${eventNum} is missing from the annotation records.`,
+              chain_version: AUDIT_CHAIN_VERSION,
+              events_checked: eventNum,
+              case_id: inferredCaseId,
+              final_chain_hash: events[events.length - 1]?.event_hash ?? null,
+              first_failing_event_number: eventNum,
+              first_failing_event_uuid: ev.event_uuid,
+              inconsistency_type: "annotation_missing",
+              inconsistency_detail: annSummary.note,
+              trusted_reference_supplied: trustedRefSupplied,
+              trusted_reference_matched: trustedRefSupplied ? false : null,
+              annotation_verification: annSummary,
+              verification_scope: verificationScope,
+              what_this_proves: WHAT_THIS_PROVES,
+              what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
+            };
+          }
+          if (!storedDigest) {
+            annSummary.legacy_without_digest += 1;
+            continue;
+          }
+          const recomputedAnnDigest = computeAnnotationContentDigest(ann);
+          if (recomputedAnnDigest !== storedDigest) {
+            annSummary.mismatched += 1;
+            annSummary.note = `Map note "${ann.label}" (${annId}) content or coordinates no longer match its saved SHA-256 commitment.`;
+            return {
+              valid: false,
+              status: "tampered",
+              headline: "Changes detected",
+              summary: `The saved coordinates or text of map note "${ann.label}" (event ${eventNum}) no longer match its integrity digest.`,
+              chain_version: AUDIT_CHAIN_VERSION,
+              events_checked: eventNum,
+              case_id: inferredCaseId,
+              final_chain_hash: events[events.length - 1]?.event_hash ?? null,
+              first_failing_event_number: eventNum,
+              first_failing_event_uuid: ev.event_uuid,
+              inconsistency_type: "annotation_hash_mismatch",
+              inconsistency_detail: `Expected annotation digest ${storedDigest.slice(0, 16)}…, recomputed ${recomputedAnnDigest.slice(0, 16)}… for annotation ${annId}.`,
+              trusted_reference_supplied: trustedRefSupplied,
+              trusted_reference_matched: trustedRefSupplied ? false : null,
+              annotation_verification: annSummary,
+              verification_scope: verificationScope,
+              what_this_proves: WHAT_THIS_PROVES,
+              what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
+            };
+          }
+          annSummary.verified += 1;
+        }
+      }
+    }
+
     expectedPrevHash = ev.event_hash;
+  }
+
+  if (!annotationsSupplied) {
+    annSummary.note =
+      annSummary.total_linked > 0
+        ? `${annSummary.total_linked} linked map-note event(s) were found, but separate annotation records were not supplied and remain unchecked.`
+        : "Separate annotation records were not supplied (event-list-only verification).";
+  } else if (annSummary.total_linked === 0) {
+    annSummary.note = "No linked map-note events in this history.";
+  } else if (annSummary.legacy_without_digest > 0) {
+    annSummary.note = `Verified ${annSummary.verified} map note(s); ${annSummary.legacy_without_digest} legacy map note(s) lacked a content digest and could not be content-verified.`;
+  } else {
+    annSummary.note = `All ${annSummary.verified} linked map-note record(s) matched their saved SHA-256 commitments.`;
   }
 
   const finalHash = events[events.length - 1]!.event_hash!;
@@ -392,7 +543,8 @@ export function verifyEventChain(
       inconsistency_detail: `Expected ${expectedEventCount} events, found ${events.length}.`,
       trusted_reference_supplied: true,
       trusted_reference_matched: false,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: annSummary,
+      verification_scope: verificationScope,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
@@ -414,19 +566,29 @@ export function verifyEventChain(
       inconsistency_detail: `Expected final hash ${expectedFinalHash.slice(0, 16)}…, found ${finalHash.slice(0, 16)}….`,
       trusted_reference_supplied: true,
       trusted_reference_matched: false,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: annSummary,
+      verification_scope: verificationScope,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
   }
 
+  const annNoteSuffix =
+    !annotationsSupplied && annSummary.total_linked > 0
+      ? " Note: separate map-note coordinates/text were not supplied and were not verified."
+      : annSummary.legacy_without_digest > 0
+      ? ` Note: ${annSummary.legacy_without_digest} legacy map note(s) lacked content digests.`
+      : "";
+
   return {
     valid: true,
     status: "verified",
     headline: "Review history verified",
-    summary: trustedRefSupplied
-      ? `All ${events.length} recorded event${events.length === 1 ? "" : "s"} are correctly linked and match your separately saved trusted reference. No changes were detected.`
-      : `All ${events.length} recorded event${events.length === 1 ? "" : "s"} are correctly linked. No changes were detected in the verified history.`,
+    summary:
+      (trustedRefSupplied
+        ? `All ${events.length} recorded event${events.length === 1 ? "" : "s"} are correctly linked and match your separately saved trusted reference. No changes were detected.`
+        : `All ${events.length} recorded event${events.length === 1 ? "" : "s"} are correctly linked. No changes were detected in the verified history.`) +
+      annNoteSuffix,
     chain_version: AUDIT_CHAIN_VERSION,
     events_checked: events.length,
     case_id: inferredCaseId,
@@ -437,7 +599,8 @@ export function verifyEventChain(
     inconsistency_detail: null,
     trusted_reference_supplied: trustedRefSupplied,
     trusted_reference_matched: trustedRefSupplied ? true : null,
-    verification_scope: VERIFICATION_SCOPE,
+    annotation_verification: annSummary,
+    verification_scope: verificationScope,
     what_this_proves: WHAT_THIS_PROVES,
     what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
   };
@@ -467,14 +630,18 @@ export function verifyExportedJson(
       inconsistency_detail: "Root JSON value must be an object or array.",
       trusted_reference_supplied: Boolean(options.expectedFinalHash || options.expectedEventCount != null),
       trusted_reference_matched: null,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: emptyAnnotationSummary(false),
+      verification_scope: VERIFICATION_SCOPE_EVENTS_ONLY,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
   }
 
   if (Array.isArray(rawInput)) {
-    return verifyEventChain(rawInput as ReviewEvent[], options);
+    return verifyEventChain(rawInput as ReviewEvent[], {
+      ...options,
+      annotations: options.annotations ?? null,
+    });
   }
 
   const obj = rawInput as Record<string, unknown>;
@@ -498,7 +665,8 @@ export function verifyExportedJson(
       inconsistency_detail: `Unsupported chain_version: ${String(auditMeta.chain_version)}.`,
       trusted_reference_supplied: Boolean(options.expectedFinalHash || options.expectedEventCount != null),
       trusted_reference_matched: null,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: emptyAnnotationSummary(false),
+      verification_scope: VERIFICATION_SCOPE_EVENTS_ONLY,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
@@ -520,7 +688,8 @@ export function verifyExportedJson(
       inconsistency_detail: "Missing review_history array in exported JSON.",
       trusted_reference_supplied: Boolean(options.expectedFinalHash || options.expectedEventCount != null),
       trusted_reference_matched: null,
-      verification_scope: VERIFICATION_SCOPE,
+      annotation_verification: emptyAnnotationSummary(false),
+      verification_scope: VERIFICATION_SCOPE_EVENTS_ONLY,
       what_this_proves: WHAT_THIS_PROVES,
       what_this_cannot_prove: WHAT_THIS_CANNOT_PROVE,
     };
@@ -530,9 +699,13 @@ export function verifyExportedJson(
   const expectedCaseId =
     options.expectedCaseId ??
     (typeof caseObj?.id === "string" ? caseObj.id : null);
+  const exportedAnnotations = Array.isArray(obj.annotations)
+    ? (obj.annotations as ReviewAnnotation[])
+    : options.annotations ?? null;
 
   return verifyEventChain(obj.review_history as ReviewEvent[], {
     ...options,
     expectedCaseId,
+    annotations: exportedAnnotations,
   });
 }

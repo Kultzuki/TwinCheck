@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Calendar,
   CheckCircle2,
@@ -24,6 +24,7 @@ import type {
 } from "@/lib/types";
 import { formatHumanDate, PLAIN_READING } from "@/lib/plain-language";
 import { getNextReplayTargets } from "@/lib/watchdog";
+import { useWorkspace } from "@/components/WorkspaceProvider";
 
 interface WatchdogPanelProps {
   caseData: CaseDetail;
@@ -31,8 +32,10 @@ interface WatchdogPanelProps {
   workflow: CaseWorkflowState;
   scientificMode: boolean;
   onChangeAsOf: (nextDate: string) => void;
-  onRunWatchdogCheck: (asOfDate: string) => Promise<{
+  onRunWatchdogCheck: (asOfDate: string, expectedDecisionUuid?: string) => Promise<{
     eligible: boolean;
+    conflict?: boolean;
+    read_only_preview?: boolean;
     idempotent: boolean;
     reopened: boolean;
     evaluation: WatchdogEvaluationPayload | null;
@@ -86,19 +89,30 @@ export function WatchdogPanel({
   onChangeAsOf,
   onRunWatchdogCheck,
 }: WatchdogPanelProps) {
+  const { resetGeneration } = useWorkspace();
   const [checking, setChecking] = useState(false);
   const [lastCheckResult, setLastCheckResult] = useState<{
+    decisionUuid: string;
     evaluation: WatchdogEvaluationPayload | null;
     idempotent: boolean;
+    readOnlyPreview?: boolean;
     reopened: boolean;
     error?: string;
   } | null>(null);
   const [showTechDetails, setShowTechDetails] = useState(false);
 
   const latestDecision: ReviewEvent | null = workflow.latest_decision;
+  const activeDecisionUuid = latestDecision?.event_uuid ?? null;
   const isMonitored =
     latestDecision &&
     (latestDecision.decision_action === "dismiss" || latestDecision.decision_action === "hold");
+
+  // Clear local Watchdog result whenever a newer human decision supersedes the old one or demo resets
+  useEffect(() => {
+    setLastCheckResult((prev) =>
+      prev && prev.decisionUuid === activeDecisionUuid ? prev : null
+    );
+  }, [activeDecisionUuid, resetGeneration]);
 
   const replayTargets = useMemo(
     () => getNextReplayTargets(caseData, activeStep.as_of),
@@ -122,17 +136,22 @@ export function WatchdogPanel({
   }, [isMonitored, latestDecision, caseData.observations, activeStep.as_of]);
 
   const handleCheck = async () => {
+    if (!activeDecisionUuid) return;
+    const expectedUuid = activeDecisionUuid;
     setChecking(true);
     try {
-      const res = await onRunWatchdogCheck(activeStep.as_of);
+      const res = await onRunWatchdogCheck(activeStep.as_of, expectedUuid);
       setLastCheckResult({
+        decisionUuid: res.conflict ? (workflow.latest_decision?.event_uuid ?? expectedUuid) : expectedUuid,
         evaluation: res.evaluation,
         idempotent: res.idempotent,
+        readOnlyPreview: res.read_only_preview,
         reopened: res.reopened,
         error: res.eligible ? undefined : res.reason,
       });
     } catch (err) {
       setLastCheckResult({
+        decisionUuid: expectedUuid,
         evaluation: null,
         idempotent: false,
         reopened: false,
@@ -150,8 +169,13 @@ export function WatchdogPanel({
   const rule = latestDecision.watchdog_rule;
   const baselineAsOf = rule?.baseline_as_of ?? latestDecision.evidence_as_of;
   const stateMeta = MONITORING_LABELS[workflow.monitoring_state];
+  // Strictly accept local result only when it matches the currently active decision UUID
+  const scopedLocalResult =
+    lastCheckResult && lastCheckResult.decisionUuid === activeDecisionUuid
+      ? lastCheckResult
+      : null;
   const latestEval =
-    lastCheckResult?.evaluation ?? workflow.latest_watchdog_event?.watchdog_payload ?? null;
+    scopedLocalResult?.evaluation ?? workflow.latest_watchdog_event?.watchdog_payload ?? null;
   const detailsOpen = scientificMode || showTechDetails;
 
   return (
@@ -287,6 +311,22 @@ export function WatchdogPanel({
             </span>
           </button>
 
+          {replayTargets.nextTimelineEventDate &&
+            replayTargets.nextTimelineEventDate !== replayTargets.nextObservationDate && (
+              <button
+                type="button"
+                onClick={() =>
+                  replayTargets.nextTimelineEventDate &&
+                  onChangeAsOf(replayTargets.nextTimelineEventDate)
+                }
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-medium bg-white border border-[var(--border-soft)] text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] transition-colors"
+              >
+                <span>
+                  Next timeline event ({formatHumanDate(replayTargets.nextTimelineEventDate, "short")})
+                </span>
+              </button>
+            )}
+
           <button
             type="button"
             onClick={handleCheck}
@@ -304,12 +344,12 @@ export function WatchdogPanel({
       </div>
 
       {/* Latest Watchdog Evaluation Result */}
-      {lastCheckResult?.error && (
+      {scopedLocalResult?.error && (
         <div
           role="alert"
           className="bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] rounded-xl p-3.5 text-[13.5px] text-[var(--status-danger)]"
         >
-          {lastCheckResult.error}
+          {scopedLocalResult.error}
         </div>
       )}
 
@@ -340,8 +380,12 @@ export function WatchdogPanel({
               <span>{latestEval.plain_headline}</span>
             </div>
             <span className="text-[12px] opacity-80">
-              Checked as of {formatHumanDate(latestEval.evaluation_as_of, "short")}, 2025
-              {lastCheckResult?.idempotent ? " (already recorded)" : ""}
+              Checked as of {formatHumanDate(latestEval.evaluation_as_of)}
+              {scopedLocalResult?.readOnlyPreview
+                ? " (preview only — not saved)"
+                : scopedLocalResult?.idempotent
+                ? " (already recorded)"
+                : ""}
             </span>
           </div>
 

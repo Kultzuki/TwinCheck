@@ -156,6 +156,33 @@ def mask_to_geojson_wgs84(mask: np.ndarray, x0: float, y1: float, pixel_m: float
     return mapping(wgs)
 
 
+def mask_interior_point_wgs84(mask: np.ndarray, x0: float, y1: float, pixel_m: float):
+    """Return a guaranteed interior [lon, lat] point inside the mask geometry (handles multipolygons)."""
+    if not mask.any():
+        return None
+    tf = from_origin(x0, y1, pixel_m, pixel_m)
+    geoms = [shape(g) for g, v in raster_shapes(mask.astype("uint8"), mask=mask, transform=tf) if v == 1]
+    if not geoms:
+        return None
+    merged = unary_union(geoms)
+    # Pick the largest polygon component when multipolygon so representative_point sits inside main body
+    if merged.geom_type == "MultiPolygon":
+        largest = max(merged.geoms, key=lambda g: g.area)
+        rep = largest.representative_point()
+    else:
+        rep = merged.representative_point()
+    if not merged.covers(rep):
+        # Fallback to exact center of the occupied pixel nearest to centroid
+        rows, cols = np.nonzero(mask)
+        idx = int(np.argmin((rows - rows.mean()) ** 2 + (cols - cols.mean()) ** 2))
+        rx = x0 + (float(cols[idx]) + 0.5) * pixel_m
+        ry = y1 - (float(rows[idx]) + 0.5) * pixel_m
+        lon, lat = UTM_TO_WGS(rx, ry)
+    else:
+        lon, lat = UTM_TO_WGS(float(rep.x), float(rep.y))
+    return [round(float(lon), 6), round(float(lat), 6)]
+
+
 def round_coords(obj, digits=6):
     if isinstance(obj, float):
         return round(obj, digits)
@@ -281,15 +308,16 @@ def build_regional_context():
     print(f"Regional context ready: basemap + {len(park_features)} parks, {len(river_features)} rivers, {len(road_features)} roads", flush=True)
 
 
-def compute_priority_rubric(case_meta: dict, final: dict) -> dict:
+def compute_priority_rubric(case_meta: dict, step: dict, *, include_retrospective: bool = True) -> dict:
     """
     Transparent, deterministic review-priority rubric (0–100).
     Explicitly separates urgency/triage priority from evidence confidence.
+    When include_retrospective=False (historical replay), future 2026 provider withdrawals are excluded.
     Not a trained machine learning probability.
     """
     factors = []
-    reading = final["reading"]
-    checks = final["checks"]
+    reading = step["reading"]
+    checks = step["checks"]
 
     # 1. Vegetation change / evidence state
     if reading == "loss_supported":
@@ -312,7 +340,7 @@ def compute_priority_rubric(case_meta: dict, final: dict) -> dict:
         })
 
     # 3. Affected / alert forest area
-    eff_ha = final.get("lost_ha") if final.get("lost_ha") is not None and final.get("lost_ha") > 0 else final.get("forest_ha", 0.0)
+    eff_ha = step.get("lost_ha") if step.get("lost_ha") is not None and step.get("lost_ha") > 0 else step.get("forest_ha", 0.0)
     if eff_ha >= 4.0:
         factors.append({"key": "area_large", "label": f"Large affected forest area ({eff_ha:.2f} ha)", "points": 15})
     elif eff_ha >= 1.5:
@@ -330,8 +358,8 @@ def compute_priority_rubric(case_meta: dict, final: dict) -> dict:
         factors.append({"key": "nearby_clearing", "label": f"Nearby loss detected ({nearby_ha:.2f} ha within 100 m)", "points": 8})
 
     # 6. Contradictory / Watchdog-risk signals
-    wd = case_meta.get("withdrawn_frac", 0.0)
-    if reading == "loss_supported" and wd >= 0.5:
+    wd = case_meta.get("withdrawn_frac", 0.0) if include_retrospective else 0.0
+    if include_retrospective and reading == "loss_supported" and wd >= 0.5:
         factors.append({
             "key": "withdrawn_contradiction",
             "label": f"Provider later withdrew {round(wd * 100)}% despite visible loss (Watchdog risk)",
@@ -355,7 +383,11 @@ def compute_priority_rubric(case_meta: dict, final: dict) -> dict:
     return {
         "score": score,
         "tier": tier,
-        "method": "Deterministic point rubric (not an ML probability)",
+        "method": (
+            "Deterministic point rubric (not an ML probability)"
+            if include_retrospective
+            else "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)"
+        ),
         "factors": factors,
     }
 
@@ -387,8 +419,7 @@ def compute_change_overlay(
     patches = [(engine.shifted(forest, t["dy"], t["dx"]), t["disturbed_day"]) for t in twins]
     live = [p for p, until in patches if p is not None and until > day and seen[p].mean() >= T["min_clear"]]
 
-    around = ndimage.binary_dilation(foot, iterations=T["nearby_cells"])
-    around &= ~foot & (base_v >= T["forest_ndvi"]) & (base_b >= T["forest_nbr"])
+    around = engine.nearby_ring(foot) & (base_v >= T["forest_ndvi"]) & (base_b >= T["forest_nbr"])
 
     # Stack crop indices matching the 2.56 km chip window
     sx0, sy1 = int(site.layers["origin"][0]), int(site.layers["origin"][1])
@@ -404,7 +435,10 @@ def compute_change_overlay(
     rgba[cloud_crop] = (148, 163, 184, 110)
 
     new_counts = prior_loss_counts.copy()
-    if len(live) >= T["min_twins"]:
+    forest_clear = round(float(seen[forest].mean()), 3) if forest.any() else 0.0
+    # Strict engine eligibility gate: require BOTH >=70% clear forest AND >=5 clear twins
+    # so cloud-rejected passes never render loss pixels or increment repeat persistence.
+    if forest_clear >= T["min_clear"] and len(live) >= T["min_twins"]:
         tv = np.array([np.median(dv[p & seen]) for p in live])
         tb = np.array([np.median(db[p & seen]) for p in live])
         mv, mb = float(np.median(tv)), float(np.median(tb))
@@ -457,24 +491,34 @@ def process_case(case_meta: dict, all_fires_utm: np.ndarray, all_fire_days: np.n
     first_date = eng_case["first_date"]
     end_date = AOI["window"][1]
 
-    # 1. Dated alert outline GeoJSONs (no future pixel leakage!)
+    # 1. Dated alert outline GeoJSONs, interior points, circular 100 m nearby bands & dated twin sets (no future leakage!)
     grow_days = sorted({int(d) for d in days_grid[days_grid > 0] if d <= day_number(end_date)})
     outlines_by_date = {}
+    dated_twins_cache: dict[str, list[dict]] = {}
     for dn in grow_days:
         iso = day_iso(dn)
         mask = (days_grid > 0) & (days_grid <= dn)
         geom = mask_to_geojson_wgs84(mask, sx0, sy1, 20.0)
         if geom:
+            interior_pt = mask_interior_point_wgs84(mask, sx0, sy1, 20.0)
+            nb_ring = engine.nearby_ring(mask)
+            nb_geom = mask_to_geojson_wgs84(nb_ring, sx0, sy1, 20.0)
+            forest_d = engine.forest_part(site, mask, first_date)
+            dated_twins_cache[iso] = (
+                engine.select_twins(site, forest_d, first_date) if forest_d.sum() >= C["min_cells"] else []
+            )
             outlines_by_date[iso] = {
                 "date": iso,
                 "area_ha": round(float(mask.sum()) * 0.04, 2),
                 "geometry": round_coords(geom, 6),
+                "interior_point": interior_pt,
+                "nearby_band_geometry": round_coords(nb_geom, 6) if nb_geom else None,
             }
 
     final_foot = (days_grid > 0) & (days_grid <= day_number(end_date))
     final_forest = engine.forest_part(site, final_foot, first_date)
     final_twins = engine.select_twins(site, final_forest, first_date) if final_forest.sum() >= C["min_cells"] else []
-    nearby_band = ndimage.binary_dilation(final_foot, iterations=T["nearby_cells"]) & ~final_foot
+    nearby_band = engine.nearby_ring(final_foot)
     nearby_band_geom = mask_to_geojson_wgs84(nearby_band, sx0, sy1, 20.0)
 
     # 2. Full-resolution dated satellite images (10m RGB where available, 20m SWIR/NIR/Red fallback)
@@ -622,18 +666,22 @@ def process_case(case_meta: dict, all_fires_utm: np.ndarray, all_fire_days: np.n
                 twin_median_ndvi = round(float(np.median(valid_tw)), 3)
         twin_series_by_date[d] = twin_vals
 
-        # Engine-derived change highlighting overlay for post-alert stack dates
+        # Engine-derived change highlighting overlay for post-alert stack dates using the dated outline & dated twins
         overlay_url = None
-        if sk is not None and d >= first_date and final_forest.any():
+        if sk is not None and d >= first_date:
             foot_as_of = (days_grid > 0) & (days_grid <= day_number(d))
             forest_as_of = engine.forest_part(site, foot_as_of, first_date)
-            ov_rgba, loss_counts = compute_change_overlay(
-                site, foot_as_of, forest_as_of, final_twins, first_date, sk, loss_counts, cx0, cy1
-            )
-            if ov_rgba is not None:
-                ov_w, _, _ = warp_rgba_to_merc(ov_rgba, cx0, cy1, 20.0, out_px=512, resampling=Resampling.nearest)
-                Image.fromarray(ov_w, mode="RGBA").save(ov_dir / f"{d}.png", "PNG", optimize=True)
-                overlay_url = f"/data/cases/{cid}/overlays/{d}.png"
+            valid_ods = [od for od in outlines_by_date if od <= d]
+            od_for_d = valid_ods[-1] if valid_ods else first_date
+            twins_for_d = dated_twins_cache.get(od_for_d, [])
+            if forest_as_of.any():
+                ov_rgba, loss_counts = compute_change_overlay(
+                    site, foot_as_of, forest_as_of, twins_for_d, first_date, sk, loss_counts, cx0, cy1
+                )
+                if ov_rgba is not None:
+                    ov_w, _, _ = warp_rgba_to_merc(ov_rgba, cx0, cy1, 20.0, out_px=512, resampling=Resampling.nearest)
+                    Image.fromarray(ov_w, mode="RGBA").save(ov_dir / f"{d}.png", "PNG", optimize=True)
+                    overlay_url = f"/data/cases/{cid}/overlays/{d}.png"
 
         observations.append({
             "date": d,
@@ -768,23 +816,30 @@ def process_case(case_meta: dict, all_fires_utm: np.ndarray, all_fire_days: np.n
             })
         radar_series_out.append({"track": track, "points": pts})
 
-    # 6. Historical replay timeline (re-using engine's exact step-by-step non-leaking timeline)
-    # Also attach the optical rows known at each step so historical replay is 100% self-contained.
+    # 6. Historical replay timeline (using the engine's exact dated-outline optical rows & twin counts)
     final_engine = eng_case["final"]
-    final_optical = final_engine["optical"]
     timeline_steps = []
     for step in eng_case["timeline"]:
         as_of = step["as_of"]
-        # Only optical observations acquired AND produced by as_of
-        known_opt = [o for o in final_optical if o["date"] <= as_of and o["known_at"][:10] <= as_of]
-        # Latest outline date <= as_of
         valid_outline_dates = [od for od in outlines_by_date if od <= as_of]
-        outline_date = valid_outline_dates[-1] if valid_outline_dates else first_date
+        outline_date = step.get("outline_date") or (valid_outline_dates[-1] if valid_outline_dates else first_date)
+        step_optical = step.get("optical")
+        if step_optical is None:
+            step_optical = [o for o in final_engine["optical"] if o["date"] <= as_of and o["known_at"][:10] <= as_of]
+        clear_opt = [o for o in step_optical if o.get("clear", 0) >= T["min_clear"]]
+        judged_opt = [o for o in step_optical if "gap" in o and o.get("twins", 0) >= T["min_twins"]]
+        step_priority = compute_priority_rubric(case_meta, step, include_retrospective=False)
         timeline_steps.append({
             **step,
             "outline_date": outline_date,
-            "optical_count": len(known_opt),
-            "last_optical": known_opt[-1] if known_opt else None,
+            "outline_ha": step.get("outline_ha", outlines_by_date.get(outline_date, {}).get("area_ha", case_meta["area_ha"])),
+            "twins_total": step.get("twins_total", len(dated_twins_cache.get(outline_date, []))),
+            "optical": step_optical,
+            "optical_count": len(step_optical),
+            "last_optical": step.get("last_optical", step_optical[-1] if step_optical else None),
+            "last_clear_optical": step.get("last_clear_optical", clear_opt[-1] if clear_opt else None),
+            "last_judged_optical": step.get("last_judged_optical", judged_opt[-1] if judged_opt else None),
+            "priority": step_priority,
         })
 
     # Pick default before and after image dates for instant visual clarity
@@ -922,9 +977,26 @@ def build_validation_bundle():
     Build sanitized public validation dataset for the Validation & Research page.
     Pulls strictly from real generated reports & public JSON summaries.
     Never exposes private reviewer spreadsheets, identities, notes, selection keys, or raw answer keys.
+    If private benchmark outputs are absent (e.g., on a public git checkout), preserves the
+    checked-in sanitized app/public/data/validation.json cleanly.
     """
+    scores_path = DATA / "labels" / "reviews" / "benchmark" / "scores.json"
+    p3_path = ROOT / "docs" / "PHASE3_RESULTS.md"
+    existing_val_path = APP_DATA / "validation.json"
+    if not scores_path.exists() or not p3_path.exists():
+        if existing_val_path.exists():
+            print(
+                "Validation bundle: private benchmark scores/report absent; preserving existing sanitized app/public/data/validation.json",
+                flush=True,
+            )
+            return
+        raise SystemExit(
+            f"Missing benchmark inputs ({scores_path}, {p3_path}) and no existing {existing_val_path}. "
+            "See README.md for offline setup vs. private evaluation regeneration."
+        )
+
     alert_summary = json.loads((DATA / "alerts" / "summary.json").read_text())
-    scores = json.loads((DATA / "labels" / "reviews" / "benchmark" / "scores.json").read_text())
+    scores = json.loads(scores_path.read_text())
     selftest_random = json.loads((DATA / "engine" / "selftest_random.json").read_text())
     selftest_case = json.loads((DATA / "engine" / "selftest_case.json").read_text())
     shortlist = json.loads((DATA / "shortlist.json").read_text())
@@ -1134,24 +1206,65 @@ def build_validation_bundle():
 
 def main():
     APP_DATA.mkdir(parents=True, exist_ok=True)
-    build_regional_context()
-
-    shortlist = json.loads((DATA / "shortlist.json").read_text())
-    all_fires_utm, all_fire_days = sites.hotspots()
-
+    shortlist_path = DATA / "shortlist.json"
+    if not shortlist_path.exists():
+        raise SystemExit(f"Missing required shortlist file: {shortlist_path}")
+    shortlist = json.loads(shortlist_path.read_text())
     only = set(sys.argv[1:])
-    cases_summary = []
-    for idx, c in enumerate(shortlist["cases"], 1):
-        if only and c["id"] not in only:
-            continue
-        summary = process_case(c, all_fires_utm, all_fire_days)
-        cases_summary.append(summary)
-        print(f"[{idx:02d}/{len(shortlist['cases'])}] {c['id']} -> priority {summary['priority']['score']} ({summary['priority']['tier']}) | {summary['reading']}", flush=True)
+    known_ids = {c["id"] for c in shortlist["cases"]}
+    unknown = sorted(only - known_ids)
+    if unknown:
+        raise SystemExit(f"Unknown case ID(s): {', '.join(unknown)}")
 
-    # Sort default queue by priority score desc, then affected forest ha desc, then id
-    cases_summary.sort(key=lambda x: (-x["priority"]["score"], -(x["lost_ha"] or x["forest_ha"] or 0), x["id"]))
+    targets = [c for c in shortlist["cases"] if not only or c["id"] in only]
+    missing_inputs = []
+    for c in targets:
+        cid = c["id"]
+        for req in (
+            DATA / "engine" / "cases" / f"{cid}.json",
+            CACHE / "stacks" / f"{cid}.npz",
+            CACHE / "chips" / f"{cid}.npz",
+        ):
+            if not req.exists():
+                missing_inputs.append(str(req.relative_to(ROOT)))
+    if not (CACHE / "static.npz").exists() and not only:
+        missing_inputs.append("pipeline/cache/static.npz")
+    if missing_inputs:
+        raise SystemExit(
+            "Missing required local cache/engine files for prepare_app_data.py:\n  - "
+            + "\n  - ".join(missing_inputs[:10])
+            + ("\n  ..." if len(missing_inputs) > 10 else "")
+            + "\nSee README.md: offline demo uses checked-in app/public/data/; full rebuild requires local pipeline/cache/."
+        )
 
     if not only:
+        build_regional_context()
+
+    all_fires_utm, all_fire_days = sites.hotspots()
+
+    cases_summary = []
+    for idx, c in enumerate(targets, 1):
+        summary = process_case(c, all_fires_utm, all_fire_days)
+        cases_summary.append(summary)
+        print(f"[{idx:02d}/{len(targets)}] {c['id']} -> priority {summary['priority']['score']} ({summary['priority']['tier']}) | {summary['reading']}", flush=True)
+
+    manifest_path = APP_DATA / "cases_manifest.json"
+    if only:
+        if not manifest_path.exists():
+            raise SystemExit(f"Cannot merge targeted rebuild into missing {manifest_path}; run a full build first.")
+        existing_manifest = json.loads(manifest_path.read_text())
+        by_id = {c["id"]: c for c in existing_manifest.get("cases", [])}
+        for s in cases_summary:
+            by_id[s["id"]] = s
+        merged_cases = list(by_id.values())
+        merged_cases.sort(key=lambda x: (-x["priority"]["score"], -(x["lost_ha"] or x["forest_ha"] or 0), x["id"]))
+        existing_manifest["generated_at"] = datetime.now(timezone.utc).isoformat()
+        existing_manifest["case_count"] = len(merged_cases)
+        existing_manifest["cases"] = merged_cases
+        write_json(manifest_path, existing_manifest)
+        print(f"Updated {len(cases_summary)} case(s) and merged/re-sorted cases_manifest.json ({len(merged_cases)} total cases).", flush=True)
+    else:
+        cases_summary.sort(key=lambda x: (-x["priority"]["score"], -(x["lost_ha"] or x["forest_ha"] or 0), x["id"]))
         manifest = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "aoi": AOI,
@@ -1171,7 +1284,7 @@ def main():
                 ],
             },
         }
-        write_json(APP_DATA / "cases_manifest.json", manifest)
+        write_json(manifest_path, manifest)
         build_validation_bundle()
         print("Done! Prepared all 29 cases + regional context + validation bundle.", flush=True)
 

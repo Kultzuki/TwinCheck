@@ -28,6 +28,7 @@ const SHORTCUTS_KEY = "twincheck_shortcuts_enabled";
 interface WorkspaceContextValue {
   workspace: WorkspaceMode;
   isDemo: boolean;
+  resetGeneration: number;
   wsHref: (href: string) => string;
   enterDemo: (targetHref?: string) => void;
   exitDemo: () => void;
@@ -78,6 +79,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [tourStep, setTourStep] = useState(0);
   const [shortcutsEnabled, setShortcutsEnabledState] = useState(true);
   const [globalNotice, setGlobalNotice] = useState<string | null>(null);
+  const [resetGeneration, setResetGeneration] = useState(0);
 
   const announce = useCallback((msg: string) => {
     setGlobalNotice(msg);
@@ -149,16 +151,24 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     router.push("/?workspace=demo");
   }, [markIntroSeen, router]);
 
-  // Global keyboard shortcuts: `/` focuses alert search, `?` opens shortcuts help
+  const anyProviderModalOpen =
+    resetModalOpen || pathsModalOpen || shortcutsModalOpen || welcomeOpen;
+
+  // Global keyboard shortcuts: `/` focuses alert search, `?` opens shortcuts help.
+  // Strictly disabled while ANY modal dialog is open so focus never escapes behind a modal.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!shortcutsEnabled) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (isEditableTarget(e.target)) return;
+      const hasOpenModal =
+        anyProviderModalOpen ||
+        Boolean(document.querySelector('[role="dialog"][aria-modal="true"]'));
+      if (hasOpenModal) return;
 
       if (e.key === "?") {
         e.preventDefault();
-        setShortcutsModalOpen((v) => !v);
+        setShortcutsModalOpen(true);
       } else if (e.key === "/") {
         const searchEl = document.querySelector<HTMLInputElement>(
           'input[data-shortcut-search="true"]'
@@ -172,12 +182,13 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [shortcutsEnabled]);
+  }, [shortcutsEnabled, anyProviderModalOpen]);
 
   const value = useMemo<WorkspaceContextValue>(
     () => ({
       workspace,
       isDemo,
+      resetGeneration,
       wsHref,
       enterDemo,
       exitDemo,
@@ -189,44 +200,50 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       shortcutsEnabled,
       setShortcutsEnabled,
     }),
-    [workspace, isDemo, wsHref, enterDemo, exitDemo, startTour, shortcutsEnabled, setShortcutsEnabled]
+    [workspace, isDemo, resetGeneration, wsHref, enterDemo, exitDemo, startTour, shortcutsEnabled, setShortcutsEnabled]
   );
 
   return (
     <WorkspaceContext.Provider value={value}>
-      {isDemo && (
-        <DemoWorkspaceBar
-          onOpenPaths={() => setPathsModalOpen(true)}
-          onOpenReset={() => setResetModalOpen(true)}
-          onExitDemo={exitDemo}
-        />
-      )}
+      <div
+        className="flex flex-col flex-1 min-h-screen"
+        inert={anyProviderModalOpen ? true : undefined}
+      >
+        {isDemo && (
+          <DemoWorkspaceBar
+            onOpenPaths={() => setPathsModalOpen(true)}
+            onOpenReset={() => setResetModalOpen(true)}
+            onExitDemo={exitDemo}
+          />
+        )}
 
-      {globalNotice && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="no-print bg-[#122b21] text-emerald-100 px-4 py-2 text-[13.5px] font-medium border-b border-[#214536]"
-        >
-          <div className="max-w-[1480px] mx-auto flex items-center justify-between gap-3">
-            <span>{globalNotice}</span>
-            <button
-              type="button"
-              onClick={() => setGlobalNotice(null)}
-              className="text-emerald-300 hover:text-white underline text-[12.5px] shrink-0"
-            >
-              Dismiss
-            </button>
+        {globalNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="no-print bg-[#122b21] text-emerald-100 px-4 py-2 text-[13.5px] font-medium border-b border-[#214536]"
+          >
+            <div className="max-w-[1480px] mx-auto flex items-center justify-between gap-3">
+              <span>{globalNotice}</span>
+              <button
+                type="button"
+                onClick={() => setGlobalNotice(null)}
+                className="text-emerald-300 hover:text-white underline text-[12.5px] shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {children}
+        {children}
+      </div>
 
       <DemoResetModal
         open={resetModalOpen}
         onClose={() => setResetModalOpen(false)}
         onResetComplete={(msg) => {
+          setResetGeneration((g) => g + 1);
           announce(msg);
           router.refresh();
         }}

@@ -28,13 +28,36 @@ import type {
 } from "@/lib/types";
 import { ANNOTATION_CATEGORIES } from "@/lib/review-schema";
 import { describeVisibility, formatHumanDate } from "@/lib/plain-language";
+import { AccessibleModal } from "@/components/ui/AccessibleModal";
 
 export type DrawTool = "none" | "polygon" | "rectangle" | "point";
+
+export interface MapNoteDraft {
+  draftPoints: Array<[number, number]>;
+  redoStack: Array<[number, number]>;
+  completedGeometry: GeoJSONGeometry | null;
+  category: AnnotationCategory;
+  label: string;
+  note: string;
+  imageDate: string | null;
+}
+
+export const EMPTY_MAP_DRAFT: MapNoteDraft = {
+  draftPoints: [],
+  redoStack: [],
+  completedGeometry: null,
+  category: "suspected_clearing",
+  label: "",
+  note: "",
+  imageDate: null,
+};
 
 interface CaseMapProps {
   caseData: CaseDetail;
   activeStep: TimelineStep;
   activeObs: ObservationAsset;
+  availableObservations: ObservationAsset[];
+  onSelectMapImageDate: (date: string) => void;
   selectedTwinId: string | null;
   onSelectTwin: (id: string | null) => void;
   annotations: ReviewAnnotation[];
@@ -45,6 +68,8 @@ interface CaseMapProps {
   onToggleTwins: (val: boolean) => void;
   drawTool: DrawTool;
   onDrawToolChange: (tool: DrawTool) => void;
+  draft: MapNoteDraft;
+  onDraftChange: React.Dispatch<React.SetStateAction<MapNoteDraft>>;
   onSaveAnnotation: (payload: {
     geometry: GeoJSONGeometry;
     category: AnnotationCategory;
@@ -53,7 +78,6 @@ interface CaseMapProps {
     image_date: string;
   }) => Promise<void>;
   onSwitchToCompare?: () => void;
-  onDraftDirtyChange?: (dirty: boolean) => void;
   flyTarget: { lon: number; lat: number; zoom?: number; nonce: number } | null;
 }
 
@@ -92,10 +116,29 @@ function outlineBbox(geom: GeoJSONGeometry | null): [[number, number], [number, 
   ];
 }
 
+function fallbackInteriorPoint(geom: GeoJSONGeometry | null, fallbackLon: number, fallbackLat: number): [number, number] {
+  if (!geom) return [Number(fallbackLon.toFixed(6)), Number(fallbackLat.toFixed(6))];
+  const ring =
+    geom.type === "Polygon"
+      ? (geom.coordinates as [number, number][][])[0]
+      : geom.type === "MultiPolygon"
+      ? (geom.coordinates as [number, number][][][])[0]?.[0]
+      : null;
+  if (ring && ring.length >= 3) {
+    const pts = ring.slice(0, -1);
+    const lon = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const lat = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    return [Number(lon.toFixed(6)), Number(lat.toFixed(6))];
+  }
+  return [Number(fallbackLon.toFixed(6)), Number(fallbackLat.toFixed(6))];
+}
+
 export function CaseMap({
   caseData,
   activeStep,
   activeObs,
+  availableObservations,
+  onSelectMapImageDate,
   selectedTwinId,
   onSelectTwin,
   annotations,
@@ -106,9 +149,10 @@ export function CaseMap({
   onToggleTwins,
   drawTool,
   onDrawToolChange,
+  draft,
+  onDraftChange,
   onSaveAnnotation,
   onSwitchToCompare,
-  onDraftDirtyChange,
   flyTarget,
 }: CaseMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -131,26 +175,54 @@ export function CaseMap({
   const [showAnnotations, setShowAnnotations] = useState(true);
   const [overlayOpacity, setOverlayOpacity] = useState(0.8);
 
-  const [draftPoints, setDraftPoints] = useState<Array<[number, number]>>([]);
-  const [redoStack, setRedoStack] = useState<Array<[number, number]>>([]);
-  const [completedGeometry, setCompletedGeometry] = useState<GeoJSONGeometry | null>(null);
-  const [annCategory, setAnnCategory] = useState<AnnotationCategory>("suspected_clearing");
-  const [annLabel, setAnnLabel] = useState("");
-  const [annNote, setAnnNote] = useState("");
   const [savingAnn, setSavingAnn] = useState(false);
   const [annError, setAnnError] = useState<string | null>(null);
+
+  const { draftPoints, redoStack, completedGeometry, category: annCategory, label: annLabel, note: annNote, imageDate: draftImageDate } = draft;
+  const setDraftPoints = useCallback(
+    (next: Array<[number, number]> | ((prev: Array<[number, number]>) => Array<[number, number]>)) => {
+      onDraftChange((prev) => ({
+        ...prev,
+        draftPoints: typeof next === "function" ? next(prev.draftPoints) : next,
+        imageDate: prev.imageDate ?? activeObs.date,
+      }));
+    },
+    [onDraftChange, activeObs.date]
+  );
+  const setRedoStack = useCallback(
+    (next: Array<[number, number]> | ((prev: Array<[number, number]>) => Array<[number, number]>)) => {
+      onDraftChange((prev) => ({
+        ...prev,
+        redoStack: typeof next === "function" ? next(prev.redoStack) : next,
+      }));
+    },
+    [onDraftChange]
+  );
+  const setCompletedGeometry = useCallback(
+    (geom: GeoJSONGeometry | null) => {
+      onDraftChange((prev) => ({
+        ...prev,
+        completedGeometry: geom,
+        imageDate: geom ? (prev.imageDate ?? activeObs.date) : prev.imageDate,
+      }));
+    },
+    [onDraftChange, activeObs.date]
+  );
 
   const drawToolRef = useRef<DrawTool>(drawTool);
   drawToolRef.current = drawTool;
   const draftPointsRef = useRef(draftPoints);
   draftPointsRef.current = draftPoints;
 
-  const activeOutline = useMemo(() => {
+  const activeOutlineEntry = useMemo(() => {
     const o = caseData.outlines[activeStep.outline_date];
-    if (o) return o.geometry;
+    if (o) return o;
     const keys = Object.keys(caseData.outlines).sort();
-    return keys.length ? caseData.outlines[keys[0]!]?.geometry ?? null : null;
+    return keys.length ? caseData.outlines[keys[0]!] ?? null : null;
   }, [caseData.outlines, activeStep.outline_date]);
+
+  const activeOutline = activeOutlineEntry?.geometry ?? null;
+  const activeNearbyBand = activeOutlineEntry?.nearby_band_geometry ?? caseData.nearby_band_geometry;
 
   const firesUpToDate = useMemo(
     () => caseData.fire_points.filter((f) => f.date <= activeStep.as_of),
@@ -505,13 +577,6 @@ export function CaseMap({
     return () => window.removeEventListener("keydown", onKey);
   }, [showLayerMenu, showDrawMenu, drawTool, completedGeometry, onDrawToolChange]);
 
-  // Report unsaved annotation draft state to parent for navigation-away protection
-  useEffect(() => {
-    onDraftDirtyChange?.(
-      Boolean(completedGeometry || draftPoints.length > 0 || annLabel.trim() || annNote.trim())
-    );
-  }, [completedGeometry, draftPoints.length, annLabel, annNote, onDraftDirtyChange]);
-
   const prevDrawToolRef = useRef<DrawTool>(drawTool);
   useEffect(() => {
     const map = mapRef.current;
@@ -519,9 +584,6 @@ export function CaseMap({
       map.getCanvas().style.cursor = drawTool !== "none" ? "crosshair" : "";
     }
     if (prevDrawToolRef.current !== "none" && drawTool === "none") {
-      setDraftPoints([]);
-      setRedoStack([]);
-      setCompletedGeometry(null);
       setAnnError(null);
     }
     prevDrawToolRef.current = drawTool;
@@ -544,13 +606,22 @@ export function CaseMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     const src = map.getSource("outline") as maplibregl.GeoJSONSource | undefined;
-    if (!src) return;
-    src.setData(
-      activeOutline
-        ? { type: "Feature", properties: {}, geometry: activeOutline as GeoJSON.Geometry }
-        : { type: "FeatureCollection", features: [] }
-    );
-  }, [activeOutline, mapReady]);
+    if (src) {
+      src.setData(
+        activeOutline
+          ? { type: "Feature", properties: {}, geometry: activeOutline as GeoJSON.Geometry }
+          : { type: "FeatureCollection", features: [] }
+      );
+    }
+    const nbSrc = map.getSource("nearby-band") as maplibregl.GeoJSONSource | undefined;
+    if (nbSrc) {
+      nbSrc.setData(
+        activeNearbyBand
+          ? { type: "Feature", properties: {}, geometry: activeNearbyBand as GeoJSON.Geometry }
+          : { type: "FeatureCollection", features: [] }
+      );
+    }
+  }, [activeOutline, activeNearbyBand, mapReady]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -742,6 +813,12 @@ export function CaseMap({
     setRedoStack(redoStack.slice(0, -1));
   };
 
+  const discardDraft = useCallback(() => {
+    onDraftChange(EMPTY_MAP_DRAFT);
+    setAnnError(null);
+    onDrawToolChange("none");
+  }, [onDraftChange, onDrawToolChange]);
+
   const submitAnnotation = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!completedGeometry) return;
@@ -757,13 +834,9 @@ export function CaseMap({
         category: annCategory,
         label: finalLabel,
         note: annNote.trim(),
-        image_date: activeObs.date,
+        image_date: draftImageDate ?? activeObs.date,
       });
-      setDraftPoints([]);
-      setRedoStack([]);
-      setCompletedGeometry(null);
-      setAnnLabel("");
-      setAnnNote("");
+      onDraftChange(EMPTY_MAP_DRAFT);
       onDrawToolChange("none");
     } catch (err) {
       setAnnError(err instanceof Error ? err.message : "Could not save your note.");
@@ -773,18 +846,23 @@ export function CaseMap({
   };
 
   const startKeyboardPointNote = () => {
-    const pt: [number, number] = [
-      Number(caseData.lon.toFixed(6)),
-      Number(caseData.lat.toFixed(6)),
-    ];
+    // Strictly choose a guaranteed interior point of the active DATED outline (handles multipolygons & growth)
+    const pt: [number, number] =
+      activeOutlineEntry?.interior_point ??
+      fallbackInteriorPoint(activeOutline, caseData.lon, caseData.lat);
     setShowDrawMenu(false);
     onDrawToolChange("point");
-    setDraftPoints([pt]);
-    setRedoStack([]);
-    setCompletedGeometry({ type: "Point", coordinates: pt });
+    onDraftChange((prev) => ({
+      ...prev,
+      draftPoints: [pt],
+      redoStack: [],
+      completedGeometry: { type: "Point", coordinates: pt },
+      imageDate: prev.imageDate ?? activeObs.date,
+    }));
   };
 
   const vis = describeVisibility(activeObs.clear);
+  const pinnedImageDate = draftImageDate ?? activeObs.date;
 
   return (
     <div
@@ -1083,7 +1161,7 @@ export function CaseMap({
             </button>
             <button
               type="button"
-              onClick={() => onDrawToolChange("none")}
+              onClick={discardDraft}
               className="px-2.5 py-1 rounded-lg border border-white/20 hover:bg-white/10 text-[12px]"
             >
               Cancel
@@ -1092,39 +1170,62 @@ export function CaseMap({
         </div>
       )}
 
-      {/* Save Map Note Popover */}
-      {completedGeometry && (
-        <form
-          onSubmit={submitAnnotation}
-          className="absolute top-14 right-3 w-80 sm:w-96 bg-white border border-[var(--border-soft)] rounded-xl p-4 shadow-2xl z-30 text-[13.5px] space-y-3"
-        >
-          <div className="flex items-center justify-between">
-            <strong className="text-[15px] text-[var(--ink-primary)]">Save map note</strong>
-            <button
-              type="button"
-              onClick={() => {
-                setCompletedGeometry(null);
-                setDraftPoints([]);
-                onDrawToolChange("none");
-              }}
-              className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-              aria-label="Discard map note"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+      {/* Bottom-Right Map Image Selector Pill (keeps displayed map image explicit & synced) */}
+      <div className="absolute bottom-3 right-3 bg-[#101c18]/92 border border-white/15 rounded-lg px-2.5 py-1.5 text-[12px] text-slate-100 z-20 flex items-center gap-2">
+        <label className="inline-flex items-center gap-1.5">
+          <span className="text-slate-300 font-medium">Map image:</span>
+          <select
+            value={activeObs.date}
+            onChange={(e) => onSelectMapImageDate(e.target.value)}
+            aria-label="Map satellite image date"
+            className="bg-[#0b1511] border border-white/20 rounded px-1.5 py-0.5 text-[12px] text-white"
+          >
+            {availableObservations.map((o) => (
+              <option key={o.date} value={o.date}>
+                {formatHumanDate(o.date, "short")} · {describeVisibility(o.clear).shortLabel}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className="hidden sm:inline text-slate-300">· {vis.shortLabel}</span>
+      </div>
 
-          <div className="text-[12.5px] text-[var(--ink-secondary)] bg-[var(--bg-page)] px-3 py-1.5 rounded-lg">
-            Marked on the <strong>{formatHumanDate(activeObs.date)}</strong> satellite image
-          </div>
+      {/* Save Map Note Dialog: rendered in an accessible viewport modal outside the clipped map box
+          so it works cleanly on 320-390px phones AND above WebGL fallback overlays. */}
+      <AccessibleModal
+        open={Boolean(completedGeometry)}
+        onClose={discardDraft}
+        title="Save map note"
+        subtitle={`Pinned to the ${formatHumanDate(pinnedImageDate)} satellite image (evidence as of ${formatHumanDate(activeStep.as_of)}).`}
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={submitAnnotation} className="space-y-3.5 text-[13.5px]">
+          {completedGeometry?.type === "Point" && Array.isArray(completedGeometry.coordinates) && (
+            <div className="text-[12px] text-[var(--ink-secondary)] bg-[var(--bg-page)] border border-[var(--border-soft)] px-3 py-2 rounded-lg">
+              <strong>Placement preview:</strong> Pin inside dated {formatHumanDate(activeStep.outline_date, "short")} outline at{" "}
+              <span className="font-mono-tabular">
+                {Number((completedGeometry.coordinates as [number, number])[1]).toFixed(5)},{" "}
+                {Number((completedGeometry.coordinates as [number, number])[0]).toFixed(5)}
+              </span>
+            </div>
+          )}
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1">
+            <label
+              htmlFor="map-note-category"
+              className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1"
+            >
               What did you spot here?
             </label>
             <select
+              id="map-note-category"
               value={annCategory}
-              onChange={(e) => setAnnCategory(e.target.value as AnnotationCategory)}
+              onChange={(e) =>
+                onDraftChange((prev) => ({
+                  ...prev,
+                  category: e.target.value as AnnotationCategory,
+                }))
+              }
               className="w-full px-3 py-2 text-[13.5px] border border-[var(--border-strong)] rounded-lg bg-white"
             >
               {ANNOTATION_CATEGORIES.map((c) => (
@@ -1136,13 +1237,19 @@ export function CaseMap({
           </div>
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1">
+            <label
+              htmlFor="map-note-label"
+              className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1"
+            >
               Short label
             </label>
             <input
+              id="map-note-label"
               type="text"
               value={annLabel}
-              onChange={(e) => setAnnLabel(e.target.value)}
+              onChange={(e) =>
+                onDraftChange((prev) => ({ ...prev, label: e.target.value }))
+              }
               placeholder="e.g. Cleared riverbank patch or dense cloud"
               className="w-full px-3 py-2 text-[13.5px] border border-[var(--border-strong)] rounded-lg"
               required
@@ -1150,44 +1257,58 @@ export function CaseMap({
           </div>
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1">
+            <label
+              htmlFor="map-note-text"
+              className="block text-[12.5px] font-semibold text-[var(--ink-secondary)] mb-1"
+            >
               Additional notes (optional)
             </label>
             <textarea
+              id="map-note-text"
               value={annNote}
-              onChange={(e) => setAnnNote(e.target.value)}
+              onChange={(e) =>
+                onDraftChange((prev) => ({ ...prev, note: e.target.value }))
+              }
               rows={2}
               placeholder="Describe what stands out in the satellite image..."
               className="w-full px-3 py-2 text-[13.5px] border border-[var(--border-strong)] rounded-lg resize-none"
             />
           </div>
 
-          {annError && <p className="text-[12.5px] text-[var(--status-danger)]">{annError}</p>}
+          {annError && (
+            <p role="alert" className="text-[12.5px] text-[var(--status-danger)] font-medium">
+              {annError}
+            </p>
+          )}
 
-          <div className="flex items-center justify-between pt-1">
-            <button
-              type="button"
-              onClick={() => setCompletedGeometry(null)}
-              className="inline-flex items-center gap-1 text-[13px] text-[var(--ink-secondary)] hover:underline"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Adjust shape</span>
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-soft)]">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setCompletedGeometry(null)}
+                className="inline-flex items-center gap-1 text-[13px] text-[var(--ink-secondary)] hover:underline min-h-[36px]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Adjust shape</span>
+              </button>
+              <button
+                type="button"
+                onClick={discardDraft}
+                className="text-[13px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:underline min-h-[36px]"
+              >
+                Discard
+              </button>
+            </div>
             <button
               type="submit"
               disabled={savingAnn}
-              className="px-4 py-2 rounded-lg bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white font-semibold text-[13.5px] disabled:opacity-50"
+              className="px-4 py-2 rounded-lg bg-[var(--brand-forest)] hover:bg-[var(--brand-forest-hover)] text-white font-semibold text-[13.5px] disabled:opacity-50 min-h-[40px]"
             >
               {savingAnn ? "Saving..." : "Save note"}
             </button>
           </div>
         </form>
-      )}
-
-      {/* Bottom-Right Image Date Pill */}
-      <div className="absolute bottom-3 right-3 bg-[#101c18]/92 border border-white/15 rounded-lg px-3 py-1.5 text-[12px] text-slate-100 z-10 pointer-events-none">
-        {formatHumanDate(activeObs.date)} · {vis.label}
-      </div>
+      </AccessibleModal>
     </div>
   );
 }

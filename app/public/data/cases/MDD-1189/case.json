@@ -348,6 +348,453 @@
       ]
      ]
     ]
+   },
+   "interior_point": [
+    -70.696162,
+    -12.570288
+   ],
+   "nearby_band_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.695686,
+       -12.56785
+      ],
+      [
+       -70.695687,
+       -12.568031
+      ],
+      [
+       -70.69624,
+       -12.568028
+      ],
+      [
+       -70.696241,
+       -12.568208
+      ],
+      [
+       -70.696609,
+       -12.568206
+      ],
+      [
+       -70.69661,
+       -12.568387
+      ],
+      [
+       -70.697162,
+       -12.568383
+      ],
+      [
+       -70.697163,
+       -12.568564
+      ],
+      [
+       -70.697347,
+       -12.568563
+      ],
+      [
+       -70.697351,
+       -12.569105
+      ],
+      [
+       -70.697535,
+       -12.569104
+      ],
+      [
+       -70.697537,
+       -12.569466
+      ],
+      [
+       -70.697353,
+       -12.569467
+      ],
+      [
+       -70.697358,
+       -12.57019
+      ],
+      [
+       -70.697174,
+       -12.570191
+      ],
+      [
+       -70.697178,
+       -12.570733
+      ],
+      [
+       -70.696994,
+       -12.570735
+      ],
+      [
+       -70.696997,
+       -12.571277
+      ],
+      [
+       -70.696813,
+       -12.571278
+      ],
+      [
+       -70.696817,
+       -12.57182
+      ],
+      [
+       -70.697001,
+       -12.571819
+      ],
+      [
+       -70.697002,
+       -12.572
+      ],
+      [
+       -70.696818,
+       -12.572001
+      ],
+      [
+       -70.696821,
+       -12.572544
+      ],
+      [
+       -70.696637,
+       -12.572545
+      ],
+      [
+       -70.696639,
+       -12.572726
+      ],
+      [
+       -70.696086,
+       -12.572729
+      ],
+      [
+       -70.696088,
+       -12.57291
+      ],
+      [
+       -70.695904,
+       -12.572911
+      ],
+      [
+       -70.695902,
+       -12.57273
+      ],
+      [
+       -70.69535,
+       -12.572734
+      ],
+      [
+       -70.695349,
+       -12.572553
+      ],
+      [
+       -70.695165,
+       -12.572554
+      ],
+      [
+       -70.695161,
+       -12.572012
+      ],
+      [
+       -70.694977,
+       -12.572013
+      ],
+      [
+       -70.694974,
+       -12.571471
+      ],
+      [
+       -70.69479,
+       -12.571472
+      ],
+      [
+       -70.694786,
+       -12.570929
+      ],
+      [
+       -70.694602,
+       -12.570931
+      ],
+      [
+       -70.6946,
+       -12.570569
+      ],
+      [
+       -70.694784,
+       -12.570568
+      ],
+      [
+       -70.694779,
+       -12.569845
+      ],
+      [
+       -70.694595,
+       -12.569846
+      ],
+      [
+       -70.69459,
+       -12.569123
+      ],
+      [
+       -70.694406,
+       -12.569124
+      ],
+      [
+       -70.694405,
+       -12.568943
+      ],
+      [
+       -70.694589,
+       -12.568942
+      ],
+      [
+       -70.694586,
+       -12.5684
+      ],
+      [
+       -70.69477,
+       -12.568398
+      ],
+      [
+       -70.694768,
+       -12.568218
+      ],
+      [
+       -70.694953,
+       -12.568217
+      ],
+      [
+       -70.694951,
+       -12.568036
+      ],
+      [
+       -70.695503,
+       -12.568032
+      ],
+      [
+       -70.695502,
+       -12.567851
+      ],
+      [
+       -70.695686,
+       -12.56785
+      ]
+     ],
+     [
+      [
+       -70.695692,
+       -12.568754
+      ],
+      [
+       -70.695508,
+       -12.568755
+      ],
+      [
+       -70.695509,
+       -12.568936
+      ],
+      [
+       -70.695325,
+       -12.568937
+      ],
+      [
+       -70.695327,
+       -12.569118
+      ],
+      [
+       -70.695695,
+       -12.569116
+      ],
+      [
+       -70.695692,
+       -12.568754
+      ]
+     ],
+     [
+      [
+       -70.696615,
+       -12.56911
+      ],
+      [
+       -70.696247,
+       -12.569112
+      ],
+      [
+       -70.696249,
+       -12.569474
+      ],
+      [
+       -70.695881,
+       -12.569476
+      ],
+      [
+       -70.69588,
+       -12.569295
+      ],
+      [
+       -70.695512,
+       -12.569298
+      ],
+      [
+       -70.695515,
+       -12.56984
+      ],
+      [
+       -70.695699,
+       -12.569839
+      ],
+      [
+       -70.695698,
+       -12.569658
+      ],
+      [
+       -70.695882,
+       -12.569657
+      ],
+      [
+       -70.695885,
+       -12.570019
+      ],
+      [
+       -70.696069,
+       -12.570017
+      ],
+      [
+       -70.696071,
+       -12.570379
+      ],
+      [
+       -70.695887,
+       -12.57038
+      ],
+      [
+       -70.695889,
+       -12.570742
+      ],
+      [
+       -70.695705,
+       -12.570743
+      ],
+      [
+       -70.695704,
+       -12.570562
+      ],
+      [
+       -70.69552,
+       -12.570563
+      ],
+      [
+       -70.695522,
+       -12.570925
+      ],
+      [
+       -70.695706,
+       -12.570924
+      ],
+      [
+       -70.69571,
+       -12.571466
+      ],
+      [
+       -70.695894,
+       -12.571465
+      ],
+      [
+       -70.695893,
+       -12.571284
+      ],
+      [
+       -70.696077,
+       -12.571283
+      ],
+      [
+       -70.696072,
+       -12.57056
+      ],
+      [
+       -70.696256,
+       -12.570559
+      ],
+      [
+       -70.696254,
+       -12.570197
+      ],
+      [
+       -70.696438,
+       -12.570196
+      ],
+      [
+       -70.696437,
+       -12.570015
+      ],
+      [
+       -70.696253,
+       -12.570016
+      ],
+      [
+       -70.696251,
+       -12.569835
+      ],
+      [
+       -70.696436,
+       -12.569834
+      ],
+      [
+       -70.696433,
+       -12.569473
+      ],
+      [
+       -70.696617,
+       -12.569472
+      ],
+      [
+       -70.696615,
+       -12.56911
+      ]
+     ],
+     [
+      [
+       -70.695885,
+       -12.570019
+      ],
+      [
+       -70.695701,
+       -12.57002
+      ],
+      [
+       -70.695702,
+       -12.5702
+      ],
+      [
+       -70.695886,
+       -12.570199
+      ],
+      [
+       -70.695885,
+       -12.570019
+      ]
+     ],
+     [
+      [
+       -70.69608,
+       -12.571825
+      ],
+      [
+       -70.695896,
+       -12.571826
+      ],
+      [
+       -70.695898,
+       -12.572007
+      ],
+      [
+       -70.696082,
+       -12.572006
+      ],
+      [
+       -70.69608,
+       -12.571825
+      ]
+     ]
+    ]
    }
   }
  },
@@ -364,24 +811,8 @@
      -12.568031
     ],
     [
-     -70.695872,
-     -12.56803
-    ],
-    [
-     -70.695873,
-     -12.568211
-    ],
-    [
-     -70.696057,
-     -12.56821
-    ],
-    [
-     -70.696058,
-     -12.56839
-    ],
-    [
-     -70.696242,
-     -12.568389
+     -70.69624,
+     -12.568028
     ],
     [
      -70.696241,
@@ -396,32 +827,16 @@
      -12.568387
     ],
     [
-     -70.696794,
-     -12.568386
+     -70.697162,
+     -12.568383
     ],
     [
-     -70.696795,
-     -12.568566
+     -70.697163,
+     -12.568564
     ],
     [
-     -70.696979,
-     -12.568565
-    ],
-    [
-     -70.696981,
-     -12.568746
-    ],
-    [
-     -70.697165,
-     -12.568745
-    ],
-    [
-     -70.697166,
-     -12.568926
-    ],
-    [
-     -70.69735,
-     -12.568925
+     -70.697347,
+     -12.568563
     ],
     [
      -70.697351,
@@ -440,22 +855,6 @@
      -12.569467
     ],
     [
-     -70.697356,
-     -12.569828
-    ],
-    [
-     -70.697172,
-     -12.56983
-    ],
-    [
-     -70.697173,
-     -12.57001
-    ],
-    [
-     -70.697357,
-     -12.570009
-    ],
-    [
      -70.697358,
      -12.57019
     ],
@@ -464,12 +863,12 @@
      -12.570191
     ],
     [
-     -70.697176,
-     -12.570553
+     -70.697178,
+     -12.570733
     ],
     [
-     -70.696992,
-     -12.570554
+     -70.696994,
+     -12.570735
     ],
     [
      -70.696997,
@@ -478,22 +877,6 @@
     [
      -70.696813,
      -12.571278
-    ],
-    [
-     -70.696814,
-     -12.571459
-    ],
-    [
-     -70.69663,
-     -12.57146
-    ],
-    [
-     -70.696631,
-     -12.571641
-    ],
-    [
-     -70.696815,
-     -12.57164
     ],
     [
      -70.696817,
@@ -512,32 +895,16 @@
      -12.572001
     ],
     [
-     -70.696819,
-     -12.572182
+     -70.696821,
+     -12.572544
     ],
     [
-     -70.696635,
-     -12.572183
+     -70.696637,
+     -12.572545
     ],
     [
-     -70.696636,
-     -12.572364
-    ],
-    [
-     -70.696452,
-     -12.572365
-    ],
-    [
-     -70.696453,
-     -12.572546
-    ],
-    [
-     -70.696269,
-     -12.572547
-    ],
-    [
-     -70.69627,
-     -12.572728
+     -70.696639,
+     -12.572726
     ],
     [
      -70.696086,
@@ -556,32 +923,16 @@
      -12.57273
     ],
     [
-     -70.695718,
-     -12.572731
+     -70.69535,
+     -12.572734
     ],
     [
-     -70.695717,
-     -12.572551
+     -70.695349,
+     -12.572553
     ],
     [
-     -70.695533,
-     -12.572552
-    ],
-    [
-     -70.695532,
-     -12.572371
-    ],
-    [
-     -70.695348,
-     -12.572372
-    ],
-    [
-     -70.695347,
-     -12.572191
-    ],
-    [
-     -70.695163,
-     -12.572193
+     -70.695165,
+     -12.572554
     ],
     [
      -70.695161,
@@ -590,22 +941,6 @@
     [
      -70.694977,
      -12.572013
-    ],
-    [
-     -70.694976,
-     -12.571832
-    ],
-    [
-     -70.69516,
-     -12.571831
-    ],
-    [
-     -70.695159,
-     -12.57165
-    ],
-    [
-     -70.694975,
-     -12.571651
     ],
     [
      -70.694974,
@@ -632,22 +967,6 @@
      -12.570568
     ],
     [
-     -70.694783,
-     -12.570387
-    ],
-    [
-     -70.694967,
-     -12.570386
-    ],
-    [
-     -70.694966,
-     -12.570205
-    ],
-    [
-     -70.694782,
-     -12.570206
-    ],
-    [
      -70.694779,
      -12.569845
     ],
@@ -672,40 +991,24 @@
      -12.568942
     ],
     [
-     -70.694588,
-     -12.568761
+     -70.694586,
+     -12.5684
     ],
     [
-     -70.694772,
-     -12.56876
+     -70.69477,
+     -12.568398
     ],
     [
-     -70.694771,
-     -12.568579
+     -70.694768,
+     -12.568218
     ],
     [
-     -70.694955,
-     -12.568578
+     -70.694953,
+     -12.568217
     ],
     [
-     -70.694954,
-     -12.568397
-    ],
-    [
-     -70.695138,
-     -12.568396
-    ],
-    [
-     -70.695137,
-     -12.568215
-    ],
-    [
-     -70.695321,
-     -12.568214
-    ],
-    [
-     -70.695319,
-     -12.568033
+     -70.694951,
+     -12.568036
     ],
     [
      -70.695503,
@@ -5094,28 +5397,61 @@
    },
    "radar": {
     "status": "no_change",
+    "supporting_tracks": [],
+    "latest_supporting_date": null,
+    "latest_usable_date": "2025-10-29",
     "tracks": [
      {
       "track": "149",
       "before": 22,
       "after": 3,
+      "total_after": 6,
       "last_date": "2025-10-29",
+      "last_known_at": "2025-10-30T03:55:56Z",
+      "window_dates": [
+       "2025-10-11",
+       "2025-10-17",
+       "2025-10-29"
+      ],
+      "window_known_at": [
+       "2025-10-18T03:18:36Z",
+       "2025-10-18T04:27:10Z",
+       "2025-10-30T03:55:56Z"
+      ],
       "change_db": 0.11,
       "twin_change_db": 0.52,
       "gap_db": -0.4,
       "z": -1.3,
-      "twins": 12
+      "twins": 12,
+      "usable": true,
+      "supports_loss": false,
+      "status": "no_change"
      },
      {
       "track": "127",
       "before": 9,
       "after": 3,
+      "total_after": 3,
       "last_date": "2025-10-22",
+      "last_known_at": "2025-10-22T15:17:38Z",
+      "window_dates": [
+       "2025-09-28",
+       "2025-10-10",
+       "2025-10-22"
+      ],
+      "window_known_at": [
+       "2025-10-01T21:11:58Z",
+       "2025-10-10T13:17:01Z",
+       "2025-10-22T15:17:38Z"
+      ],
       "change_db": -0.15,
       "twin_change_db": 0.12,
       "gap_db": -0.27,
       "z": -0.9,
-      "twins": 12
+      "twins": 12,
+      "usable": true,
+      "supports_loss": false,
+      "status": "no_change"
      }
     ]
    },
@@ -5237,7 +5573,9 @@
    "as_of": "2025-09-20",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5256,18 +5594,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 13,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 1,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5287,6 +5642,14 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 1,
    "last_optical": {
@@ -5294,13 +5657,39 @@
     "known_at": "2025-09-20T19:54:13Z",
     "clear": 0.0,
     "twins": 9
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-22",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5319,18 +5708,35 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 13,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 1,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5350,6 +5756,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 2,
    "last_optical": {
@@ -5357,13 +5777,39 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-24",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5382,18 +5828,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 13,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 1,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5413,6 +5880,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 2,
    "last_optical": {
@@ -5420,13 +5901,39 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-26",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5445,18 +5952,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 15,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 4,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5476,6 +6004,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 2,
    "last_optical": {
@@ -5483,13 +6025,39 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-27",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5508,18 +6076,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 20,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 8,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5539,6 +6128,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 2,
    "last_optical": {
@@ -5546,13 +6149,39 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-28",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5571,18 +6200,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 9,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5602,6 +6252,20 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 2,
    "last_optical": {
@@ -5609,13 +6273,39 @@
     "known_at": "2025-09-22T21:00:13Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-09-30",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5634,18 +6324,39 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 9,
        "after": 0,
-       "last_date": null
+       "total_after": 0,
+       "last_date": null,
+       "last_known_at": null,
+       "window_dates": [],
+       "window_known_at": [],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5665,6 +6376,26 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 3,
    "last_optical": {
@@ -5672,13 +6403,39 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-01",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5697,18 +6454,43 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 1,
-       "last_date": "2025-09-23"
+       "total_after": 1,
+       "last_date": "2025-09-23",
+       "last_known_at": "2025-09-24T18:47:46Z",
+       "window_dates": [
+        "2025-09-23"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 9,
        "after": 1,
-       "last_date": "2025-09-28"
+       "total_after": 1,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5728,6 +6510,26 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 3,
    "last_optical": {
@@ -5735,13 +6537,39 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-03",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5760,18 +6588,45 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 2,
-       "last_date": "2025-09-29"
+       "total_after": 2,
+       "last_date": "2025-09-29",
+       "last_known_at": "2025-10-03T19:46:03Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 9,
        "after": 1,
-       "last_date": "2025-09-28"
+       "total_after": 1,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5791,6 +6646,26 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 3,
    "last_optical": {
@@ -5798,13 +6673,39 @@
     "known_at": "2025-09-30T19:22:18Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-05",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5823,18 +6724,45 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 2,
-       "last_date": "2025-09-29"
+       "total_after": 2,
+       "last_date": "2025-09-29",
+       "last_known_at": "2025-10-03T19:46:03Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       },
       {
        "track": "127",
        "before": 9,
        "after": 1,
-       "last_date": "2025-09-28"
+       "total_after": 1,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5854,6 +6782,32 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 4,
    "last_optical": {
@@ -5861,13 +6815,39 @@
     "known_at": "2025-10-05T20:04:32Z",
     "clear": 0.676,
     "twins": 10
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-06",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -5886,23 +6866,52 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-05",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:23:07Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:23:07Z"
+       ],
        "change_db": 0.2,
        "twin_change_db": 0.29,
        "gap_db": -0.09,
        "z": -0.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 1,
-       "last_date": "2025-09-28"
+       "total_after": 1,
+       "last_date": "2025-09-28",
+       "last_known_at": "2025-10-01T21:11:58Z",
+       "window_dates": [
+        "2025-09-28"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5922,6 +6931,32 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 4,
    "last_optical": {
@@ -5929,13 +6964,39 @@
     "known_at": "2025-10-05T20:04:32Z",
     "clear": 0.676,
     "twins": 10
+   },
+   "last_clear_optical": null,
+   "last_judged_optical": null,
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-10",
    "reading": "not_enough_evidence",
    "twins_used": 12,
+   "twins_total": 12,
    "confidence": "low",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -5954,23 +7015,54 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-05",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:23:07Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:23:07Z"
+       ],
        "change_db": 0.2,
        "twin_change_db": 0.29,
        "gap_db": -0.09,
        "z": -0.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 2,
-       "last_date": "2025-10-10"
+       "total_after": 2,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -5990,6 +7082,48 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 5,
    "last_optical": {
@@ -6007,13 +7141,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-10",
+    "known_at": "2025-10-10T19:45:16Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.015,
+    "twin_change": -0.014,
+    "gap": -0.001,
+    "z": -0.074,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.238,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-10",
+    "known_at": "2025-10-10T19:45:16Z",
+    "clear": 1.0,
+    "twins": 12,
+    "change": -0.015,
+    "twin_change": -0.014,
+    "gap": -0.001,
+    "z": -0.074,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.238,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 41,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "insufficient_evidence",
+      "label": "Insufficient imagery — needs follow-up check",
+      "points": 16
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-12",
    "reading": "no_loss_seen",
    "twins_used": 8,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6032,23 +7222,54 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-05",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-05",
+       "last_known_at": "2025-10-06T03:23:07Z",
+       "window_dates": [
+        "2025-09-23",
+        "2025-09-29",
+        "2025-10-05"
+       ],
+       "window_known_at": [
+        "2025-09-24T18:47:46Z",
+        "2025-10-03T19:46:03Z",
+        "2025-10-06T03:23:07Z"
+       ],
        "change_db": 0.2,
        "twin_change_db": 0.29,
        "gap_db": -0.09,
        "z": -0.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 2,
-       "last_date": "2025-10-10"
+       "total_after": 2,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -6068,6 +7289,64 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 6,
    "last_optical": {
@@ -6085,13 +7364,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 1.0,
+    "twins": 8,
+    "change": -0.039,
+    "twin_change": -0.048,
+    "gap": 0.009,
+    "z": 0.616,
+    "nbr_gap": 0.0,
+    "nbr_z": 0.015,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 1.0,
+    "twins": 8,
+    "change": -0.039,
+    "twin_change": -0.048,
+    "gap": 0.009,
+    "z": 0.616,
+    "nbr_gap": 0.0,
+    "nbr_z": 0.015,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-18",
    "reading": "no_loss_seen",
    "twins_used": 8,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6110,23 +7445,54 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-17",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 5,
        "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T04:27:10Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:23:07Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z"
+       ],
        "change_db": 0.17,
        "twin_change_db": 0.56,
        "gap_db": -0.39,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 2,
-       "last_date": "2025-10-10"
+       "total_after": 2,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -6146,6 +7512,64 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 6,
    "last_optical": {
@@ -6163,13 +7587,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 1.0,
+    "twins": 8,
+    "change": -0.039,
+    "twin_change": -0.048,
+    "gap": 0.009,
+    "z": 0.616,
+    "nbr_gap": 0.0,
+    "nbr_z": 0.015,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-12",
+    "known_at": "2025-10-12T19:38:19Z",
+    "clear": 1.0,
+    "twins": 8,
+    "change": -0.039,
+    "twin_change": -0.048,
+    "gap": 0.009,
+    "z": 0.616,
+    "nbr_gap": 0.0,
+    "nbr_z": 0.015,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-20",
    "reading": "no_loss_seen",
    "twins_used": 7,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6188,23 +7668,54 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-17",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 5,
        "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T04:27:10Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:23:07Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z"
+       ],
        "change_db": 0.17,
        "twin_change_db": 0.56,
        "gap_db": -0.39,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 2,
-       "last_date": "2025-10-10"
+       "total_after": 2,
+       "last_date": "2025-10-10",
+       "last_known_at": "2025-10-10T13:17:01Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z"
+       ],
+       "usable": false,
+       "supports_loss": false,
+       "status": "not_enough"
       }
      ]
     },
@@ -6224,6 +7735,80 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.973,
+     "twins": 7,
+     "change": -0.021,
+     "twin_change": -0.015,
+     "gap": -0.006,
+     "z": -0.399,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.296,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 7,
    "last_optical": {
@@ -6241,13 +7826,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.973,
+    "twins": 7,
+    "change": -0.021,
+    "twin_change": -0.015,
+    "gap": -0.006,
+    "z": -0.399,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.296,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.973,
+    "twins": 7,
+    "change": -0.021,
+    "twin_change": -0.015,
+    "gap": -0.006,
+    "z": -0.399,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.296,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-22",
    "reading": "no_loss_seen",
    "twins_used": 7,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6266,28 +7907,61 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-22",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 5,
        "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T04:27:10Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:23:07Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z"
+       ],
        "change_db": 0.17,
        "twin_change_db": 0.56,
        "gap_db": -0.39,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
        "change_db": -0.15,
        "twin_change_db": 0.12,
        "gap_db": -0.27,
        "z": -0.9,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -6307,6 +7981,86 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.973,
+     "twins": 7,
+     "change": -0.021,
+     "twin_change": -0.015,
+     "gap": -0.006,
+     "z": -0.399,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.296,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 8,
    "last_optical": {
@@ -6314,13 +8068,69 @@
     "known_at": "2025-10-22T19:44:16Z",
     "clear": 0.0,
     "twins": 0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.973,
+    "twins": 7,
+    "change": -0.021,
+    "twin_change": -0.015,
+    "gap": -0.006,
+    "z": -0.399,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.296,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-20",
+    "known_at": "2025-10-20T18:05:15Z",
+    "clear": 0.973,
+    "twins": 7,
+    "change": -0.021,
+    "twin_change": -0.015,
+    "gap": -0.006,
+    "z": -0.399,
+    "nbr_gap": 0.004,
+    "nbr_z": 0.296,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-25",
    "reading": "no_loss_seen",
    "twins_used": 6,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6339,28 +8149,61 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-22",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 5,
        "last_date": "2025-10-17",
+       "last_known_at": "2025-10-18T04:27:10Z",
+       "window_dates": [
+        "2025-10-05",
+        "2025-10-11",
+        "2025-10-17"
+       ],
+       "window_known_at": [
+        "2025-10-06T03:23:07Z",
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z"
+       ],
        "change_db": 0.17,
        "twin_change_db": 0.56,
        "gap_db": -0.39,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
        "change_db": -0.15,
        "twin_change_db": 0.12,
        "gap_db": -0.27,
        "z": -0.9,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -6380,6 +8223,102 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.973,
+     "twins": 7,
+     "change": -0.021,
+     "twin_change": -0.015,
+     "gap": -0.006,
+     "z": -0.399,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.296,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 1.0,
+     "twins": 6,
+     "change": -0.021,
+     "twin_change": -0.033,
+     "gap": 0.012,
+     "z": 0.788,
+     "nbr_gap": 0.022,
+     "nbr_z": 1.434,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 9,
    "last_optical": {
@@ -6397,13 +8336,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-30",
    "reading": "no_loss_seen",
    "twins_used": 6,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6422,28 +8417,61 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-29",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 6,
        "last_date": "2025-10-29",
+       "last_known_at": "2025-10-30T03:55:56Z",
+       "window_dates": [
+        "2025-10-11",
+        "2025-10-17",
+        "2025-10-29"
+       ],
+       "window_known_at": [
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z",
+        "2025-10-30T03:55:56Z"
+       ],
        "change_db": 0.11,
        "twin_change_db": 0.52,
        "gap_db": -0.4,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
        "change_db": -0.15,
        "twin_change_db": 0.12,
        "gap_db": -0.27,
        "z": -0.9,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -6463,6 +8491,102 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.973,
+     "twins": 7,
+     "change": -0.021,
+     "twin_change": -0.015,
+     "gap": -0.006,
+     "z": -0.399,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.296,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 1.0,
+     "twins": 6,
+     "change": -0.021,
+     "twin_change": -0.033,
+     "gap": 0.012,
+     "z": 0.788,
+     "nbr_gap": 0.022,
+     "nbr_z": 1.434,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 9,
    "last_optical": {
@@ -6480,13 +8604,69 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   },
   {
    "as_of": "2025-10-31",
    "reading": "no_loss_seen",
    "twins_used": 6,
+   "twins_total": 12,
    "confidence": "normal",
+   "outline_ha": 1.48,
    "forest_ha": 1.48,
    "lost_ha": 0.0,
    "first_loss_seen": null,
@@ -6505,28 +8685,61 @@
     },
     "radar": {
      "status": "no_change",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": "2025-10-29",
      "tracks": [
       {
        "track": "149",
        "before": 22,
        "after": 3,
+       "total_after": 6,
        "last_date": "2025-10-29",
+       "last_known_at": "2025-10-30T03:55:56Z",
+       "window_dates": [
+        "2025-10-11",
+        "2025-10-17",
+        "2025-10-29"
+       ],
+       "window_known_at": [
+        "2025-10-18T03:18:36Z",
+        "2025-10-18T04:27:10Z",
+        "2025-10-30T03:55:56Z"
+       ],
        "change_db": 0.11,
        "twin_change_db": 0.52,
        "gap_db": -0.4,
        "z": -1.3,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       },
       {
        "track": "127",
        "before": 9,
        "after": 3,
+       "total_after": 3,
        "last_date": "2025-10-22",
+       "last_known_at": "2025-10-22T15:17:38Z",
+       "window_dates": [
+        "2025-09-28",
+        "2025-10-10",
+        "2025-10-22"
+       ],
+       "window_known_at": [
+        "2025-10-01T21:11:58Z",
+        "2025-10-10T13:17:01Z",
+        "2025-10-22T15:17:38Z"
+       ],
        "change_db": -0.15,
        "twin_change_db": 0.12,
        "gap_db": -0.27,
        "z": -0.9,
-       "twins": 12
+       "twins": 12,
+       "usable": true,
+       "supports_loss": false,
+       "status": "no_change"
       }
      ]
     },
@@ -6546,6 +8759,102 @@
      "count": 0
     }
    },
+   "optical": [
+    {
+     "date": "2025-09-20",
+     "known_at": "2025-09-20T19:54:13Z",
+     "clear": 0.0,
+     "twins": 9
+    },
+    {
+     "date": "2025-09-22",
+     "known_at": "2025-09-22T21:00:13Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-09-30",
+     "known_at": "2025-09-30T19:22:18Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-05",
+     "known_at": "2025-10-05T20:04:32Z",
+     "clear": 0.676,
+     "twins": 10
+    },
+    {
+     "date": "2025-10-10",
+     "known_at": "2025-10-10T19:45:16Z",
+     "clear": 1.0,
+     "twins": 12,
+     "change": -0.015,
+     "twin_change": -0.014,
+     "gap": -0.001,
+     "z": -0.074,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.238,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-12",
+     "known_at": "2025-10-12T19:38:19Z",
+     "clear": 1.0,
+     "twins": 8,
+     "change": -0.039,
+     "twin_change": -0.048,
+     "gap": 0.009,
+     "z": 0.616,
+     "nbr_gap": 0.0,
+     "nbr_z": 0.015,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-20",
+     "known_at": "2025-10-20T18:05:15Z",
+     "clear": 0.973,
+     "twins": 7,
+     "change": -0.021,
+     "twin_change": -0.015,
+     "gap": -0.006,
+     "z": -0.399,
+     "nbr_gap": 0.004,
+     "nbr_z": 0.296,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    },
+    {
+     "date": "2025-10-22",
+     "known_at": "2025-10-22T19:44:16Z",
+     "clear": 0.0,
+     "twins": 0
+    },
+    {
+     "date": "2025-10-25",
+     "known_at": "2025-10-25T18:32:06Z",
+     "clear": 1.0,
+     "twins": 6,
+     "change": -0.021,
+     "twin_change": -0.033,
+     "gap": 0.012,
+     "z": 0.788,
+     "nbr_gap": 0.022,
+     "nbr_z": 1.434,
+     "lost_share": 0.0,
+     "lost_ha": 0.0,
+     "nearby_lost_ha": 0.0,
+     "twin_lost_share": 0.0
+    }
+   ],
    "outline_date": "2025-09-20",
    "optical_count": 9,
    "last_optical": {
@@ -6563,6 +8872,60 @@
     "lost_ha": 0.0,
     "nearby_lost_ha": 0.0,
     "twin_lost_share": 0.0
+   },
+   "last_clear_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "last_judged_optical": {
+    "date": "2025-10-25",
+    "known_at": "2025-10-25T18:32:06Z",
+    "clear": 1.0,
+    "twins": 6,
+    "change": -0.021,
+    "twin_change": -0.033,
+    "gap": 0.012,
+    "z": 0.788,
+    "nbr_gap": 0.022,
+    "nbr_z": 1.434,
+    "lost_share": 0.0,
+    "lost_ha": 0.0,
+    "nearby_lost_ha": 0.0,
+    "twin_lost_share": 0.0
+   },
+   "priority": {
+    "score": 29,
+    "tier": "Standard",
+    "method": "Deterministic point rubric using dated inputs only (retrospective withdrawal excluded)",
+    "factors": [
+     {
+      "key": "no_loss_or_nonforest",
+      "label": "No supported forest loss detected",
+      "points": 4
+     },
+     {
+      "key": "protected_area",
+      "label": "Inside protected area (Reserva Comunal Amarakaeri)",
+      "points": 20
+     },
+     {
+      "key": "area_small",
+      "label": "Small forest patch (1.48 ha)",
+      "points": 5
+     }
+    ]
    }
   }
  ],

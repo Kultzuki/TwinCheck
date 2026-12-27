@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { createAnnotation, getAllCaseStates, listAnnotationsForCase, listEventsForCase } from "@/lib/db";
 import { ANNOTATION_CATEGORIES } from "@/lib/review-schema";
+import { validateAnnotationDates, validateAnnotationGeometry } from "@/lib/validation";
 import { resolveWorkspaceFromRequest } from "@/lib/workspace";
-import type { AnnotationCategory, GeoJSONGeometry } from "@/lib/types";
+import type { AnnotationCategory } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,11 @@ export async function POST(
     return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
   }
 
-  const geometry = body.geometry as GeoJSONGeometry | undefined;
-  if (!geometry || (geometry.type !== "Polygon" && geometry.type !== "Point")) {
-    return NextResponse.json(
-      { error: "Annotation geometry must be a valid WGS84 GeoJSON Polygon or Point." },
-      { status: 400 }
-    );
+  const geomCheck = validateAnnotationGeometry(body.geometry);
+  if (!geomCheck.valid) {
+    return NextResponse.json({ error: geomCheck.error }, { status: 400 });
   }
+  const geometry = geomCheck.geometry;
 
   const validCats = new Set(ANNOTATION_CATEGORIES.map((c) => c.value));
   const category = String(body.category ?? "other") as AnnotationCategory;
@@ -49,6 +48,11 @@ export async function POST(
 
   const imageDate = String(body.image_date ?? detail.defaults.after_date).trim();
   const evidenceAsOf = String(body.evidence_as_of ?? detail.defaults.as_of).trim();
+  const dateCheck = validateAnnotationDates({ detail, imageDate, evidenceAsOf });
+  if (!dateCheck.valid) {
+    return NextResponse.json({ error: dateCheck.error }, { status: 400 });
+  }
+
   const note = String(body.note ?? "").trim();
   const reviewerId = String(body.reviewer_id ?? "").trim() || "Reviewer-1";
 
@@ -57,7 +61,7 @@ export async function POST(
       case_id: id,
       image_date: imageDate,
       evidence_as_of: evidenceAsOf,
-      geometry_type: geometry.type,
+      geometry_type: geometry.type as "Polygon" | "Point",
       geometry,
       category,
       label,

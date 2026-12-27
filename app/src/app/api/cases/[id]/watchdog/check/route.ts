@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadCaseDetail } from "@/lib/data-loader";
 import { runAndRecordWatchdogCheck } from "@/lib/db";
+import { isValidIsoCalendarDate } from "@/lib/validation";
 import { resolveWorkspaceFromRequest } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
@@ -31,9 +32,9 @@ export async function POST(
 
   const rawDate = body.evaluation_as_of ?? detail.defaults.as_of;
   const evaluationAsOf = String(rawDate).trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(evaluationAsOf)) {
+  if (!isValidIsoCalendarDate(evaluationAsOf)) {
     return NextResponse.json(
-      { error: "evaluation_as_of must be a valid YYYY-MM-DD date." },
+      { error: "evaluation_as_of must be a valid YYYY-MM-DD calendar date." },
       { status: 400 }
     );
   }
@@ -52,12 +53,17 @@ export async function POST(
 
   const triggeredBy =
     typeof body.triggered_by === "string" ? body.triggered_by.trim().slice(0, 60) : undefined;
+  const expectedDecisionUuid =
+    typeof body.expected_decision_uuid === "string" && body.expected_decision_uuid.trim()
+      ? body.expected_decision_uuid.trim()
+      : undefined;
 
   // Authoritative server-side evaluation using stored DB decision + local case artifacts
   const result = runAndRecordWatchdogCheck(
     {
       caseData: detail,
       evaluationAsOf,
+      expectedDecisionUuid,
       triggeredBy,
     },
     workspace

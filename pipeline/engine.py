@@ -162,14 +162,22 @@ def select_twins(site, foot, first_date):
     return twins
 
 
+def nearby_ring(mask, radius_cells=None):
+    """Exterior 20 m cells whose cell center is within Euclidean distance <= radius_cells * 20 m."""
+    if not mask.any():
+        return np.zeros_like(mask, dtype=bool)
+    r = T["nearby_cells"] if radius_cells is None else radius_cells
+    return (ndimage.distance_transform_edt(~mask) <= r) & ~mask
+
+
 def compare(site, foot, twins, first_date, as_of, outline=None):
     """Alert change minus twin change for every usable optical date since the first alert."""
     pre = usable(site.dates, site.known, as_of, before=first_date)
     post = [k for k in usable(site.dates, site.known, as_of) if site.dates[k] >= first_date]
     base_v, base_b = baseline(site, pre)
     patches = [(shifted(foot, t["dy"], t["dx"]), t["disturbed_day"]) for t in twins]
-    around = ndimage.binary_dilation(outline if outline is not None else foot, iterations=T["nearby_cells"])
-    around &= ~(outline if outline is not None else foot) & (base_v >= T["forest_ndvi"]) & (base_b >= T["forest_nbr"])
+    base_outline = outline if outline is not None else foot
+    around = nearby_ring(base_outline) & (base_v >= T["forest_ndvi"]) & (base_b >= T["forest_nbr"])
     out = []
     for k in post:
         day = day_number(site.dates[k])
@@ -218,8 +226,18 @@ def compare_radar(site, foot, twins, first_date, as_of):
     live = [t for t in twins if t["disturbed_day"] > day]
     for track, r in site.radar.items():
         pre = usable(r["dates"], r["known"], as_of, before=first_date)
-        post = [k for k in usable(r["dates"], r["known"], as_of) if r["dates"][k] >= first_date][-R["passes"]:]
-        row = {"track": track, "before": len(pre), "after": len(post), "last_date": r["dates"][post[-1]] if post else None}
+        post_all = [k for k in usable(r["dates"], r["known"], as_of) if r["dates"][k] >= first_date]
+        post = post_all[-R["passes"]:]
+        row = {
+            "track": track,
+            "before": len(pre),
+            "after": len(post),
+            "total_after": len(post_all),
+            "last_date": r["dates"][post_all[-1]] if post_all else None,
+            "last_known_at": r["known"][post_all[-1]] if post_all else None,
+            "window_dates": [r["dates"][k] for k in post],
+            "window_known_at": [r["known"][k] for k in post],
+        }
         if len(pre) >= R["min_before"] and len(post) == R["passes"] and len(live) >= T["min_twins"]:
             def change(mask):
                 s = radar_series(r["vh"], mask)
@@ -232,6 +250,9 @@ def compare_radar(site, foot, twins, first_date, as_of):
                 spread = max(1.4826 * float(np.median(np.abs(tw - mid))), R["min_spread_db"])
                 row.update(change_db=round(float(own), 2), twin_change_db=round(float(mid), 2), gap_db=round(float(own - mid), 2),
                            z=round(float((own - mid) / spread), 1), twins=len(tw))
+        row["usable"] = "gap_db" in row
+        row["supports_loss"] = bool(radar_flag(row))
+        row["status"] = "supports_loss" if row["supports_loss"] else ("no_change" if row["usable"] else "not_enough")
         out.append(row)
     return out
 
@@ -268,7 +289,8 @@ def assess(site, foot, first_date, as_of, fires=(), twins=None):
     flags = [optical_flag(r) for r in judged]
     radar = compare_radar(site, forest, twins, first_date, as_of) if forest.any() else []
     r_ok = [r for r in radar if "gap_db" in r]
-    r_flag = any(radar_flag(r) for r in r_ok)
+    r_supporting = [r for r in r_ok if radar_flag(r)]
+    r_flag = bool(r_supporting)
     # Two flagged views out of three in a row settle it, even if crops or weeds green up later.
     settled = any(sum(flags[k:k + 3]) >= 2 for k in range(len(flags)))
     latest = bool(flags) and flags[-1]
@@ -284,7 +306,13 @@ def assess(site, foot, first_date, as_of, fires=(), twins=None):
         "season": {"status": "not_enough" if last is None else "local_change" if flags[-1] else
                    "shared_change" if last["twin_change"] <= -C["season_drop"] else "no_change",
                    "change": last and last["change"], "twin_change": last and last["twin_change"]},
-        "radar": {"status": "not_enough" if not r_ok else "supports_loss" if r_flag else "no_change", "tracks": radar},
+        "radar": {
+            "status": "not_enough" if not r_ok else "supports_loss" if r_flag else "no_change",
+            "supporting_tracks": [r["track"] for r in r_supporting],
+            "latest_supporting_date": max((r["last_date"] for r in r_supporting if r.get("last_date")), default=None),
+            "latest_usable_date": max((r["last_date"] for r in r_ok if r.get("last_date")), default=None),
+            "tracks": radar,
+        },
         "river": {"status": "unknown" if seen_before < .5 else "not_forest_before" if share < C["forest_share"] else
                   "part_forest" if share < .8 else "forest_before", "forest_share": round(share, 2),
                   "past_water_share": round(wet, 2), "water_m": round(float(site.layers["water_m"][foot].min())) if foot.any() else None},
@@ -307,7 +335,9 @@ def assess(site, foot, first_date, as_of, fires=(), twins=None):
     else:
         reading = "not_enough_evidence"
     return {"as_of": as_of, "reading": reading, "twins_used": last["twins"] if last else 0,
+            "twins_total": len(twins),
             "confidence": "low" if len(twins) < T["min_twins"] or len(judged) < 2 else "normal",
+            "outline_ha": round(float(foot.sum()) * .04, 2),
             "forest_ha": round(float(forest.sum()) * .04, 2), "lost_ha": last["lost_ha"] if last else None,
             "first_loss_seen": first_loss, "checks": checks, "optical": rows, "twins": [{k: v for k, v in t.items() if k != "disturbed_day"} for t in twins]}
 

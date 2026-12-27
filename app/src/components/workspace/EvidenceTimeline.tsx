@@ -73,14 +73,24 @@ export function EvidenceTimeline({
       list.push({ date: firstFire.date, label: "Nearby fire detected", kind: "fire" });
     }
     if (activeStep.checks.radar.status === "supports_loss") {
-      const rDate = activeStep.checks.radar.tracks
-        .map((t) => t.last_date)
-        .filter((d): d is string => Boolean(d))
-        .sort()
-        .pop();
+      // Strictly attribute radar confirmation to a track that actually met the engine loss test
+      const rDate =
+        activeStep.checks.radar.latest_supporting_date ??
+        activeStep.checks.radar.tracks
+          .filter(
+            (t) =>
+              t.supports_loss === true ||
+              (typeof t.gap_db === "number" && t.gap_db <= -1.2 && (t.z ?? 0) <= -3)
+          )
+          .map((t) => t.last_date)
+          .filter((d): d is string => Boolean(d))
+          .sort()
+          .pop();
       if (rDate) list.push({ date: rDate, label: "Radar confirms change", kind: "radar" });
     }
+    // Filter review events to the active historical date so later decisions/reopenings don't leak into earlier views
     for (const ev of events) {
+      if (ev.evidence_as_of > asOfDate) continue;
       if (ev.decision_action) {
         const st =
           ev.decision_action === "escalate"

@@ -25,6 +25,7 @@ import {
   formatHumanDate,
 } from "@/lib/plain-language";
 import { withWorkspaceQuery, type WorkspaceMode } from "@/lib/workspace";
+import { useWorkspace } from "@/components/WorkspaceProvider";
 
 interface DecisionSectionProps {
   workspace?: WorkspaceMode;
@@ -99,7 +100,10 @@ export function DecisionSection({
   onDraftDirtyChange,
   onSubmit,
 }: DecisionSectionProps) {
+  const { resetGeneration } = useWorkspace();
   const [selectedAction, setSelectedAction] = useState<DecisionAction | null>(null);
+  const [draftAsOf, setDraftAsOf] = useState<string | null>(null);
+  const [dateChangedNotice, setDateChangedNotice] = useState<string | null>(null);
   const [reasonCode, setReasonCode] = useState("");
   const [note, setNote] = useState("");
   const [reviewerId, setReviewerId] = useState(
@@ -112,6 +116,18 @@ export function DecisionSection({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [savedEvent, setSavedEvent] = useState<ReviewEvent | null>(null);
+
+  // Only annotations available at or before the active evidence checkpoint are eligible to cite
+  const datedAnnotations = useMemo(
+    () =>
+      annotations.filter(
+        (a) =>
+          !a.archived &&
+          a.image_date <= activeStep.as_of &&
+          a.evidence_as_of <= activeStep.as_of
+      ),
+    [annotations, activeStep.as_of]
+  );
 
   const readableCitations = useMemo(
     () => buildReadableEvidenceCitations(caseData, activeStep),
@@ -130,6 +146,42 @@ export function DecisionSection({
         : null,
     [selectedAction, activeStep.reading]
   );
+
+  // Clear local confirmation & draft state immediately after a demo workspace reset
+  useEffect(() => {
+    if (resetGeneration === 0) return;
+    setSavedEvent(null);
+    setSelectedAction(null);
+    setDraftAsOf(null);
+    setDateChangedNotice(null);
+    setNote("");
+    setError(null);
+  }, [resetGeneration]);
+
+  // Bind an open decision draft to its checkpoint: when the timeline date changes,
+  // drop unavailable citations/annotations, recompute the follow-up date, and ask the reviewer to reconfirm.
+  useEffect(() => {
+    if (!selectedAction || !draftAsOf || draftAsOf === activeStep.as_of) return;
+    const prevDate = draftAsOf;
+    const permittedRefIds = new Set(readableCitations.map((c) => c.id));
+    setSelectedRefs((prev) => {
+      const kept = prev.filter((id) => permittedRefIds.has(id));
+      return kept.length > 0
+        ? kept
+        : readableCitations.filter((c) => c.recommended).map((c) => c.id);
+    });
+    const permittedAnnIds = new Set(datedAnnotations.map((a) => a.id));
+    setSelectedAnnIds((prev) => prev.filter((id) => permittedAnnIds.has(id)));
+    const foundReason = getReasonsForAction(selectedAction).find((r) => r.code === reasonCode);
+    if (foundReason?.defaultFollowUpDays) {
+      setNextReviewDate(addDaysIso(activeStep.as_of, foundReason.defaultFollowUpDays));
+    } else if (nextReviewDate && nextReviewDate <= activeStep.as_of) {
+      setNextReviewDate(addDaysIso(activeStep.as_of, 10));
+    }
+    setDateChangedNotice(
+      `Evidence date changed from ${formatHumanDate(prevDate)} to ${formatHumanDate(activeStep.as_of)}. Unavailable citations and map notes were removed and the default check date was updated. Please review and confirm before saving.`
+    );
+  }, [activeStep.as_of, selectedAction, draftAsOf, readableCitations, datedAnnotations, reasonCode, nextReviewDate]);
 
   useEffect(() => {
     if (workspace === "demo") {
@@ -150,6 +202,8 @@ export function DecisionSection({
 
   const chooseAction = (action: DecisionAction) => {
     setSelectedAction(action);
+    setDraftAsOf(activeStep.as_of);
+    setDateChangedNotice(null);
     setSavedEvent(null);
     setError(null);
     const list = getReasonsForAction(action);
@@ -162,7 +216,12 @@ export function DecisionSection({
         : ""
     );
     setSelectedRefs(readableCitations.filter((c) => c.recommended).map((c) => c.id));
-    setSelectedAnnIds(annotations.filter((a) => !a.archived).map((a) => a.id));
+    setSelectedAnnIds(datedAnnotations.map((a) => a.id));
+  };
+
+  const confirmDateChange = () => {
+    setDraftAsOf(activeStep.as_of);
+    setDateChangedNotice(null);
   };
 
   const handleReasonChange = (code: string) => {
@@ -188,6 +247,12 @@ export function DecisionSection({
     e.preventDefault();
     if (!selectedAction) return;
     setError(null);
+    if (draftAsOf && draftAsOf !== activeStep.as_of) {
+      setError(
+        `The reviewed evidence date changed to ${formatHumanDate(activeStep.as_of)}. Click "Confirm for ${formatHumanDate(activeStep.as_of, "short")}" first so citations and dates match.`
+      );
+      return;
+    }
     if (note.trim().length < 10) {
       setError("Please write a short explanation (at least 10 characters) describing what you observed.");
       return;
@@ -196,6 +261,21 @@ export function DecisionSection({
       setError("Please describe what you would expect to see in future clear satellite images.");
       return;
     }
+    if (
+      (selectedAction === "dismiss" || selectedAction === "hold") &&
+      nextReviewDate &&
+      nextReviewDate <= activeStep.as_of
+    ) {
+      setError(
+        `The follow-up check date must be after ${formatHumanDate(activeStep.as_of)}.`
+      );
+      return;
+    }
+
+    const permittedRefIds = new Set(readableCitations.map((c) => c.id));
+    const cleanRefs = selectedRefs.filter((id) => permittedRefIds.has(id));
+    const permittedAnnIds = new Set(datedAnnotations.map((a) => a.id));
+    const cleanAnnIds = selectedAnnIds.filter((id) => permittedAnnIds.has(id));
 
     setSubmitting(true);
     try {
@@ -212,13 +292,15 @@ export function DecisionSection({
         note: note.trim(),
         reviewer_id: reviewerId.trim() || "Reviewer-1",
         evidence_as_of: activeStep.as_of,
-        evidence_refs: selectedRefs,
-        annotation_ids: selectedAnnIds,
+        evidence_refs: cleanRefs,
+        annotation_ids: cleanAnnIds,
         expected_outcome: selectedAction === "escalate" ? null : expectedOutcome.trim(),
         next_review_date: selectedAction === "escalate" ? null : nextReviewDate || null,
       });
       setSavedEvent(ev);
       setSelectedAction(null);
+      setDraftAsOf(null);
+      setDateChangedNotice(null);
       setNote("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your decision.");
@@ -339,6 +421,23 @@ export function DecisionSection({
           onSubmit={handleSubmit}
           className="bg-[var(--bg-page)] border border-[var(--border-strong)] rounded-xl p-4 sm:p-5 space-y-4"
         >
+          {/* Reconfirmation notice when reviewer moves the timeline while a draft is open */}
+          {dateChangedNotice && draftAsOf !== activeStep.as_of && (
+            <div
+              role="alert"
+              className="bg-[#fffbeb] border border-[#f59e0b] rounded-xl p-3.5 text-[13.5px] text-[#78350f] flex flex-wrap items-center justify-between gap-3"
+            >
+              <span>{dateChangedNotice}</span>
+              <button
+                type="button"
+                onClick={confirmDateChange}
+                className="px-3.5 py-1.5 rounded-lg bg-[#92400e] hover:bg-[#78350f] text-white text-[13px] font-semibold shrink-0"
+              >
+                Confirm for {formatHumanDate(activeStep.as_of, "short")}
+              </button>
+            </div>
+          )}
+
           {/* Respectful Discrepancy Notice when decision conflicts with strong evidence */}
           {discrepancy && (
             <div
@@ -458,6 +557,7 @@ export function DecisionSection({
                   <input
                     id="decision-next-date"
                     type="date"
+                    min={addDaysIso(activeStep.as_of, 1)}
                     value={nextReviewDate}
                     onChange={(e) => setNextReviewDate(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-[var(--border-strong)] rounded-lg text-[13.5px]"
@@ -497,13 +597,13 @@ export function DecisionSection({
             </div>
           </div>
 
-          {annotations.length > 0 && (
+          {datedAnnotations.length > 0 && (
             <div className="space-y-1.5">
               <div className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
-                Include your map notes ({selectedAnnIds.length} selected)
+                Include your map notes ({selectedAnnIds.filter((id) => datedAnnotations.some((a) => a.id === id)).length} selected)
               </div>
               <div className="space-y-1.5">
-                {annotations.map((a) => (
+                {datedAnnotations.map((a) => (
                   <label
                     key={a.id}
                     className="flex items-center gap-2.5 text-[13px] bg-white px-3 py-2 rounded-lg border border-[var(--border-soft)] cursor-pointer"
@@ -541,14 +641,18 @@ export function DecisionSection({
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => setSelectedAction(null)}
+                onClick={() => {
+                  setSelectedAction(null);
+                  setDraftAsOf(null);
+                  setDateChangedNotice(null);
+                }}
                 className="px-4 py-2 rounded-xl text-[13.5px] font-medium bg-white border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || Boolean(draftAsOf && draftAsOf !== activeStep.as_of)}
                 className={`px-5 py-2 rounded-xl text-[14px] font-semibold text-white disabled:opacity-50 transition-colors ${
                   selectedAction === "escalate"
                     ? "bg-[var(--status-danger)] hover:bg-[#911c13]"

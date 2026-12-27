@@ -90,12 +90,19 @@ export interface RadarTrackCheck {
   track: string;
   before: number;
   after: number;
+  total_after?: number;
   last_date: string | null;
+  last_known_at?: string | null;
+  window_dates?: string[];
+  window_known_at?: string[];
   change_db?: number;
   twin_change_db?: number;
   gap_db?: number;
   z?: number;
   twins?: number;
+  usable?: boolean;
+  supports_loss?: boolean;
+  status?: "supports_loss" | "no_change" | "not_enough";
 }
 
 export interface EngineChecks {
@@ -113,6 +120,9 @@ export interface EngineChecks {
   };
   radar: {
     status: "supports_loss" | "no_change" | "not_enough";
+    supporting_tracks?: string[];
+    latest_supporting_date?: string | null;
+    latest_usable_date?: string | null;
     tracks: RadarTrackCheck[];
   };
   river: {
@@ -197,14 +207,20 @@ export interface TimelineStep {
   as_of: string;
   reading: EngineReading;
   twins_used: number;
+  twins_total?: number;
   confidence: "normal" | "low";
+  outline_ha?: number;
   forest_ha: number;
   lost_ha: number | null;
   first_loss_seen: string | null;
   checks: EngineChecks;
   outline_date: string;
+  optical?: OpticalEngineRow[];
   optical_count: number;
   last_optical: OpticalEngineRow | null;
+  last_clear_optical?: OpticalEngineRow | null;
+  last_judged_optical?: OpticalEngineRow | null;
+  priority?: PriorityInfo;
 }
 
 export interface RadarSeriesTrack {
@@ -269,7 +285,16 @@ export interface CaseDetail {
     wide_post_image: string;
     wide_post_date: string;
   };
-  outlines: Record<string, { date: string; area_ha: number; geometry: GeoJSONGeometry }>;
+  outlines: Record<
+    string,
+    {
+      date: string;
+      area_ha: number;
+      geometry: GeoJSONGeometry;
+      interior_point?: [number, number] | null;
+      nearby_band_geometry?: GeoJSONGeometry | null;
+    }
+  >;
   nearby_band_geometry: GeoJSONGeometry | null;
   alert_baseline: {
     ndvi: number;
@@ -368,6 +393,7 @@ export interface WatchdogEvidenceItem {
   nearby_lost_ha?: number | null;
   track?: string;
   gap_db?: number | null;
+  supports_loss?: boolean;
   radar_status?: "supports_loss" | "no_change" | "not_enough";
 }
 

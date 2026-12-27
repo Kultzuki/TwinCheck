@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { AlertTriangle, ArrowLeft, RotateCcw } from "lucide-react";
+import { WorkspaceLink } from "@/components/ui/WorkspaceLink";
 
 export default function GlobalError({
   error,
@@ -35,13 +35,13 @@ export default function GlobalError({
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Try again</span>
           </button>
-          <Link
+          <WorkspaceLink
             href="/"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-page)] border border-[var(--border-soft)] text-[var(--ink-primary)] text-[14px] font-medium hover:bg-[var(--bg-subtle)]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Return to alerts queue</span>
-          </Link>
+          </WorkspaceLink>
         </div>
       </div>
     </div>

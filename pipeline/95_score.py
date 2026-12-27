@@ -1,6 +1,8 @@
 """Join frozen predictions to reviewer consensus only after completing all cases."""
+import argparse
 from collections import Counter
 from datetime import date
+from pathlib import Path
 from statistics import median
 import importlib
 import json
@@ -14,13 +16,15 @@ ADDED = {f"CASE-{i:02}":"LOSS" for i in (2,12,14,23,42,50,52,62,66)}
 ADDED["CASE-40"] = "NOT FOREST"
 
 
-def load():
-    bench.freeze()
+def load(out_dir=OUT, verify_freeze=True):
+    out_dir = Path(out_dir)
+    if verify_freeze:
+        bench.freeze(out_dir)
     a,b = json.loads((OUT.parent / "agreement.json").read_text())["answers"]
     rows = []
     for i in range(1,81):
         case = f"CASE-{i:02}"
-        r = json.loads((OUT / (case+".json")).read_text())
+        r = json.loads((out_dir / (case+".json")).read_text())
         assert case == r["case"]
         x,y = a[case]["answer"],b[case]["answer"]
         if r["group"] == "control":
@@ -79,7 +83,15 @@ def table(rows, methods=METHODS):
 
 
 def main():
-    rows = load()
+    parser = argparse.ArgumentParser(description="Score frozen or versioned Phase 3C benchmark predictions.")
+    parser.add_argument("--output-dir", type=Path, default=OUT,
+                        help="Benchmark predictions directory to score.")
+    parser.add_argument("--report", type=Path, default=ROOT / "docs/PHASE3_RESULTS.md",
+                        help="Markdown report output path.")
+    parser.add_argument("--skip-freeze", action="store_true",
+                        help="Score an archived benchmark directory without checking current source hashes.")
+    args = parser.parse_args()
+    rows = load(args.output_dir, verify_freeze=not args.skip_freeze)
     summary = {}
     lines = ["# Phase 3C · 80 reviewed areas", "", "See [the frozen scoring plan](PHASE3_PROTOCOL.md). Each case is scored once per checkpoint. A hit means supported loss against a human loss label. Nonforest and no loss both count as negative. A miss is a negative decision on a loss case. Waiting cases are split by the reference answer.",
              "", "Accuracy, precision, recall and F1 use decided cases only. Coverage shows the share decided. Correct / all counts waiting cases in the denominator. A dash means the rate is undefined. All final results use October 31, 2025.", ""]
@@ -118,8 +130,8 @@ def main():
         e=r["at"]["end"]
         delay=" / ".join(str(x) if x is not None else "—" for x in r["delay"].values())
         lines.append(f'| {r["case"]} | {r["source"]} | {r["label"] or "—"} | {e["basic"]} | {e["twins"]} | {e["reading"]} | {delay} |')
-    write_json(OUT/"scores.json",summary)
-    (ROOT/"docs/PHASE3_RESULTS.md").write_text("\n".join(lines)+"\n")
+    write_json(args.output_dir / "scores.json", summary)
+    args.report.write_text("\n".join(lines) + "\n")
 
 
 if __name__=="__main__":

@@ -6,11 +6,22 @@
   8614380
  ],
  "grid_m": 20,
+ "stack_version": {
+  "file": "MDD-0535.npz",
+  "sha256_16": "f09a2a637c1ebcdc",
+  "size_bytes": 105793713
+ },
+ "outline_twins": {
+  "2025-08-16": [],
+  "2025-09-01": []
+ },
  "final": {
   "as_of": "2025-10-31",
   "reading": "not_forest_before",
   "twins_used": 0,
+  "twins_total": 0,
   "confidence": "low",
+  "outline_ha": 2.52,
   "forest_ha": 0.0,
   "lost_ha": null,
   "first_loss_seen": null,
@@ -29,6 +40,9 @@
    },
    "radar": {
     "status": "not_enough",
+    "supporting_tracks": [],
+    "latest_supporting_date": null,
+    "latest_usable_date": null,
     "tracks": []
    },
    "river": {
@@ -48,14 +62,17 @@
    }
   },
   "optical": [],
-  "twins": []
+  "twins": [],
+  "outline_date": "2025-09-01"
  },
  "timeline": [
   {
    "as_of": "2025-08-16",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -74,6 +91,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -91,13 +111,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-08-19",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -116,6 +144,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -133,13 +164,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-08-21",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -158,6 +197,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -175,13 +217,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-08-23",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -200,6 +250,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -217,13 +270,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-08-26",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -242,6 +303,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -259,13 +323,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-08-31",
    "reading": "not_enough_evidence",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 0.04,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -284,6 +356,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -301,13 +376,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-08-16",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-01",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -326,6 +409,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -343,13 +429,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-05",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -368,6 +462,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -385,13 +482,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-10",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -410,6 +515,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -427,13 +535,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-12",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -452,6 +568,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -469,13 +588,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-15",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -494,6 +621,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -511,13 +641,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-16",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -536,6 +674,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -553,13 +694,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-18",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -578,6 +727,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -595,13 +747,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-20",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -620,6 +780,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -637,13 +800,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-22",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -662,6 +833,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -679,13 +853,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-24",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -704,6 +886,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -721,13 +906,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-26",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -746,6 +939,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -763,13 +959,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-27",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -788,6 +992,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -805,13 +1012,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-28",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -830,6 +1045,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -847,13 +1065,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-09-30",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -872,6 +1098,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -889,13 +1118,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-01",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -914,6 +1151,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -931,13 +1171,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-03",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -956,6 +1204,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -973,13 +1224,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-05",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -998,6 +1257,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1015,13 +1277,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-06",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1040,6 +1310,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1057,13 +1330,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-10",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1082,6 +1363,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1099,13 +1383,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-12",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1124,6 +1416,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1141,13 +1436,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-18",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1166,6 +1469,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1183,13 +1489,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-20",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1208,6 +1522,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1225,13 +1542,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-22",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1250,6 +1575,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1267,13 +1595,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-25",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1292,6 +1628,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1309,13 +1648,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-30",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1334,6 +1681,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1351,13 +1701,21 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   },
   {
    "as_of": "2025-10-31",
    "reading": "not_forest_before",
    "twins_used": 0,
+   "twins_total": 0,
    "confidence": "low",
+   "outline_ha": 2.52,
    "forest_ha": 0.0,
    "lost_ha": null,
    "first_loss_seen": null,
@@ -1376,6 +1734,9 @@
     },
     "radar": {
      "status": "not_enough",
+     "supporting_tracks": [],
+     "latest_supporting_date": null,
+     "latest_usable_date": null,
      "tracks": []
     },
     "river": {
@@ -1393,7 +1754,13 @@
      "status": "none_seen",
      "count": 0
     }
-   }
+   },
+   "optical": [],
+   "outline_date": "2025-09-01",
+   "optical_count": 0,
+   "last_optical": null,
+   "last_clear_optical": null,
+   "last_judged_optical": null
   }
  ]
 }

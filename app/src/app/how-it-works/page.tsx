@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +10,7 @@ import {
   Trees,
 } from "lucide-react";
 import { HowItWorksActions } from "@/components/tour/HowItWorksActions";
+import { WorkspaceLink } from "@/components/ui/WorkspaceLink";
 
 const EXAMPLES = [
   {
@@ -80,13 +80,13 @@ export default function HowItWorksPage() {
   return (
     <div className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       <header className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-6 sm:p-7 space-y-3">
-        <Link
+        <WorkspaceLink
           href="/"
           className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--brand-forest)] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to forest alerts</span>
-        </Link>
+        </WorkspaceLink>
         <h1 className="text-[26px] sm:text-[32px] font-semibold tracking-tight text-[var(--ink-primary)] leading-tight">
           How TwinCheck works
         </h1>
@@ -207,7 +207,7 @@ export default function HowItWorksPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {EXAMPLES.map((ex) => (
-            <Link
+            <WorkspaceLink
               key={ex.id}
               href={`/cases/${ex.id}`}
               className="group bg-[var(--bg-page)] border border-[var(--border-soft)] hover:border-[var(--brand-forest)] rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors"
@@ -228,7 +228,7 @@ export default function HowItWorksPage() {
                 <span>Inspect {ex.id}</span>
                 <ArrowRight className="w-4 h-4" />
               </span>
-            </Link>
+            </WorkspaceLink>
           ))}
         </div>
       </section>

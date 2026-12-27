@@ -22,8 +22,30 @@ export const WATCHDOG_RULE_VERSION = "watchdog-rules/1.0";
 /** Scientific thresholds reused directly from pipeline/config.json (never invented here). */
 const MIN_CLEAR_FRACTION = 0.7;
 const MIN_MATCHED_TWINS = 5;
-const NEARBY_LOSS_HA_THRESHOLD = 0.2;
-const AREA_GROWTH_HA_THRESHOLD = 0.2;
+/** Area comparisons use integer hundredths of a hectare (0.01 ha units) to avoid binary float drift. */
+const NEARBY_LOSS_HUNDREDTHS = 20; // 0.20 ha
+const AREA_GROWTH_HUNDREDTHS = 20; // 0.20 ha
+
+function toHundredthsHa(ha: number): number {
+  return Math.round(ha * 100);
+}
+
+function trackSupportsLoss(tr: RadarTrackCheck): boolean {
+  if (typeof tr.supports_loss === "boolean") return tr.supports_loss;
+  return (
+    typeof tr.gap_db === "number" &&
+    tr.gap_db <= -1.2 &&
+    typeof tr.z === "number" &&
+    tr.z <= -3
+  );
+}
+
+function getTrackStatus(tr: RadarTrackCheck): "supports_loss" | "no_change" | "not_enough" {
+  if (tr.status) return tr.status;
+  if (trackSupportsLoss(tr)) return "supports_loss";
+  if (typeof tr.gap_db === "number") return "no_change";
+  return "not_enough";
+}
 
 export interface WatchdogRuleSpec {
   reason_code: string;
@@ -244,10 +266,25 @@ function getStepAtOrBefore(timeline: TimelineStep[], isoDate: string): TimelineS
   return timeline[0] ?? null;
 }
 
-function getRadarTrackSignatureMap(tracks: RadarTrackCheck[]): Map<string, { after: number; last_date: string | null }> {
-  const map = new Map<string, { after: number; last_date: string | null }>();
+interface TrackSignature {
+  after: number;
+  total_after: number;
+  last_date: string | null;
+  last_known_at: string | null;
+  window_sig: string;
+}
+
+function getRadarTrackSignatureMap(tracks: RadarTrackCheck[]): Map<string, TrackSignature> {
+  const map = new Map<string, TrackSignature>();
   for (const t of tracks) {
-    map.set(t.track, { after: t.after, last_date: t.last_date });
+    const winSig = `${(t.window_dates ?? []).join(",")}|${(t.window_known_at ?? []).join(",")}`;
+    map.set(t.track, {
+      after: t.after,
+      total_after: t.total_after ?? t.after,
+      last_date: t.last_date,
+      last_known_at: t.last_known_at ?? null,
+      window_sig: winSig,
+    });
   }
   return map;
 }
@@ -280,101 +317,166 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
   const currentNearbyLostHa = currentStep?.checks.nearby.lost_ha ?? null;
   const currentTwinsUsed = currentStep?.twins_used ?? 0;
 
-  const baselineLostHa = baselineStep?.lost_ha ?? 0;
-  const baselineNearbyLostHa = baselineStep?.checks.nearby.lost_ha ?? 0;
+  const baselineLostHaNullable = baselineStep?.lost_ha ?? null;
+  const baselineNearbyLostHaNullable = baselineStep?.checks.nearby.lost_ha ?? null;
   const baselineClearViews = baselineStep?.checks.cloud.clear_views ?? 0;
   const currentClearViews = currentStep?.checks.cloud.clear_views ?? 0;
 
   const spec = getRuleSpec(reasonCode);
 
-  // Strict eligibility: only timeline steps strictly AFTER baseline_as_of and <= evaluationAsOf
-  const eligibleSteps = caseData.timeline.filter(
-    (s) => s.as_of > baselineAsOf && s.as_of <= evaluationAsOf
+  // Strict dated optical rows: prefer currentStep.optical (computed against the exact dated outline & twins)
+  // so early growing outlines never inherit measurements from a later outline.
+  // An observation is newly available after baselineAsOf if its acquisition OR publication date is > baselineAsOf
+  // (handling passes acquired on baselineAsOf that were not published until the next day).
+  const baselineOpticalDates = new Set(
+    (baselineStep?.optical ?? [])
+      .filter((r) => r.known_at.slice(0, 10) <= baselineAsOf)
+      .map((r) => r.date)
   );
+  const datedOpticalRows = currentStep?.optical
+    ? currentStep.optical.filter((r) => {
+        const knownDate = r.known_at.slice(0, 10);
+        const newlyAvailable =
+          knownDate > baselineAsOf || (r.date > baselineAsOf && !baselineOpticalDates.has(r.date));
+        return newlyAvailable && r.date <= evaluationAsOf && knownDate <= evaluationAsOf;
+      })
+    : null;
 
-  // Inspect underlying optical observations strictly after baseline and known by evaluationAsOf
   const postBaselineObs: ObservationAsset[] = caseData.observations.filter(
     (o) =>
-      o.date > baselineAsOf &&
+      (o.known_date > baselineAsOf || o.date > baselineAsOf) &&
       o.date <= evaluationAsOf &&
       o.known_date <= evaluationAsOf
   );
-
-  // Build lookup of optical engine rows from eligible timeline steps (for twin count / gap / z)
-  const opticalRowByDate = new Map<string, NonNullable<TimelineStep["last_optical"]>>();
-  for (const s of eligibleSteps) {
-    if (s.last_optical && s.last_optical.date > baselineAsOf && s.last_optical.date <= evaluationAsOf) {
-      opticalRowByDate.set(s.last_optical.date, s.last_optical);
-    }
-  }
 
   const newUsableOpticalDates: string[] = [];
   const newCloudyOpticalDates: string[] = [];
   const excludedObservations: Array<{ date: string; kind: "optical" | "radar"; reason: string }> = [];
   const eligibleEvidenceItems: WatchdogEvidenceItem[] = [];
 
-  for (const obs of postBaselineObs) {
-    const engineRow = opticalRowByDate.get(obs.date);
-    const clearFrac = engineRow ? engineRow.clear : obs.clear;
-    const twinsCount = engineRow ? engineRow.twins : 0;
-
-    if (!obs.usable || clearFrac < MIN_CLEAR_FRACTION) {
-      newCloudyOpticalDates.push(obs.date);
-      excludedObservations.push({
-        date: obs.date,
+  if (datedOpticalRows !== null) {
+    for (const row of datedOpticalRows) {
+      const clearFrac = row.clear;
+      const twinsCount = row.twins;
+      if (clearFrac < MIN_CLEAR_FRACTION) {
+        newCloudyOpticalDates.push(row.date);
+        excludedObservations.push({
+          date: row.date,
+          kind: "optical",
+          reason: `Cloudy or obscured view (${Math.round(clearFrac * 100)}% clear; requires at least 70% clear).`,
+        });
+        continue;
+      }
+      if (twinsCount < MIN_MATCHED_TWINS || typeof row.gap !== "number") {
+        excludedObservations.push({
+          date: row.date,
+          kind: "optical",
+          reason: `Clear view (${Math.round(clearFrac * 100)}% clear) but only ${twinsCount} matched nearby forests were clear (requires at least ${MIN_MATCHED_TWINS}).`,
+        });
+        continue;
+      }
+      newUsableOpticalDates.push(row.date);
+      eligibleEvidenceItems.push({
         kind: "optical",
-        reason: `Cloudy or obscured view (${Math.round(clearFrac * 100)}% clear; requires at least 70% clear).`,
+        date: row.date,
+        known_date: row.known_at.slice(0, 10),
+        usable: true,
+        clear: clearFrac,
+        twins: twinsCount,
+        gap: row.gap ?? null,
+        z: row.z ?? null,
+        lost_ha: row.lost_ha ?? null,
+        nearby_lost_ha: row.nearby_lost_ha ?? null,
       });
-      continue;
     }
+  } else {
+    // Fallback for legacy case bundles lacking step.optical
+    const eligibleSteps = caseData.timeline.filter(
+      (s) => s.as_of > baselineAsOf && s.as_of <= evaluationAsOf
+    );
+    const opticalRowByDate = new Map<string, NonNullable<TimelineStep["last_optical"]>>();
+    for (const s of eligibleSteps) {
+      if (s.last_optical && s.last_optical.date > baselineAsOf && s.last_optical.date <= evaluationAsOf) {
+        opticalRowByDate.set(s.last_optical.date, s.last_optical);
+      }
+    }
+    for (const obs of postBaselineObs) {
+      const engineRow = opticalRowByDate.get(obs.date);
+      const clearFrac = engineRow ? engineRow.clear : obs.clear;
+      const twinsCount = engineRow ? engineRow.twins : 0;
 
-    // Even if clear, check if engine had enough matched twins when an optical row exists
-    if (engineRow && engineRow.twins < MIN_MATCHED_TWINS && engineRow.gap === undefined) {
-      excludedObservations.push({
-        date: obs.date,
+      if (!obs.usable || clearFrac < MIN_CLEAR_FRACTION) {
+        newCloudyOpticalDates.push(obs.date);
+        excludedObservations.push({
+          date: obs.date,
+          kind: "optical",
+          reason: `Cloudy or obscured view (${Math.round(clearFrac * 100)}% clear; requires at least 70% clear).`,
+        });
+        continue;
+      }
+
+      if (engineRow && (engineRow.twins < MIN_MATCHED_TWINS || engineRow.gap === undefined)) {
+        excludedObservations.push({
+          date: obs.date,
+          kind: "optical",
+          reason: `Clear view (${Math.round(clearFrac * 100)}% clear) but only ${engineRow.twins} matched nearby forests were clear (requires at least ${MIN_MATCHED_TWINS}).`,
+        });
+        continue;
+      }
+
+      newUsableOpticalDates.push(obs.date);
+      eligibleEvidenceItems.push({
         kind: "optical",
-        reason: `Clear view (${Math.round(clearFrac * 100)}% clear) but only ${engineRow.twins} matched nearby forests were clear (requires at least ${MIN_MATCHED_TWINS}).`,
+        date: obs.date,
+        known_date: obs.known_date,
+        usable: true,
+        clear: clearFrac,
+        twins: twinsCount,
+        gap: engineRow?.gap ?? null,
+        z: engineRow?.z ?? null,
+        lost_ha: engineRow?.lost_ha ?? null,
+        nearby_lost_ha: engineRow?.nearby_lost_ha ?? null,
       });
-      continue;
     }
-
-    newUsableOpticalDates.push(obs.date);
-    eligibleEvidenceItems.push({
-      kind: "optical",
-      date: obs.date,
-      known_date: obs.known_date,
-      usable: true,
-      clear: clearFrac,
-      twins: twinsCount,
-      gap: engineRow?.gap ?? null,
-      z: engineRow?.z ?? null,
-      lost_ha: engineRow?.lost_ha ?? null,
-      nearby_lost_ha: engineRow?.nearby_lost_ha ?? null,
-    });
   }
 
-  // Inspect radar: identify genuinely new eligible radar passes after baseline
+  // Inspect radar: detect genuinely new post-baseline passes even beyond the 3-pass rolling window
   const baselineTracks = getRadarTrackSignatureMap(baselineStep?.checks.radar.tracks ?? []);
   const currentTracks = currentStep?.checks.radar.tracks ?? [];
   const newRadarDatesSet = new Set<string>();
 
   for (const tr of currentTracks) {
     const prev = baselineTracks.get(tr.track);
-    const hasNewPass =
-      tr.after > (prev?.after ?? 0) &&
+    const curTotal = tr.total_after ?? tr.after;
+    const prevTotal = prev?.total_after ?? 0;
+    const curWinSig = `${(tr.window_dates ?? []).join(",")}|${(tr.window_known_at ?? []).join(",")}`;
+    const prevWinSig = prev?.window_sig ?? "";
+
+    // Resolve known_date via track metadata or radar_series before deciding availability
+    const seriesTrack = caseData.radar_series.find((rs) => rs.track === tr.track);
+    const matchingPt = tr.last_date
+      ? seriesTrack?.points.find((p) => p.date === tr.last_date)
+      : undefined;
+    const knownDate =
+      tr.last_known_at?.slice(0, 10) ?? matchingPt?.known_date ?? evaluationAsOf;
+
+    const isAfterBaseline =
       Boolean(tr.last_date) &&
-      tr.last_date! > baselineAsOf &&
-      tr.last_date! <= evaluationAsOf;
+      tr.last_date! <= evaluationAsOf &&
+      (tr.last_date! > baselineAsOf || knownDate > baselineAsOf);
+
+    const hasNewPass =
+      isAfterBaseline &&
+      (curTotal > prevTotal ||
+        tr.last_date !== (prev?.last_date ?? null) ||
+        (curWinSig !== "|" && curWinSig !== prevWinSig));
 
     if (hasNewPass && tr.last_date) {
-      // Verify known_date via radar_series if available (strict anti-leakage)
-      const seriesTrack = caseData.radar_series.find((rs) => rs.track === tr.track);
-      const matchingPt = seriesTrack?.points.find((p) => p.date === tr.last_date);
-      if (matchingPt && matchingPt.known_date > evaluationAsOf) {
+      if (knownDate > evaluationAsOf) {
         excludedObservations.push({
           date: tr.last_date,
           kind: "radar",
-          reason: `Radar pass acquired ${tr.last_date} was not produced until ${matchingPt.known_date}.`,
+          reason: `Radar pass acquired ${tr.last_date} was not produced until ${knownDate}.`,
         });
         continue;
       }
@@ -388,17 +490,21 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
         continue;
       }
 
+      const tSupportsLoss = trackSupportsLoss(tr);
+      const tStatus = getTrackStatus(tr);
+
       newRadarDatesSet.add(tr.last_date);
       eligibleEvidenceItems.push({
         kind: "radar",
         date: tr.last_date,
-        known_date: matchingPt?.known_date ?? evaluationAsOf,
+        known_date: knownDate,
         usable: true,
         track: tr.track,
         gap_db: tr.gap_db ?? null,
         z: tr.z ?? null,
         twins: tr.twins,
-        radar_status: currentStep?.checks.radar.status ?? "not_enough",
+        supports_loss: tSupportsLoss,
+        radar_status: tStatus,
       });
     }
   }
@@ -408,7 +514,9 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
   const hasNewUsableRadar = newRadarDates.length > 0;
   const hasAnyNewUsableEvidence = hasNewUsableOptical || hasNewUsableRadar;
   const hasAnyPostBaselineActivity =
-    postBaselineObs.length > 0 || newRadarDates.length > 0 || excludedObservations.length > 0;
+    (datedOpticalRows ? datedOpticalRows.length > 0 : postBaselineObs.length > 0) ||
+    newRadarDates.length > 0 ||
+    excludedObservations.length > 0;
 
   // Deterministic fingerprint for idempotency / duplicate-reopen prevention
   const evidenceFingerprint = [
@@ -530,7 +638,7 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     });
   }
 
-  // Useful shared metrics for reason-specific evaluation
+  // Useful shared metrics for reason-specific evaluation (using exact integer hundredths of a hectare)
   const opticalItems = eligibleEvidenceItems.filter((i) => i.kind === "optical");
   const latestUsableDate =
     [...newUsableOpticalDates, ...newRadarDates].sort().pop() ?? evaluationAsOf;
@@ -540,12 +648,27 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
   const cloudStatus = currentStep?.checks.cloud.status ?? "no_view";
   const riverStatus = currentStep?.checks.river.status ?? "unknown";
   const nearbyStatus = currentStep?.checks.nearby.status ?? "not_enough";
-  const lostHaGrowth = (currentLostHa ?? 0) - baselineLostHa;
-  const nearbyHaGrowth = (currentNearbyLostHa ?? 0) - baselineNearbyLostHa;
+
+  const insideGrowthHundredths =
+    baselineLostHaNullable !== null && currentLostHa !== null
+      ? toHundredthsHa(currentLostHa) - toHundredthsHa(baselineLostHaNullable)
+      : null;
+  const nearbyGrowthHundredths =
+    baselineNearbyLostHaNullable !== null && currentNearbyLostHa !== null
+      ? toHundredthsHa(currentNearbyLostHa) - toHundredthsHa(baselineNearbyLostHaNullable)
+      : null;
+  const insideGrewByThreshold =
+    insideGrowthHundredths !== null && insideGrowthHundredths >= AREA_GROWTH_HUNDREDTHS;
+  const nearbyGrewByThreshold =
+    nearbyGrowthHundredths !== null && nearbyGrowthHundredths >= AREA_GROWTH_HUNDREDTHS;
+
+  // For non-forest / river / agricultural dismissals: new adjacent clearing (>=0.20 ha growth,
+  // or first-ever >=0.20 ha nearby measurement when no baseline nearby area existed).
   const newSignificantNearbyLoss =
     nearbyStatus === "loss_beside_alert" &&
-    (currentNearbyLostHa ?? 0) >= NEARBY_LOSS_HA_THRESHOLD &&
-    (baselineNearbyLostHa < NEARBY_LOSS_HA_THRESHOLD || nearbyHaGrowth >= AREA_GROWTH_HA_THRESHOLD);
+    currentNearbyLostHa !== null &&
+    toHundredthsHa(currentNearbyLostHa) >= NEARBY_LOSS_HUNDREDTHS &&
+    (baselineNearbyLostHaNullable === null || nearbyGrewByThreshold);
 
   const usableSummaryText = [
     hasNewUsableOptical
@@ -571,24 +694,32 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     const isDecisive = decisiveReadings.includes(currentReading);
 
     if (reasonCode === "insufficient_imagery") {
-      // Wake up when we now have multiple clear views (enough_views) OR a decisive reading
-      if (isDecisive || (hasNewUsableOptical && cloudStatus === "enough_views" && currentTwinsUsed >= MIN_MATCHED_TWINS)) {
+      const metClearViews =
+        hasNewUsableOptical &&
+        cloudStatus === "enough_views" &&
+        currentTwinsUsed >= MIN_MATCHED_TWINS;
+      if (metClearViews || isDecisive) {
+        const headline = metClearViews
+          ? "New clear satellite images are ready for your review"
+          : "New satellite evidence reached a decisive reading";
+        const whyText = metClearViews
+          ? "Enough clear satellite views have now arrived to revisit your hold and make a grounded decision."
+          : `New usable observations (${usableSummaryText}) brought the evidence to a decisive reading ("${PLAIN_READING[currentReading].shortLabel}"), even without additional multi-view optical passes.`;
         return buildResult({
           outcome: "case_reopened",
           monitoring_state: "reopened",
           should_reopen: true,
           needs_another_check: false,
           triggering_evidence: eligibleEvidenceItems,
-          plain_headline: "New clear satellite images are ready for your review",
+          plain_headline: headline,
           plain_summary: `You placed this alert on hold on ${formatHumanDate(baselineAsOf)} due to limited clear imagery. Through ${formatHumanDate(evaluationAsOf)}, ${usableSummaryText} arrived, and the evidence now reads "${PLAIN_READING[currentReading].shortLabel}".`,
           what_changed: `${usableSummaryText} became available. ${
             currentLostHa !== null && currentLostHa > 0
               ? `Satellite comparisons now measure about ${currentLostHa.toFixed(2)} ha of vegetation loss inside the outline.`
               : `The satellite evidence is now "${PLAIN_READING[currentReading].label}".`
           }`,
-          why_outcome:
-            "Enough clear satellite views have now arrived to revisit your hold and make a grounded decision.",
-          scientific_explanation: `Hold (${reasonCode}) satisfied as of ${evaluationAsOf}: ${usableSummaryText}, clear_views=${currentClearViews} (${cloudStatus}), twins_used=${currentTwinsUsed}, reading=${currentReading}, lost_ha=${currentLostHa ?? "n/a"}.`,
+          why_outcome: whyText,
+          scientific_explanation: `Hold (${reasonCode}) satisfied as of ${evaluationAsOf} via ${metClearViews ? "enough_clear_optical_views" : "decisive_reading"}: ${usableSummaryText}, clear_views=${currentClearViews} (${cloudStatus}), twins_used=${currentTwinsUsed}, reading=${currentReading}, lost_ha=${currentLostHa ?? "n/a"}.`,
         });
       }
 
@@ -609,7 +740,7 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     if (reasonCode === "single_observation_only") {
       const hasConfirmingPass =
         isDecisive ||
-        (newClearOpticalCount >= 1 && cloudStatus === "enough_views") ||
+        (hasNewUsableOptical && newClearOpticalCount >= 1 && cloudStatus === "enough_views") ||
         (hasNewUsableRadar && radarStatus === "supports_loss");
       if (hasConfirmingPass) {
         return buildResult({
@@ -640,18 +771,34 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     }
 
     if (reasonCode === "insufficient_twins") {
-      if (isDecisive || (hasNewUsableOptical && currentTwinsUsed >= MIN_MATCHED_TWINS && currentReading !== "not_enough_evidence")) {
+      const metTwinGate =
+        hasNewUsableOptical &&
+        currentTwinsUsed >= MIN_MATCHED_TWINS &&
+        currentReading !== "not_enough_evidence";
+      if (metTwinGate || isDecisive) {
+        const headline = metTwinGate
+          ? "Enough nearby comparison forests are now clear to review"
+          : "New satellite evidence reached a decisive reading";
+        const summary = metTwinGate
+          ? `On ${formatHumanDate(baselineAsOf)}, too few nearby forests could be compared. Through ${formatHumanDate(evaluationAsOf)}, ${currentTwinsUsed} matched nearby forests are now available ("${PLAIN_READING[currentReading].shortLabel}").`
+          : `On ${formatHumanDate(baselineAsOf)}, this alert was held due to insufficient comparison forests. Through ${formatHumanDate(evaluationAsOf)}, ${usableSummaryText} reached a decisive reading ("${PLAIN_READING[currentReading].shortLabel}") with ${currentTwinsUsed} matched comparison forest${currentTwinsUsed === 1 ? "" : "s"}.`;
+        const whatChanged = metTwinGate
+          ? `${usableSummaryText} now includes ${currentTwinsUsed} clear matched comparison forests.`
+          : `${usableSummaryText} updated the reading to "${PLAIN_READING[currentReading].shortLabel}" (${currentTwinsUsed} matched comparison forest${currentTwinsUsed === 1 ? "" : "s"} used).`;
+        const whyOutcome = metTwinGate
+          ? "Comparison forest quality now meets the minimum 5-forest threshold for a reliable review."
+          : `The alert reached a decisive classification ("${PLAIN_READING[currentReading].shortLabel}") without requiring 5 matched comparison forests.`;
         return buildResult({
           outcome: "case_reopened",
           monitoring_state: "reopened",
           should_reopen: true,
           needs_another_check: false,
           triggering_evidence: eligibleEvidenceItems,
-          plain_headline: "Enough nearby comparison forests are now clear to review",
-          plain_summary: `On ${formatHumanDate(baselineAsOf)}, too few nearby forests could be compared. Through ${formatHumanDate(evaluationAsOf)}, ${currentTwinsUsed} matched nearby forests are now available ("${PLAIN_READING[currentReading].shortLabel}").`,
-          what_changed: `${usableSummaryText} now includes ${currentTwinsUsed} clear matched comparison forests.`,
-          why_outcome: "Comparison forest quality now meets the minimum threshold for a reliable review.",
-          scientific_explanation: `Hold (${reasonCode}) satisfied as of ${evaluationAsOf}: twins_used=${currentTwinsUsed} (>=${MIN_MATCHED_TWINS}), reading=${currentReading}.`,
+          plain_headline: headline,
+          plain_summary: summary,
+          what_changed: whatChanged,
+          why_outcome: whyOutcome,
+          scientific_explanation: `Hold (${reasonCode}) satisfied as of ${evaluationAsOf} via ${metTwinGate ? "twin_threshold_met" : "decisive_reading"}: twins_used=${currentTwinsUsed} (min=${MIN_MATCHED_TWINS}), reading=${currentReading}.`,
         });
       }
       return buildResult({
@@ -700,24 +847,68 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     }
 
     // cause_unclear_hold (and fallback for any other hold reason)
-    const expanded = lostHaGrowth >= AREA_GROWTH_HA_THRESHOLD || newSignificantNearbyLoss;
+    // Strict separation:
+    // 1. Measured growth >= 0.20 ha requires a known (non-null) baseline area.
+    // 2. Escalation to loss_supported is evaluated separately.
+    // 3. First-time area measurements from a null baseline are explained honestly as new baseline
+    //    information rather than fabricated "growth".
+    const measuredExpansion = insideGrewByThreshold || nearbyGrewByThreshold;
     const escalatedToLoss =
       currentReading === "loss_supported" && baselineReading !== "loss_supported";
-    if (expanded || escalatedToLoss) {
+    const firstMeasurementOnly =
+      (baselineLostHaNullable === null && currentLostHa !== null) ||
+      (baselineNearbyLostHaNullable === null && currentNearbyLostHa !== null);
+
+    const insideGrowthStr =
+      insideGrowthHundredths !== null ? `${(insideGrowthHundredths / 100).toFixed(2)} ha` : "n/a (unmeasured baseline)";
+    const nearbyGrowthStr =
+      nearbyGrowthHundredths !== null ? `${(nearbyGrowthHundredths / 100).toFixed(2)} ha` : "n/a (unmeasured baseline)";
+
+    if (measuredExpansion || escalatedToLoss) {
+      const growthParts: string[] = [];
+      if (insideGrewByThreshold && insideGrowthHundredths !== null && baselineLostHaNullable !== null && currentLostHa !== null) {
+        growthParts.push(
+          `inside-outline loss grew by +${(insideGrowthHundredths / 100).toFixed(2)} ha (${baselineLostHaNullable.toFixed(2)} → ${currentLostHa.toFixed(2)} ha)`
+        );
+      }
+      if (nearbyGrewByThreshold && nearbyGrowthHundredths !== null && baselineNearbyLostHaNullable !== null && currentNearbyLostHa !== null) {
+        growthParts.push(
+          `nearby 100 m loss grew by +${(nearbyGrowthHundredths / 100).toFixed(2)} ha (${baselineNearbyLostHaNullable.toFixed(2)} → ${currentNearbyLostHa.toFixed(2)} ha)`
+        );
+      }
       return buildResult({
         outcome: "case_reopened",
         monitoring_state: "reopened",
         should_reopen: true,
         needs_another_check: false,
         triggering_evidence: eligibleEvidenceItems,
-        plain_headline: "Affected area grew or loss evidence strengthened",
-        plain_summary: `You placed this alert on hold on ${formatHumanDate(baselineAsOf)} because the cause was unclear. Subsequent imagery through ${formatHumanDate(evaluationAsOf)} shows stronger or expanded vegetation loss.`,
-        what_changed: expanded
-          ? `Measured vegetation loss expanded (${currentLostHa?.toFixed(2) ?? "0.00"} ha inside, ${currentNearbyLostHa?.toFixed(2) ?? "0.00"} ha nearby).`
-          : `New usable imagery (${usableSummaryText}) strengthened the reading from "${PLAIN_READING[baselineReading].shortLabel}" to "${PLAIN_READING[currentReading].shortLabel}".`,
-        why_outcome:
-          "Because the change expanded or became more strongly supported, human review is recommended again.",
-        scientific_explanation: `Hold (${reasonCode}) triggered as of ${evaluationAsOf}: lost_ha_growth=${lostHaGrowth.toFixed(2)}, nearby_ha_growth=${nearbyHaGrowth.toFixed(2)}, reading=${baselineReading}->${currentReading}.`,
+        plain_headline: measuredExpansion
+          ? "Measured vegetation loss expanded by at least 0.20 ha"
+          : "Loss evidence strengthened to sustained forest loss",
+        plain_summary: measuredExpansion
+          ? `You placed this alert on hold on ${formatHumanDate(baselineAsOf)} because the cause was unclear. Subsequent imagery through ${formatHumanDate(evaluationAsOf)} shows measurable expansion (${growthParts.join(" and ")}).`
+          : `You placed this alert on hold on ${formatHumanDate(baselineAsOf)} because the cause was unclear. Subsequent imagery through ${formatHumanDate(evaluationAsOf)} strengthened the reading from "${PLAIN_READING[baselineReading].shortLabel}" to "${PLAIN_READING[currentReading].shortLabel}".`,
+        what_changed: measuredExpansion
+          ? `${usableSummaryText} showed ${growthParts.join(" and ")}.`
+          : `New usable imagery (${usableSummaryText}) strengthened the reading from "${PLAIN_READING[baselineReading].shortLabel}" to "${PLAIN_READING[currentReading].shortLabel}" (${currentLostHa !== null ? `${currentLostHa.toFixed(2)} ha inside` : "loss supported"}).`,
+        why_outcome: measuredExpansion
+          ? "Measured loss grew by at least 0.20 ha relative to the saved baseline, warranting human reconsideration."
+          : "Evidence escalated to sustained forest loss, warranting human reconsideration.",
+        scientific_explanation: `Hold (${reasonCode}) triggered as of ${evaluationAsOf} via ${measuredExpansion ? "measured_growth>=0.20ha" : "escalated_to_loss_supported"}: inside_growth=${insideGrowthStr}, nearby_growth=${nearbyGrowthStr}, reading=${baselineReading}->${currentReading}.`,
+      });
+    }
+
+    if (firstMeasurementOnly) {
+      return buildResult({
+        outcome: "more_evidence_required",
+        monitoring_state: "more_evidence_required",
+        should_reopen: false,
+        needs_another_check: true,
+        plain_headline: "First area measurement recorded — awaiting confirmation or expansion",
+        plain_summary: `No area measurement was available at your ${formatHumanDate(baselineAsOf)} hold. New imagery (${usableSummaryText}) provides a first measurement (${currentLostHa !== null ? `${currentLostHa.toFixed(2)} ha inside` : "unmeasured inside"}${currentNearbyLostHa !== null ? `, ${currentNearbyLostHa.toFixed(2)} ha nearby` : ""}), with reading "${PLAIN_READING[currentReading].shortLabel}".`,
+        what_changed: `First area measurement recorded (${currentLostHa !== null ? `${currentLostHa.toFixed(2)} ha inside` : "unmeasured inside"}, ${currentNearbyLostHa !== null ? `${currentNearbyLostHa.toFixed(2)} ha nearby` : "unmeasured nearby"}). Because no baseline area was measured on ${formatHumanDate(baselineAsOf)}, this is new baseline information rather than measured growth.`,
+        why_outcome: "A first measurement below sustained loss does not by itself prove 0.20 ha of growth; Watchdog waits for sustained loss or measurable expansion.",
+        scientific_explanation: `Hold (${reasonCode}) as of ${evaluationAsOf}: first measurement after null baseline (inside=${currentLostHa ?? "null"}, nearby=${currentNearbyLostHa ?? "null"}), reading=${baselineReading}->${currentReading}.`,
       });
     }
 
@@ -726,11 +917,11 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
       monitoring_state: "expectation_supported",
       should_reopen: false,
       needs_another_check: true,
-      plain_headline: "No expansion detected in newer imagery",
-      plain_summary: `New usable imagery (${usableSummaryText}) shows no significant expansion of the affected area through ${formatHumanDate(evaluationAsOf)}.`,
-      what_changed: `${usableSummaryText} arrived; affected area remained stable (${currentLostHa?.toFixed(2) ?? "0.00"} ha).`,
-      why_outcome: "No expansion threshold was crossed, so the alert remains on hold.",
-      scientific_explanation: `Hold (${reasonCode}) as of ${evaluationAsOf}: lost_ha=${currentLostHa ?? "n/a"}, growth=${lostHaGrowth.toFixed(2)} ha, reading=${currentReading}.`,
+      plain_headline: "No expansion of 0.20 ha or more detected in newer imagery",
+      plain_summary: `New usable imagery (${usableSummaryText}) shows no expansion of 0.20 ha or more through ${formatHumanDate(evaluationAsOf)}.`,
+      what_changed: `${usableSummaryText} arrived; measured change remained below the 0.20 ha growth threshold (inside: ${insideGrowthStr}, nearby: ${nearbyGrowthStr}).`,
+      why_outcome: "Neither inside nor nearby loss grew by 0.20 ha or more, and the reading did not escalate to sustained loss.",
+      scientific_explanation: `Hold (${reasonCode}) as of ${evaluationAsOf}: lost_ha=${currentLostHa ?? "null"}, inside_growth=${insideGrowthStr}, nearby_growth=${nearbyGrowthStr}, reading=${currentReading}.`,
     });
   }
 
@@ -786,25 +977,43 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
     });
   }
 
-  // 2. seasonal_change
+  // 2. seasonal_change (strictly requires a new qualifying post-baseline optical comparison)
   if (reasonCode === "seasonal_change") {
+    if (!hasNewUsableOptical) {
+      return buildResult({
+        outcome: "more_evidence_required",
+        monitoring_state: "more_evidence_required",
+        should_reopen: false,
+        needs_another_check: true,
+        plain_headline: "Waiting for a new clear optical comparison against nearby forests",
+        plain_summary: `Only radar observations arrived through ${formatHumanDate(evaluationAsOf)} (zero new clear optical passes with at least 5 matched forests). Testing a seasonal-change dismissal requires a new qualifying clear optical comparison.`,
+        what_changed: `${usableSummaryText} arrived, with no new qualifying optical greenness comparison.`,
+        why_outcome:
+          "Seasonal-change verification compares optical greenness against matched nearby forests; radar alone cannot reopen a seasonal dismissal.",
+        scientific_explanation: `Rule ${reasonCode}: no new qualifying optical pass after ${baselineAsOf} (new_optical=0, new_radar=${newRadarDates.length}); waiting for >=70% clear optical pass with >=${MIN_MATCHED_TWINS} twins.`,
+      });
+    }
+
+    const latestOpticalItem = opticalItems[opticalItems.length - 1];
+    const optTwins = latestOpticalItem?.twins ?? currentTwinsUsed;
+    const opticalSummaryText = `${newUsableOpticalDates.length} new clear optical pass${newUsableOpticalDates.length === 1 ? "" : "es"} (${newUsableOpticalDates.map((d) => formatHumanDate(d, "short")).join(", ")})`;
     const localizedContradiction =
       currentReading === "loss_supported" &&
       seasonStatus === "local_change" &&
-      currentTwinsUsed >= MIN_MATCHED_TWINS;
+      optTwins >= MIN_MATCHED_TWINS;
     if (localizedContradiction) {
       return buildResult({
         outcome: "case_reopened",
         monitoring_state: "reopened",
         should_reopen: true,
         needs_another_check: false,
-        triggering_evidence: opticalItems.length ? opticalItems : eligibleEvidenceItems,
+        triggering_evidence: opticalItems,
         plain_headline: "This alert needs another look",
-        plain_summary: `You dismissed this alert on ${formatHumanDate(baselineAsOf)} as seasonal change. Newer clear satellite images show the marked forest losing vegetation while ${currentTwinsUsed} comparable nearby forests stayed relatively stable.`,
-        what_changed: `${usableSummaryText} show a localized vegetation drop (${currentLostHa !== null ? `${currentLostHa.toFixed(2)} ha` : "sustained drop"}) that did not happen in the matched nearby forests.`,
+        plain_summary: `You dismissed this alert on ${formatHumanDate(baselineAsOf)} as seasonal change. Newer clear satellite images (${opticalSummaryText}) show the marked forest losing vegetation while ${optTwins} comparable nearby forests stayed relatively stable.`,
+        what_changed: `${opticalSummaryText} show a localized vegetation drop (${currentLostHa !== null ? `${currentLostHa.toFixed(2)} ha` : "sustained drop"}) that did not happen in the ${optTwins} matched nearby forests.`,
         why_outcome:
-          "Because comparable nearby forests did not change the same way, seasonal weather no longer explains the drop.",
-        scientific_explanation: `Rule ${reasonCode}: localized decline confirmed as of ${evaluationAsOf} (reading=${currentReading}, season=${seasonStatus}, twins=${currentTwinsUsed}, lost_ha=${currentLostHa ?? "n/a"}).`,
+          "Because comparable nearby forests did not change the same way on newer clear optical passes, seasonal weather no longer explains the drop.",
+        scientific_explanation: `Rule ${reasonCode}: localized decline confirmed by ${opticalSummaryText} as of ${evaluationAsOf} (reading=${currentReading}, season=${seasonStatus}, twins=${optTwins}, lost_ha=${currentLostHa ?? "n/a"}).`,
       });
     }
     if (currentReading === "shared_change" || currentReading === "no_loss_seen") {
@@ -814,10 +1023,10 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
         should_reopen: false,
         needs_another_check: false,
         plain_headline: "Nearby forests still match — seasonal dismissal holds",
-        plain_summary: `New satellite observations through ${formatHumanDate(latestUsableDate)} confirm the alert area continues behaving like its ${currentTwinsUsed} comparable nearby forests.`,
-        what_changed: `${usableSummaryText} still read "${PLAIN_READING[currentReading].shortLabel}".`,
+        plain_summary: `New clear optical observations (${opticalSummaryText}) confirm the alert area continues behaving like its ${optTwins} comparable nearby forests.`,
+        what_changed: `${opticalSummaryText} still read "${PLAIN_READING[currentReading].shortLabel}".`,
         why_outcome: "Shared seasonal browning does not contradict a seasonal-change dismissal.",
-        scientific_explanation: `Rule ${reasonCode}: reading=${currentReading}, season=${seasonStatus}, twins=${currentTwinsUsed} on ${evaluationAsOf}.`,
+        scientific_explanation: `Rule ${reasonCode}: new_optical=${newUsableOpticalDates.join(",")}, reading=${currentReading}, season=${seasonStatus}, twins=${optTwins} on ${evaluationAsOf}.`,
       });
     }
     return buildResult({
@@ -826,10 +1035,10 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
       should_reopen: false,
       needs_another_check: true,
       plain_headline: "More clear comparison passes needed",
-      plain_summary: `New imagery (${usableSummaryText}) is not yet decisive enough to contradict your seasonal-change dismissal.`,
+      plain_summary: `New imagery (${opticalSummaryText}) is not yet decisive enough to contradict your seasonal-change dismissal.`,
       what_changed: `Current evidence through ${formatHumanDate(evaluationAsOf)} reads "${PLAIN_READING[currentReading].shortLabel}".`,
       why_outcome: "Reopening a seasonal dismissal requires sustained localized decline against at least 5 matched nearby forests.",
-      scientific_explanation: `Rule ${reasonCode}: reading=${currentReading}, season=${seasonStatus}, twins=${currentTwinsUsed} on ${evaluationAsOf}.`,
+      scientific_explanation: `Rule ${reasonCode}: reading=${currentReading}, season=${seasonStatus}, twins=${optTwins} on ${evaluationAsOf}.`,
     });
   }
 
@@ -854,7 +1063,7 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
           : `${usableSummaryText} show new vegetation loss (${currentNearbyLostHa?.toFixed(2)} ha) within 100 m of the original outline.`,
         why_outcome:
           "New forest loss beyond the original non-forest or water explanation warrants another human review.",
-        scientific_explanation: `Rule ${reasonCode}: evaluation=${evaluationAsOf}, reading=${currentReading}, river=${riverStatus}, lost_ha=${currentLostHa ?? "n/a"}, nearby_lost_ha=${currentNearbyLostHa ?? "n/a"} (baseline nearby=${baselineNearbyLostHa.toFixed(2)}).`,
+        scientific_explanation: `Rule ${reasonCode}: evaluation=${evaluationAsOf}, reading=${currentReading}, river=${riverStatus}, lost_ha=${currentLostHa ?? "n/a"}, nearby_lost_ha=${currentNearbyLostHa ?? "n/a"} (baseline nearby=${baselineNearbyLostHaNullable !== null ? baselineNearbyLostHaNullable.toFixed(2) : "null"}).`,
       });
     }
     if (
@@ -923,16 +1132,33 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
         scientific_explanation: `Rule ${reasonCode}: limited_evidence_manual_review on ${evaluationAsOf} (reading=${currentReading}, river=${riverStatus}). Parcel boundaries unavailable.`,
       });
     }
+    if (
+      currentReading === "no_loss_seen" ||
+      currentReading === "shared_change" ||
+      currentReading === "not_forest_before"
+    ) {
+      return buildResult({
+        outcome: "expectation_consistent",
+        monitoring_state: "expectation_supported",
+        should_reopen: false,
+        needs_another_check: false,
+        plain_headline: "New imagery remains consistent with your dismissal",
+        plain_summary: `Observations through ${formatHumanDate(latestUsableDate)} show "${PLAIN_READING[currentReading].shortLabel}" with no sustained forest loss or adjacent clearing.`,
+        what_changed: `${usableSummaryText} read "${PLAIN_READING[currentReading].shortLabel}".`,
+        why_outcome: "No evidence of expansion into established forest was detected.",
+        scientific_explanation: `Rule ${reasonCode}: reading=${currentReading}, nearby_lost_ha=${currentNearbyLostHa ?? "n/a"}.`,
+      });
+    }
     return buildResult({
-      outcome: "expectation_consistent",
-      monitoring_state: "expectation_supported",
+      outcome: "more_evidence_required",
+      monitoring_state: "more_evidence_required",
       should_reopen: false,
-      needs_another_check: false,
-      plain_headline: "New imagery remains consistent with your dismissal",
-      plain_summary: `Observations through ${formatHumanDate(latestUsableDate)} show no sustained forest loss or adjacent clearing.`,
-      what_changed: `${usableSummaryText} read "${PLAIN_READING[currentReading].shortLabel}".`,
-      why_outcome: "No evidence of expansion into established forest was detected.",
-      scientific_explanation: `Rule ${reasonCode}: reading=${currentReading}, nearby_lost_ha=${currentNearbyLostHa ?? "n/a"}.`,
+      needs_another_check: true,
+      plain_headline: "Evidence is still inconclusive — keeping check pending",
+      plain_summary: `Observations through ${formatHumanDate(evaluationAsOf)} remain inconclusive ("${PLAIN_READING[currentReading].shortLabel}") and cannot confirm or refute your agricultural-activity dismissal yet.`,
+      what_changed: `${usableSummaryText} arrived, but the overall reading remains "${PLAIN_READING[currentReading].shortLabel}".`,
+      why_outcome: "Insufficient evidence is never treated as proof that a dismissal was correct.",
+      scientific_explanation: `Rule ${reasonCode}: reading=${currentReading} on ${evaluationAsOf} (not_enough_evidence cannot support dismissal).`,
     });
   }
 
@@ -1029,39 +1255,83 @@ export function evaluateWatchdog(input: WatchdogEvaluateInput): WatchdogEvaluati
 }
 
 /**
- * Helper to find the next archived observation dates strictly after `currentAsOf`
+ * Helper to find the next archived observation & timeline dates strictly after `currentAsOf`
  * for the Historical Watchdog Replay UI controls.
+ * Distinguishes actual newly available satellite observations (optical or radar) from
+ * non-imagery timeline events (outline growth, fire hotspots, archive end).
  */
 export function getNextReplayTargets(caseData: CaseDetail, currentAsOf: string): {
   nextObservationDate: string | null;
   nextUsableImageDate: string | null;
+  nextTimelineEventDate: string | null;
   latestDate: string;
 } {
   const nextStep = caseData.timeline.find((s) => s.as_of > currentAsOf);
 
-  // Build map of optical engine rows so we skip clear images that lacked >=5 matched twins
-  const opticalRowByDate = new Map<string, NonNullable<TimelineStep["last_optical"]>>();
-  for (const s of caseData.timeline) {
-    if (s.last_optical) opticalRowByDate.set(s.last_optical.date, s.last_optical);
+  // Collect exact availability dates (max(date, known_date)) of all optical & radar passes
+  const sensorAvailDates: string[] = [];
+  for (const o of caseData.observations) {
+    const avail = o.known_date > o.date ? o.known_date : o.date;
+    if (avail > currentAsOf) sensorAvailDates.push(avail);
+  }
+  for (const rs of caseData.radar_series) {
+    for (const pt of rs.points) {
+      if (!pt.known_date) continue;
+      const avail = pt.known_date > pt.date ? pt.known_date : pt.date;
+      if (avail > currentAsOf) sensorAvailDates.push(avail);
+    }
+  }
+  sensorAvailDates.sort();
+
+  let nextSatelliteObservationDate: string | null = null;
+  if (sensorAvailDates.length > 0) {
+    const firstSensorDate = sensorAvailDates[0]!;
+    const matchingStep = caseData.timeline.find((s) => s.as_of >= firstSensorDate);
+    nextSatelliteObservationDate = matchingStep?.as_of ?? null;
   }
 
-  const nextUsableObs = caseData.observations.find((o) => {
-    if (o.date <= currentAsOf || !o.usable) return false;
-    const row = opticalRowByDate.get(o.date);
-    if (row && row.twins < MIN_MATCHED_TWINS && row.gap === undefined) return false;
-    return true;
-  });
-  // Ensure the target date is on a timeline step >= obs.known_date so the obs is visible!
+  // Find next timeline step where a newly available qualifying optical comparison (>=70% clear, >=5 twins) appears
   let nextUsableDate: string | null = null;
-  if (nextUsableObs) {
-    const minDate = nextUsableObs.known_date > nextUsableObs.date ? nextUsableObs.known_date : nextUsableObs.date;
-    const matchingStep = caseData.timeline.find((s) => s.as_of >= minDate);
-    nextUsableDate = matchingStep?.as_of ?? minDate;
+  const currentStep = getStepAtOrBefore(caseData.timeline, currentAsOf);
+  const seenQualifying = new Set(
+    (currentStep?.optical ?? [])
+      .filter((r) => r.clear >= MIN_CLEAR_FRACTION && r.twins >= MIN_MATCHED_TWINS && typeof r.gap === "number")
+      .map((r) => r.date)
+  );
+  for (const step of caseData.timeline) {
+    if (step.as_of <= currentAsOf) continue;
+    if (step.optical) {
+      const hasNewQualifying = step.optical.some((r) => {
+        const knownDate = r.known_at.slice(0, 10);
+        return (
+          (r.date > currentAsOf || knownDate > currentAsOf) &&
+          knownDate <= step.as_of &&
+          r.clear >= MIN_CLEAR_FRACTION &&
+          r.twins >= MIN_MATCHED_TWINS &&
+          typeof r.gap === "number" &&
+          !seenQualifying.has(r.date)
+        );
+      });
+      if (hasNewQualifying) {
+        nextUsableDate = step.as_of;
+        break;
+      }
+    } else if (
+      step.last_optical &&
+      step.last_optical.date > currentAsOf &&
+      step.last_optical.clear >= MIN_CLEAR_FRACTION &&
+      step.last_optical.twins >= MIN_MATCHED_TWINS &&
+      typeof step.last_optical.gap === "number"
+    ) {
+      nextUsableDate = step.as_of;
+      break;
+    }
   }
 
   return {
-    nextObservationDate: nextStep?.as_of ?? null,
+    nextObservationDate: nextSatelliteObservationDate,
     nextUsableImageDate: nextUsableDate,
+    nextTimelineEventDate: nextStep?.as_of ?? null,
     latestDate: caseData.defaults.as_of,
   };
 }
