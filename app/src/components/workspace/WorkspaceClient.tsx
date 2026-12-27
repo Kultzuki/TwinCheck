@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -65,24 +65,24 @@ interface WorkspaceClientProps {
 type StageMode = "compare" | "map";
 
 const REVIEW_SECTIONS = [
-  { id: "visual-stage", step: "1", label: "Compare imagery", shortLabel: "1. Imagery" },
+  { id: "visual-stage", step: "1", label: "Compare imagery", shortLabel: "Imagery" },
   {
     id: "nearby-forests-section",
     step: "2",
     label: "Check nearby forests",
-    shortLabel: "2. Nearby forests",
+    shortLabel: "Nearby forests",
   },
   {
     id: "evidence-review-section",
     step: "3",
     label: "Review supporting evidence",
-    shortLabel: "3. Evidence",
+    shortLabel: "Evidence",
   },
   {
     id: "decision-section",
     step: "4",
     label: "Record a decision",
-    shortLabel: "4. Decision",
+    shortLabel: "Decision",
   },
   { id: "history-section", step: null, label: "History", shortLabel: "History" },
 ] as const;
@@ -510,79 +510,46 @@ export function WorkspaceClient({
   // Track which review stage is currently in view for the section navigator
   const [activeSectionId, setActiveSectionId] = useState<string>("visual-stage");
 
+  const requestedSection = useRef<string | null>(null);
+
   useEffect(() => {
-    const sectionIds = REVIEW_SECTIONS.map((s) => s.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
+    const sections = REVIEW_SECTIONS.map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
-    if (elements.length === 0) return;
+    let frame: number | null = null;
 
-    const visibleRatios = new Map<string, number>();
-    let rafId: number | null = null;
-
-    const updateFromScroll = () => {
-      rafId = null;
-      const markerY = window.scrollY + 200;
-      let current: string = REVIEW_SECTIONS[0].id;
-      for (const el of elements) {
-        if (el.offsetTop <= markerY) {
-          current = el.id;
-        }
-      }
-      setActiveSectionId(current);
+    const measure = () => {
+      frame = null;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const requested = sections.find((el) => el.id === requestedSection.current);
+      // Short final sections can share the same scroll position. Preserve an explicit jump.
+      const selected = atEnd
+        ? (requested && requested.getBoundingClientRect().top >= 60 ? requested : sections.at(-1))
+        : sections.filter((el) => el.getBoundingClientRect().top <= 200).at(-1);
+      setActiveSectionId(selected?.id ?? REVIEW_SECTIONS[0].id);
     };
-
-    const scheduleScrollUpdate = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateFromScroll);
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(measure);
     };
-
-    const observer =
-      typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                visibleRatios.set(
-                  entry.target.id,
-                  entry.isIntersecting ? entry.intersectionRatio : 0
-                );
-              }
-              let bestId: string | null = null;
-              let bestRatio = 0;
-              for (const id of sectionIds) {
-                const ratio = visibleRatios.get(id) ?? 0;
-                if (ratio > bestRatio) {
-                  bestRatio = ratio;
-                  bestId = id;
-                }
-              }
-              if (bestId) {
-                setActiveSectionId(bestId);
-              } else {
-                scheduleScrollUpdate();
-              }
-            },
-            {
-              rootMargin: "-160px 0px -45% 0px",
-              threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-            }
-          )
-        : null;
-
-    if (observer) {
-      for (const el of elements) observer.observe(el);
-    }
-    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
-    updateFromScroll();
-
+    const clearJump = () => { requestedSection.current = null; };
+    const resize = new ResizeObserver(schedule);
+    sections.forEach((el) => resize.observe(el));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("wheel", clearJump, { passive: true });
+    window.addEventListener("touchstart", clearJump, { passive: true });
+    measure();
     return () => {
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-      observer?.disconnect();
-      window.removeEventListener("scroll", scheduleScrollUpdate);
+      if (frame !== null) cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("wheel", clearJump);
+      window.removeEventListener("touchstart", clearJump);
     };
   }, [caseData.id]);
 
   const jumpToSection = useCallback((id: string) => {
+    requestedSection.current = id;
     setActiveSectionId(id);
     scrollElementIntoView(document.getElementById(id));
   }, []);
@@ -916,7 +883,7 @@ export function WorkspaceClient({
           )}
 
           {/* 2. SATELLITE IMAGERY CENTERPIECE + CHANGE OVER TIME */}
-          <section id="visual-stage" data-tour="visual-stage" className="space-y-4 scroll-mt-40">
+          <section id="visual-stage" data-tour="visual-stage" className="space-y-4 scroll-mt-20 lg:scroll-mt-44">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-[20px] font-semibold text-[var(--ink-primary)]">
@@ -1033,7 +1000,7 @@ export function WorkspaceClient({
           </section>
 
           {/* 3. SIGNATURE FEATURE: Compare with Nearby Forests (Spatial Twins) */}
-          <div id="nearby-forests-section" className="scroll-mt-40">
+          <div id="nearby-forests-section" className="scroll-mt-20 lg:scroll-mt-44">
             <TwinExplorer
               caseData={caseData}
               activeStep={activeStep}
@@ -1050,7 +1017,7 @@ export function WorkspaceClient({
           </div>
 
           {/* 4. QUESTION-DRIVEN EVIDENCE REVIEW */}
-          <div id="evidence-review-section" className="scroll-mt-40">
+          <div id="evidence-review-section" className="scroll-mt-20 lg:scroll-mt-44">
             <EvidencePanel
               caseData={caseData}
               activeStep={activeStep}

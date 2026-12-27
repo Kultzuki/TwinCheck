@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -37,6 +37,9 @@ export function EvidenceTimeline({
   onChangeAsOf,
   onSelectImageDate,
 }: EvidenceTimelineProps) {
+  // A native range can move before React attaches its change handler.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const isReplaying = asOfDate < caseData.defaults.as_of;
 
   const visibleObservations = useMemo(
@@ -157,6 +160,7 @@ export function EvidenceTimeline({
           </div>
           <input
             type="range"
+            disabled={!interactive}
             min={0}
             max={Math.max(0, caseData.timeline.length - 1)}
             value={stepIndex}

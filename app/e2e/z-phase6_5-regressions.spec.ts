@@ -124,12 +124,12 @@ test.describe("TwinCheck Phase 6.5 — Full Stabilization & Regression Verificat
     // Disable WebGL cleanly to verify TC-14 fallback + modal save
     await page.addInitScript(() => {
       const orig = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: unknown[]) {
         if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
           return null;
         }
         return orig.apply(this, [type, ...args] as Parameters<typeof orig>);
-      };
+      } as typeof orig;
     });
 
     await page.setViewportSize({ width: 360, height: 800 });

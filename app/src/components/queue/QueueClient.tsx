@@ -73,6 +73,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
   const [statusFilter, setStatusFilter] = useState(searchParams.get("status") ?? "all");
   const [readingFilter, setReadingFilter] = useState(searchParams.get("evidence") ?? "all");
+  const [onlyUrgent, setOnlyUrgent] = useState(searchParams.get("urgent") === "1");
   const [onlyProtected, setOnlyProtected] = useState(searchParams.get("protected") === "1");
   const [onlyFeatured, setOnlyFeatured] = useState(searchParams.get("featured") === "1");
   const [onlyMonitored, setOnlyMonitored] = useState(searchParams.get("monitored") === "1");
@@ -120,6 +121,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
     if (search.trim()) params.set("q", search.trim());
     if (statusFilter !== "all") params.set("status", statusFilter);
     if (readingFilter !== "all") params.set("evidence", readingFilter);
+    if (onlyUrgent) params.set("urgent", "1");
     if (onlyProtected) params.set("protected", "1");
     if (onlyFeatured) params.set("featured", "1");
     if (onlyMonitored) params.set("monitored", "1");
@@ -127,13 +129,13 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
     const qs = params.toString();
     const target = qs ? `/?${qs}` : "/";
     window.history.replaceState(null, "", target);
-  }, [workspace, search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
+  }, [workspace, search, statusFilter, readingFilter, onlyUrgent, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
 
   const stats = useMemo(() => {
     const pending = cases.filter((c) => c.workflow.status === "pending").length;
     const reopened = cases.filter((c) => c.workflow.status === "reopened").length;
     const urgent = cases.filter((c) => c.priority.tier === "Urgent").length;
-    const reviewed = cases.filter((c) => c.workflow.status !== "pending").length;
+    const reviewed = cases.length - pending - reopened;
     const escalated = cases.filter((c) => c.workflow.status === "escalated").length;
     const hold = cases.filter((c) => c.workflow.status === "hold").length;
     const dismissed = cases.filter((c) => c.workflow.status === "dismissed").length;
@@ -174,6 +176,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
       }
       if (statusFilter !== "all" && c.workflow.status !== statusFilter) return false;
       if (readingFilter !== "all" && c.reading !== readingFilter) return false;
+      if (onlyUrgent && c.priority.tier !== "Urgent") return false;
       if (onlyProtected && c.protected.length === 0) return false;
       if (onlyFeatured && c.role !== "demo") return false;
       if (
@@ -205,7 +208,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
           return a.id.localeCompare(b.id);
       }
     });
-  }, [cases, search, statusFilter, readingFilter, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
+  }, [cases, search, statusFilter, readingFilter, onlyUrgent, onlyProtected, onlyFeatured, onlyMonitored, sortBy]);
 
   const mostUrgentNext = useMemo(() => {
     return (
@@ -220,6 +223,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
     search.trim() ||
       statusFilter !== "all" ||
       readingFilter !== "all" ||
+      onlyUrgent ||
       onlyProtected ||
       onlyFeatured ||
       onlyMonitored
@@ -229,6 +233,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
     setSearch("");
     setStatusFilter("all");
     setReadingFilter("all");
+    setOnlyUrgent(false);
     setOnlyProtected(false);
     setOnlyFeatured(false);
     setOnlyMonitored(false);
@@ -257,6 +262,13 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
         onRemove: () => setReadingFilter("all"),
       });
     }
+    if (onlyUrgent) {
+      chips.push({
+        key: "urgent",
+        label: "Urgent priority",
+        onRemove: () => setOnlyUrgent(false),
+      });
+    }
     if (onlyProtected) {
       chips.push({
         key: "protected",
@@ -279,7 +291,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
       });
     }
     return chips;
-  }, [search, statusFilter, readingFilter, onlyProtected, onlyMonitored, onlyFeatured]);
+  }, [search, statusFilter, readingFilter, onlyUrgent, onlyProtected, onlyMonitored, onlyFeatured]);
 
   return (
     <div className="max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-4 space-y-3.5">
@@ -413,11 +425,11 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
               type="button"
               onClick={() => {
                 setSortBy("priority");
-                setReadingFilter(readingFilter === "loss_supported" ? "all" : "loss_supported");
+                setOnlyUrgent((active) => !active);
               }}
-              aria-pressed={readingFilter === "loss_supported"}
+              aria-pressed={onlyUrgent}
               className={`text-left rounded-xl px-3.5 py-2.5 border transition-colors ${
-                readingFilter === "loss_supported"
+                onlyUrgent
                   ? "bg-[#7f1d1d]/45 border-[#fda4af]"
                   : "bg-white/8 border-white/15 hover:bg-white/14"
               }`}
@@ -431,9 +443,9 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
                 </span>
               </div>
               <div className="text-[11.5px] text-[#b4d1c3] mt-0.5">
-                {readingFilter === "loss_supported"
-                  ? "Filtering: likely forest loss"
-                  : "Priority tier · tap for likely loss"}
+                {onlyUrgent
+                  ? "Showing urgent priority only"
+                  : "Filter by urgent priority"}
               </div>
             </button>
 
@@ -443,7 +455,7 @@ export function QueueClient({ workspace = "normal", initialManifest }: QueueClie
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[12.5px] font-medium text-[#d4e8de]">
-                  Reviews completed
+                  Flagged, on hold or dismissed
                 </span>
                 <span className="font-mono-tabular text-[20px] font-semibold text-[#6ee7b7] leading-none">
                   {stats.reviewed}
