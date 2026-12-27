@@ -1,5 +1,9 @@
 # TwinCheck
 
+**[Open TwinCheck](https://twincheck-kultzuki.fly.dev/)** · **[Watch the video demo](https://youtu.be/K9OLd-rx0rg)**
+
+[Run locally](#run-locally) · [Deploy on Linux](#deploy-on-linux) · [Explore the interface](#interface-walkthrough)
+
 > **Every dismissal is a prediction that new satellite evidence can prove wrong.**
 
 ![Offline-First](https://img.shields.io/badge/Offline_Web_App-100%25_Local-164433?style=flat-square)
@@ -13,7 +17,7 @@ TwinCheck is an offline-capable forest-cover alert review workspace, multi-senso
 <p align="center">
   <img src="docs/assets/ui_alerts_queue.png" alt="TwinCheck Alerts Queue & Madre de Dios Regional Map" width="100%" />
   <br />
-  <em><strong>TwinCheck Alerts Queue &amp; Regional Map</strong> — Transparent urgency ranking separated from scientific certainty, interactive Madre de Dios context layers (parks, rivers, roads), instant search/filters, and an isolated Demonstration Workspace.</em>
+  <em>Watchdog has returned MDD-1245 to the top of the queue. Select an alert to locate it on the Madre de Dios map and inspect its evidence.</em>
 </p>
 
 ---
@@ -33,34 +37,25 @@ In Madre de Dios, Peru (Aug–Sep 2025 alerts, comparing the 2025-10-01 and 2026
 
 ---
 
-## What TwinCheck Does (UI & UX Walkthrough)
+## Interface walkthrough
 
-### 1. Dated Before-and-After Satellite Comparison & Change Highlighting
-Every alert opens directly to a plain-English case brief (with **outline area**, **pre-alert forest**, **inside loss**, and **100 m nearby change** kept strictly separate) and an interactive Before & After Sentinel-2 comparator with slider, side-by-side, single-frame, and cloud-gated change-highlighting overlay modes.
+### 1. Compare satellite images
 
-<p align="center">
-  <img src="docs/assets/ui_before_after_comparator.png" alt="Before and After Satellite Comparator with Change Highlighting" width="100%" />
-  <br />
-  <em><strong>MDD-0235 (Tambopata National Reserve)</strong> — Dated Sentinel-2 comparator with non-overlapping caption bar, red alert outline, and cloud-gated change highlighting.</em>
-</p>
+Open an alert to see how much of the marked area was forest, how much changed inside the outline, and what changed within 100 m outside it. Drag the divider across the images or choose **Side by side**. Use **Highlight change** to see where the satellite data suggests vegetation loss.
 
-### 2. Watchdog: Checkable Dismissals & Historical Replay
-When a reviewer dismisses or holds an alert, TwinCheck records a structured, checkable expectation (`watchdog-rules/1.0`). As newer archived satellite passes arrive, **Watchdog** skips cloudy passes (`<70%` clear) and elapsed time—only genuine, usable new observations can reopen a case for human reconsideration or confirm that the original expectation holds.
+![MDD-0235 in Tambopata National Reserve with the before and after divider, change overlay and dated image timeline](docs/assets/ui_before_after_comparator.png)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_watchdog_reopened.png" alt="Watchdog Reopened Alert Banner on MDD-1245" width="100%" />
-      <br />
-      <sub><strong>Reopened when new evidence disagrees (MDD-1245):</strong> Early Sep 1 cloud dismissal reopens automatically on Sep 10 when clear imagery reveals 0.52 ha inside loss (+1.40 ha nearby), contrasting <em>What you expected</em> vs. <em>What changed</em>.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_watchdog_consistent.png" alt="Watchdog Confirms Seasonal Expectation on MDD-1741" width="100%" />
-      <br />
-      <sub><strong>Confirmed when later clear views agree (MDD-1741):</strong> Seasonal-change dismissal on Sep 27 advances to Oct 22; Watchdog verifies 10 matched nearby forests still track together and keeps the dismissal intact.</sub>
-    </td>
-  </tr>
-</table>
+### 2. Check a dismissal with Watchdog
+
+When a reviewer dismisses or holds an alert, TwinCheck records what they expect to see next. Advance the historical timeline and choose **Check for new evidence**. Watchdog skips optical views with less than 70% clear coverage. Time alone cannot reopen a case.
+
+**MDD-1245 reopened.** A reviewer dismissed the alert on September 1 because clouds obscured the site. By September 10, two clear observations showed 0.52 ha of vegetation loss inside the outline while nearby forest stayed stable. Watchdog returned the case for human review.
+
+![Watchdog compares the original expectation with new imagery and explains why MDD-1245 returned](docs/assets/ui_watchdog_reopened.png)
+
+**MDD-1741 stayed dismissed.** The October 22 image showed that the alert area still tracked 10 nearby forests, supporting the reviewer's explanation of seasonal change.
+
+![Watchdog reports that the seasonal change explanation still fits the October 22 evidence](docs/assets/ui_watchdog_consistent.png)
 
 ### 3. Spatial Twins: Comparing Against Undisturbed Nearby Forests
 To avoid mistaking regional dry-season browning for clearing, TwinCheck matches each alert against up to **12 undisturbed nearby forest patches** (300 m–5 km away, matching elevation ±150 m, slope, baseline NDVI, and prior-year seasonal trajectory) evaluated on the **exact same dates**.
@@ -68,50 +63,39 @@ To avoid mistaking regional dry-season browning for clearing, TwinCheck matches 
 <p align="center">
   <img src="docs/assets/ui_spatial_twins.png" alt="Nearby Forest Comparison (Spatial Twins) on MDD-1197" width="100%" />
   <br />
-  <em><strong>Nearby Forest Comparison (MDD-1197)</strong> — Plain-English seasonal takeaway, dated greenness trajectory, visual patch comparison, and expandable scientific matching table.</em>
+  <em>In MDD-1197, the alert area and nearby forests lost greenness together. Select a numbered forest to compare its images and trend with the alert.</em>
 </p>
 
-### 4. Tamper-Evident SHA-256 Audit Trail & Isolated Tamper Detection
-Every decision, map note (including coordinates and text via `annotation_sha256:` content digests), Watchdog check, and reopening is written append-only into SQLite with SHA-256 hash chaining (`twincheck-audit/1.0`). Reviewers can verify stored histories, verify uploaded JSON exports, or run an isolated in-memory tamper demonstration without altering saved records.
+### 4. Verify review history
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_audit_verified.png" alt="Verified SHA-256 Review History" width="100%" />
-      <br />
-      <sub><strong>Independent Chain Verification:</strong> Recomputes canonical SHA-256 event hashes and map-note content digests, with optional external trusted-reference comparison.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_audit_tamper.png" alt="Isolated Tamper Detection Alert" width="100%" />
-      <br />
-      <sub><strong>Isolated Tamper Detection:</strong> Alters Event 1 on an in-memory copy to demonstrate immediate hash-mismatch detection while leaving the SQLite database untouched.</sub>
-    </td>
-  </tr>
-</table>
+TwinCheck links decisions, map notes and Watchdog checks in SQLite using SHA-256 hashes. **Verify review history** checks the saved events. You can also verify an exported JSON report against a separately saved reference.
 
-### 5. Isolated Demonstration Workspace, Research Dashboard & Responsive Mobile UX
-TwinCheck ships with an isolated **Demonstration Workspace** (`twincheck.demo.db`, guarded by canonical path & device/inode isolation) featuring 6 curated walkthrough paths (A–F), a 9-step interactive guided tour, a dual-audience **Research & Results** dashboard, and full keyboard/mobile support down to `360 px` with zero horizontal overflow.
+![Three linked events pass verification for MDD-1245](docs/assets/ui_audit_verified.png)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_demo_paths.png" alt="Curated Demonstration Paths A-F" width="100%" />
-      <br />
-      <sub><strong>Isolated Demo Workspace &amp; Curated Paths A–F:</strong> Safe sandbox with one-click reset and 9-step guided walkthrough.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/assets/ui_research_results.png" alt="Research and Results Dashboard" width="100%" />
-      <br />
-      <sub><strong>Research &amp; Results Page (/validation):</strong> Plain-English summary cards, blind benchmark charts, accessible data tables, and complete 80-case public ledger.</sub>
-    </td>
-  </tr>
-</table>
+**Test tamper detection** changes a reviewer's explanation in an in-memory copy. The check identifies the first altered event and leaves the stored history intact.
 
-<p align="center">
-  <img src="docs/assets/ui_mobile_showcase.png" alt="TwinCheck Responsive Mobile Layouts at 390px and 360px" width="100%" />
-  <br />
-  <em><strong>Responsive Mobile &amp; Accessible Fallbacks (390 px &amp; 360 px)</strong> — Case brief, Watchdog reopened banner, and keyboard/WebGL-fallback Save Map Note modal with guaranteed interior-point placement preview.</em>
-</p>
+![The audit check detects a change to event 1 in the demonstration copy](docs/assets/ui_audit_tamper.png)
+
+### 5. Try a guided review and explore the results
+
+Choose **Demo mode** to open a separate workspace. Start the nine-step tour or choose one of six cases. Try Path A to reproduce the reopening above and Path C to see a seasonal dismissal hold. **Reset demo** clears only the demo workspace.
+
+<details>
+<summary>View all six demo paths</summary>
+
+<img src="docs/assets/ui_demo_paths.png" alt="Demo paths A–F with the guided tour and reset controls" width="720" />
+
+</details>
+
+**Research &amp; results** explains the 80-case benchmark, compares methods, and shows how long each took to confirm a change.
+
+![Research dashboard comparing reviewer agreement and time to confirmation for three methods](docs/assets/ui_research_results.png)
+
+### 6. Review on a phone
+
+From left to right, the mobile views show a case brief, a Watchdog reopening, and the map note form. Reviewers can place a note at the alert center without drawing on the map.
+
+![Case brief and reopened alert at 390 px, followed by the Save map note form at 360 px](docs/assets/ui_mobile_showcase.png)
 
 ---
 
@@ -223,25 +207,83 @@ Reproducibly measured via `scripts/evaluate_watchdog.ts` across all 29 archived 
 
 TwinCheck separates its workflows into three independent tracks so a fresh public checkout can run the offline web app immediately without private reviewer files:
 
-### 1. Offline Review Web Application (no Python or private files required)
+### Run locally
 
-The repository already ships prepared offline imagery, GeoJSONs, and sanitized validation bundles under `app/public/data/`.
+Use **Node.js 24 or 26** with npm and built-in `node:sqlite`. The repository includes the imagery, map layers and public validation data in `app/public/data/`. The web app needs no Python, satellite credentials or private reviewer files. Install dependencies while online.
+
+From the repository root, run
 
 ```bash
 cd app
-npm install
+npm ci
 npm run build
 npm run preflight
-npm run start
+npm run start -- --hostname 127.0.0.1
+```
 
-# Open normal workspace:        http://localhost:3000
-# Open isolated demo workspace: http://localhost:3000/?workspace=demo
+Open [the review queue](http://127.0.0.1:3000/) or [the isolated demo](http://127.0.0.1:3000/?workspace=demo). Keep the server running while using the app. By default, reviews are stored in `app/data/twincheck.db` and demo activity in `app/data/twincheck.demo.db`.
 
-# Run all automated web checks (typecheck, lint, unit/DB isolation tests, Playwright E2E)
+For development checks, stop the local server and run these commands from `app/`.
+
+```bash
+npx playwright install chromium
 npm run typecheck && npm run lint && npm run test:unit && npm run test:e2e
 ```
 
-### 2. Public Data & Evidence Engine Replay (Python 3.12+)
+### Deploy on Linux
+
+Use one persistent Linux host with Git, Node.js, npm, SSH and systemd user services. TwinCheck uses server-side routes and writable SQLite files. Static hosting or an ephemeral filesystem cannot preserve this workflow. The example keeps the app private because anyone who can reach the review API can submit decisions.
+
+**1. Build as the account that will run TwinCheck.** Keep both databases on persistent local storage outside the checkout. Use separate paths and keep the directory writable for SQLite journal files.
+
+```bash
+git clone https://github.com/Kultzuki/TwinCheck.git "$HOME/TwinCheck"
+cd "$HOME/TwinCheck/app"
+mkdir -p "$HOME/.local/share/twincheck" "$HOME/.config/systemd/user"
+export TWINCHECK_DB_PATH="$HOME/.local/share/twincheck/reviews.db"
+export TWINCHECK_DEMO_DB_PATH="$HOME/.local/share/twincheck/demo.db"
+npm ci --include=dev
+npm run build
+npm run preflight
+```
+
+**2. Start the service.** Continue in the same shell after preflight reports `PREFLIGHT READY`. The shell expands the Node executable, working directory and database paths when it writes the service file.
+
+```bash
+cat > "$HOME/.config/systemd/user/twincheck.service" <<EOF
+[Unit]
+Description=TwinCheck forest alert review
+
+[Service]
+WorkingDirectory=$PWD
+Environment=NODE_ENV=production
+Environment=TWINCHECK_DB_PATH=$TWINCHECK_DB_PATH
+Environment=TWINCHECK_DEMO_DB_PATH=$TWINCHECK_DEMO_DB_PATH
+ExecStart=$(command -v node) node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now twincheck
+systemctl --user status twincheck --no-pager
+```
+
+To start at boot and keep running after logout, enable lingering for the service account with `sudo loginctl enable-linger "$USER"`. Check startup errors with `journalctl --user -u twincheck -n 50`.
+
+**3. Connect from your computer.** Replace `user@server` with your SSH login and leave the tunnel open.
+
+```bash
+ssh -N -L 3000:127.0.0.1:3000 user@server
+```
+
+Open [the demo](http://127.0.0.1:3000/?workspace=demo), save a test decision and confirm it appears in **Review history**. For shared browser access, put an authenticated HTTPS reverse proxy in front of the loopback service and protect both pages and API routes.
+
+**Updates and backups.** Stop the service with `systemctl --user stop twincheck` before copying the entire database directory or rebuilding in place. From `$HOME/TwinCheck/app`, restore the two exports above in a new shell, run `git pull --ff-only`, repeat the install, build and preflight commands, then run `systemctl --user start twincheck`. If the Node executable moves, regenerate the service file and reload systemd.
+
+### Public Data & Evidence Engine Replay (Python 3.12+)
 
 ```bash
 uv venv --python 3.12 .venv
@@ -270,7 +312,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python scripts/prepare_app_data.py     # rebuilds app/public/data/ (preserves public validation.json if private benchmark files are absent)
 ```
 
-### 3. Private Blind-Benchmark Evaluation Workflow (optional, maintainer-only)
+### Private Blind-Benchmark Evaluation Workflow (optional, maintainer-only)
 
 Blind reviewer spreadsheets (`data/labels/reviews/`), blinding keys (`data/labels/key.json`), and private case selections (`data/labels/selection.json`) are intentionally gitignored. To run `87_reviews.py`, `90_benchmark.py`, or `95_score.py`, install the extra evaluation dependencies (`openpyxl`):
 
