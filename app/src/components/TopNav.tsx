@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useWorkspace } from "./WorkspaceProvider";
+import { ReadingProgress } from "./ui/ReadingProgress";
 
 const LAST_CASE_KEY = "twincheck_last_case_id";
 
@@ -120,7 +121,7 @@ export function TopNav() {
                   key={item.label}
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                  className={`tc-btn-press flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13.5px] font-medium whitespace-nowrap ${
                     item.active
                       ? "bg-[#1e4a38] text-white"
                       : "text-[#cbe0d5] hover:text-white hover:bg-[#193b2d]"
@@ -138,7 +139,7 @@ export function TopNav() {
           <button
             type="button"
             onClick={openDemoPaths}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold border transition-colors whitespace-nowrap ${
+            className={`tc-btn-press hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold border whitespace-nowrap ${
               isDemo
                 ? "bg-[#f59e0b] text-[#291002] border-[#fbbf24] hover:bg-[#fbbf24]"
                 : "bg-[#193a2d] text-[#e3f2ea] border-[#2e634d] hover:bg-[#224d3c]"
@@ -183,7 +184,7 @@ export function TopNav() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden bg-[#10251d] border-t border-[#214536] px-4 py-3 space-y-1"
+          className="tc-panel-enter lg:hidden bg-[#10251d] border-t border-[#214536] px-4 py-3 space-y-1"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -245,6 +246,7 @@ export function TopNav() {
           </div>
         </nav>
       )}
+      <ReadingProgress />
     </header>
   );
 }

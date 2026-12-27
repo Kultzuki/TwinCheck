@@ -36,11 +36,23 @@ test.describe("TwinCheck Phase 4.5 Redesigned UX Verification", () => {
 
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /29 forest alerts need your review/i })
+      page.getByRole("heading", { name: /Review forest alerts with dated satellite evidence/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: /Review the most urgent alert/i })
+      page.getByRole("link", { name: /Start reviewing/i })
     ).toBeVisible();
+
+    // FirstVisitIntro appears after hydration, when client handlers are attached.
+    await expect(page.getByRole("button", { name: "Skip introduction" })).toBeVisible();
+    const urgent = page.getByRole("button", { name: /Urgent alerts 10/i });
+    await urgent.click();
+    await expect(page.getByText("Showing 10 of 29 alerts")).toBeVisible();
+    await expect(page.getByRole("article")).toHaveCount(10);
+    await expect(page).toHaveURL(/urgent=1/);
+    await page.reload();
+    await expect(urgent).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: /Remove filter Urgent priority/ }).click();
+    await expect(page.getByText("Showing 29 of 29 alerts")).toBeVisible();
 
     // Expand dataset breakdown & priority ordering explanation
     await page.getByRole("button", { name: /View dataset breakdown/i }).click();
@@ -322,4 +334,21 @@ test.describe("TwinCheck Phase 4.5 Redesigned UX Verification", () => {
     expect(hasHorizOverflowCase).toBe(false);
     await page.screenshot({ path: `${AFTER_DIR}/12_workspace_mobile_390x844.png` });
   });
+});
+
+test("Review navigation keeps each target clear of the sticky toolbar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1024, height: 810 });
+  await page.goto("/cases/MDD-1245?workspace=demo");
+  await expect(page.getByLabel("Select historical review date")).toBeEnabled();
+  const nav = page.getByRole("navigation", { name: "Review sections" });
+  await expect(nav.getByRole("link")).toHaveCount(5);
+  for (const link of await nav.getByRole("link").all()) {
+    await link.click();
+    const target = page.locator((await link.getAttribute("href"))!);
+    await expect(target).toBeInViewport();
+    const bar = await nav.boundingBox();
+    expect((await target.boundingBox())!.y).toBeGreaterThan(bar!.y + bar!.height);
+    await expect(link).toHaveAttribute("aria-current", "location");
+  }
 });

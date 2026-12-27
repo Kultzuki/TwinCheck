@@ -3,6 +3,7 @@ import { loadCasesManifest } from "@/lib/data-loader";
 import { defaultCaseWorkflowState, getAllCaseStates } from "@/lib/db";
 import { resolveWorkspaceFromSearchParams } from "@/lib/workspace";
 import { QueueClient } from "@/components/queue/QueueClient";
+import { QueueSkeleton } from "@/components/ui/Skeletons";
 
 export const dynamic = "force-dynamic";
 
@@ -21,13 +22,7 @@ export default async function HomePage({
   }));
 
   return (
-    <Suspense
-      fallback={
-        <div className="max-w-[1480px] mx-auto px-6 py-12 text-[15px] text-[var(--ink-muted)]">
-          Loading forest alerts...
-        </div>
-      }
-    >
+    <Suspense fallback={<QueueSkeleton />}>
       <QueueClient
         key={workspace}
         workspace={workspace}

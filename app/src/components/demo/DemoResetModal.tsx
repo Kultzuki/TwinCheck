@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, RotateCcw, ShieldCheck } from "lucide-react";
 import { AccessibleModal } from "@/components/ui/AccessibleModal";
+import { DemoStatsSkeleton } from "@/components/ui/Skeletons";
 import { WORKSPACE_HEADER } from "@/lib/workspace";
 
 interface DemoStats {
@@ -105,7 +106,7 @@ export function DemoResetModal({
             What will be cleared from the demonstration database
           </div>
           {loadingStats ? (
-            <p className="text-[var(--ink-secondary)]">Checking demonstration workspace...</p>
+            <DemoStatsSkeleton />
           ) : stats ? (
             <ul className="space-y-1 text-[var(--ink-primary)]">
               <li>

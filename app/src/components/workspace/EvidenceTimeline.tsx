@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -37,6 +37,9 @@ export function EvidenceTimeline({
   onChangeAsOf,
   onSelectImageDate,
 }: EvidenceTimelineProps) {
+  // A native range can move before React attaches its change handler.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const isReplaying = asOfDate < caseData.defaults.as_of;
 
   const visibleObservations = useMemo(
@@ -157,6 +160,7 @@ export function EvidenceTimeline({
           </div>
           <input
             type="range"
+            disabled={!interactive}
             min={0}
             max={Math.max(0, caseData.timeline.length - 1)}
             value={stepIndex}
@@ -238,7 +242,7 @@ export function EvidenceTimeline({
 
       {/* Larger, Readable Dated Satellite Filmstrip (supports ← / → keyboard stepping) */}
       <div
-        className="flex items-stretch gap-2.5 overflow-x-auto pb-1.5"
+        className="flex items-stretch gap-2.5 overflow-x-auto snap-x snap-proximity py-1 px-0.5 pb-2"
         role="listbox"
         aria-label="Satellite images available by selected date"
         onKeyDown={(e) => {
@@ -265,7 +269,7 @@ export function EvidenceTimeline({
               role="option"
               aria-selected={isSelected}
               onClick={() => onSelectImageDate(obs.date)}
-              className={`shrink-0 w-[116px] rounded-xl border p-1.5 text-left transition-all ${
+              className={`tc-btn-press snap-start shrink-0 w-[116px] rounded-xl border p-1.5 text-left ${
                 isSelected
                   ? "border-[var(--brand-forest)] bg-[var(--bg-sage)] ring-1 ring-[var(--brand-forest)]"
                   : "border-[var(--border-soft)] bg-[var(--bg-page)] hover:border-[var(--border-strong)]"

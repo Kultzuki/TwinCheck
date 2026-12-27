@@ -70,7 +70,7 @@ export function AccessibleModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#0d1914]/65 backdrop-blur-[1px]"
+      className="tc-media-fade no-print fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#0d1914]/65"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -81,7 +81,8 @@ export function AccessibleModal({
         aria-modal="true"
         aria-labelledby="modal-heading"
         tabIndex={-1}
-        className={`w-full ${maxWidthClass} max-h-[90vh] flex flex-col bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl shadow-2xl overflow-hidden focus:outline-none`}
+        className={`tc-panel-enter w-full ${maxWidthClass} max-h-[90vh] flex flex-col bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl overflow-hidden focus:outline-none`}
+        style={{ boxShadow: "var(--shadow-modal)" }}
       >
         <div className="px-5 py-4 border-b border-[var(--border-soft)] flex items-start justify-between gap-4 bg-[var(--bg-page)]">
           <div className="space-y-0.5 min-w-0">

@@ -344,7 +344,7 @@ export function ImageComparator({
                 type="button"
                 aria-pressed={mode === m.id}
                 onClick={() => handleSetMode(m.id as CompareMode)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-colors min-h-[32px] ${
+                className={`tc-btn-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium min-h-[36px] sm:min-h-[32px] focus-visible:outline-emerald-300 ${
                   mode === m.id
                     ? "bg-[#1f6349] text-white"
                     : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -358,15 +358,15 @@ export function ImageComparator({
         </div>
 
         {/* Human-Readable Date Selectors */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {mode !== "single" && (
-            <label className="inline-flex items-center gap-1.5">
-              <span className="text-[12px] font-semibold text-emerald-300">Before</span>
+            <label className="inline-flex items-center gap-1.5 w-full sm:w-auto min-w-0">
+              <span className="text-[12px] font-semibold text-emerald-300 shrink-0">Before</span>
               <select
                 value={beforeObs?.date ?? ""}
                 onChange={(e) => onChangeBefore(e.target.value)}
                 aria-label="Before comparison date"
-                className="bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white max-w-[175px] xl:max-w-[215px]"
+                className="flex-1 sm:flex-none bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white min-w-0 w-full sm:w-auto sm:max-w-[175px] xl:max-w-[215px] min-h-[36px] sm:min-h-[32px] focus-visible:outline-emerald-300"
               >
                 {availableObservations.map((o) => (
                   <option key={o.date} value={o.date}>
@@ -378,15 +378,15 @@ export function ImageComparator({
             </label>
           )}
 
-          <label className="inline-flex items-center gap-1.5">
-            <span className="text-[12px] font-semibold text-rose-300">
+          <label className="inline-flex items-center gap-1.5 w-full sm:w-auto min-w-0">
+            <span className="text-[12px] font-semibold text-rose-300 shrink-0">
               {mode === "single" ? "Date" : afterRoleLabel}
             </span>
             <select
               value={afterObs?.date ?? ""}
               onChange={(e) => onChangeAfter(e.target.value)}
               aria-label={mode === "single" ? "Selected satellite date" : `${afterRoleLabel} comparison date`}
-              className="bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white max-w-[175px] xl:max-w-[215px]"
+              className="flex-1 sm:flex-none bg-[#0b1511] border border-white/20 rounded-lg px-2 py-1.5 text-[12px] text-white min-w-0 w-full sm:w-auto sm:max-w-[175px] xl:max-w-[215px] min-h-[36px] sm:min-h-[32px] focus-visible:outline-emerald-300"
             >
               {availableObservations.map((o) => (
                 <option key={o.date} value={o.date}>
@@ -446,7 +446,7 @@ export function ImageComparator({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(5, Number((z + 0.5).toFixed(2))))}
-              className="p-1.5 hover:bg-white/10 min-h-[32px] min-w-[32px] flex items-center justify-center"
+              className="tc-btn-press p-1.5 hover:bg-white/10 min-h-[36px] min-w-[36px] sm:min-h-[32px] sm:min-w-[32px] flex items-center justify-center focus-visible:outline-emerald-300"
               aria-label="Zoom in"
               title="Zoom in"
             >
@@ -455,7 +455,7 @@ export function ImageComparator({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))}
-              className="p-1.5 hover:bg-white/10 border-l border-white/15 min-h-[32px] min-w-[32px] flex items-center justify-center"
+              className="tc-btn-press p-1.5 hover:bg-white/10 border-l border-white/15 min-h-[36px] min-w-[36px] sm:min-h-[32px] sm:min-w-[32px] flex items-center justify-center focus-visible:outline-emerald-300"
               aria-label="Zoom out"
               title="Zoom out"
             >
@@ -464,7 +464,7 @@ export function ImageComparator({
             <button
               type="button"
               onClick={zoomToOutline}
-              className="px-2 py-1.5 hover:bg-white/10 border-l border-white/15 text-[12px] inline-flex items-center gap-1 min-h-[32px]"
+              className="tc-btn-press px-2 py-1.5 hover:bg-white/10 border-l border-white/15 text-[12px] inline-flex items-center gap-1 min-h-[36px] sm:min-h-[32px] focus-visible:outline-emerald-300"
               aria-label="Focus on alert outline"
               title="Center and zoom into the outlined area"
             >

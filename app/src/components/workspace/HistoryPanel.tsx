@@ -58,7 +58,7 @@ export function HistoryPanel({
       id="history-section"
       data-tour="history-section"
       aria-labelledby="history-heading"
-      className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24"
+      className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-20 lg:scroll-mt-44"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>

@@ -314,7 +314,7 @@ export function DecisionSection({
       id="decision-section"
       data-tour="decision-section"
       aria-labelledby="decision-heading"
-      className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-24"
+      className="bg-[var(--bg-surface)] border border-[var(--border-soft)] rounded-2xl p-5 sm:p-6 space-y-5 scroll-mt-20 lg:scroll-mt-44"
     >
       <div className="space-y-1">
         <div className="text-[12.5px] font-semibold text-[var(--brand-forest)] uppercase tracking-wide">
@@ -392,7 +392,7 @@ export function DecisionSection({
               type="button"
               onClick={() => chooseAction(opt.action)}
               aria-pressed={active}
-              className={`text-left rounded-xl p-4 border transition-all flex flex-col justify-between gap-3 ${
+              className={`tc-btn-press text-left rounded-xl p-4 border flex flex-col justify-between gap-3 ${
                 active
                   ? opt.selectedCls
                   : "bg-[var(--bg-page)] border-[var(--border-soft)] hover:border-[var(--border-strong)] hover:bg-white"
